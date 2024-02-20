@@ -5,7 +5,7 @@ const passport = require('../Config/passport');
 const User = require('../Models/user');
 
 const router = express.Router();
-
+const autoLogin = require('../Config/autoLogin');
 router.post('/register', async (req, res) => {
     try {
         const {firstName, lastName, birthDate,  username, email, password, role } = req.body;
@@ -29,26 +29,35 @@ router.post('/register', async (req, res) => {
     }
 });
 
-router.post('/login', (req, res, next) => {
-    passport.authenticate('local', { session: false }, (err, user, info) => {
-        if (err || !user) {
-            return res.status(401).json({ error: info ? info.message : 'Login failed' });
-        }
-
-        req.login(user, { session: false }, (error) => {
-            if (error) {
-                return res.status(500).json({ error: 'Internal Server Error' });
+router.post('/login', async (req, res, next) => {
+    passport.authenticate('local', { session: false }, async (err, user, info) => {
+        try {
+            if (err || !user) {
+                return res.status(401).json({ error: info ? info.message : 'Login failed' });
             }
 
-            const token = jwt.sign({ sub: user._id, role: user.role }, 'Baha27777410', {
-                expiresIn: '1h',
-            });
+            const isPasswordValid = await user.isValidPassword(req.body.password);
 
-            return res.json({ token });
-        });
+            if (!isPasswordValid) {
+                return res.status(401).json({ error: 'Invalid email or password' });
+            }
+
+            req.login(user, { session: false }, (error) => {
+                if (error) {
+                    return res.status(500).json({ error: 'Internal Server Error' });
+                }
+
+                const token = jwt.sign({ sub: user._id, role: user.role }, 'Baha27777410', {
+                    expiresIn: '5h',
+                });
+
+                return res.json({ token });
+            });
+        } catch (error) {
+            return res.status(500).json({ error: 'Internal Server Error' });
+        }
     })(req, res, next);
 });
-
 router.get('/profile', passport.authenticate('jwt', { session: false }), (req, res) => {
     res.json({ user: req.user });
 });
@@ -75,8 +84,9 @@ const authenticateAdmin = (req, res, next) => {
 };
 
 
-router.get('/protected-route', authenticateAdmin, (req, res) => {
-    res.json({ message: 'This is a protected route. Only admins have access!' });
+router.get('/protected-route', autoLogin, (req, res) => {
+
+    res.json({ message: 'This is a protected route. User may be auto-logged in.' });
 });
 
 module.exports = router;

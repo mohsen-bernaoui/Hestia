@@ -37,10 +37,41 @@ import breakpoints from "assets/theme/base/breakpoints";
 // Images
 import burceMars from "assets/images/bruce-mars.jpg";
 import backgroundImage from "assets/images/bg-profile.jpeg";
+import MenuItem from "@mui/material/MenuItem";
+import Menu from "@mui/material/Menu";
+import {logout} from "../../../../AuthServices/AuthService";
+import {useNavigate} from "react-router-dom";
+import {Dialog, DialogActions, DialogContent, DialogTitle} from "@mui/material";
+import Button from "@mui/material/Button";
 
 function Header({ children }) {
   const [tabsOrientation, setTabsOrientation] = useState("horizontal");
   const [tabValue, setTabValue] = useState(0);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const navigate = useNavigate();
+  const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
+
+    const handleLogoutClick = () => {
+        setLogoutDialogOpen(true);
+        handleMenuClose();
+    };
+    const handleLogoutConfirm = () => {
+
+        logout();
+        navigate('/login');
+        setLogoutDialogOpen(false);
+    };
+    const handleLogoutCancel = () => {
+        setLogoutDialogOpen(false);
+    };
+
+    const handleMenuOpen = (event) => {
+        setAnchorEl(event.currentTarget);
+    };
+
+    const handleMenuClose = () => {
+        setAnchorEl(null);
+    };
 
   useEffect(() => {
     // A function that sets the orientation state of the tabs.
@@ -125,20 +156,42 @@ function Header({ children }) {
                     </Icon>
                   }
                 />
-                <Tab
-                  label="Settings"
-                  icon={
-                    <Icon fontSize="small" sx={{ mt: -0.25 }}>
-                      settings
-                    </Icon>
-                  }
-                />
+                  <Tab
+                      label="settings"
+                      icon={
+                          <Icon fontSize="small" sx={{ mt: -0.25 }}>
+                              settings
+                          </Icon>
+                      } onClick={handleMenuOpen}
+                  />
+                  <Menu
+                      anchorEl={anchorEl}
+                      open={Boolean(anchorEl)}
+                      onClose={handleMenuClose}
+                  >
+                      <MenuItem onClick={handleLogoutClick}>Disconnect</MenuItem>
+                      <MenuItem onClick={handleMenuClose}>Update</MenuItem>
+                  </Menu>
               </Tabs>
             </AppBar>
           </Grid>
         </Grid>
         {children}
       </Card>
+        <Dialog open={logoutDialogOpen} onClose={handleLogoutCancel}>
+            <DialogTitle>Confirm Logout</DialogTitle>
+            <DialogContent>
+                <MDTypography variant="body1" fontWeight="regular">
+                    Are you sure you want to log out?
+                </MDTypography>
+            </DialogContent>
+            <DialogActions>
+                <Button onClick={handleLogoutCancel}>Cancel</Button>
+                <Button onClick={handleLogoutConfirm} color="error">
+                    Logout
+                </Button>
+            </DialogActions>
+        </Dialog>
     </MDBox>
   );
 }
