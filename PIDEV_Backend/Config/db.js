@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
     try {
-        const connectionString = 'mongodb://localhost:27017/PIDEV';
+        const connectionString = 'REDACTED';
 
         await mongoose.connect(connectionString, {
             useNewUrlParser: true,
