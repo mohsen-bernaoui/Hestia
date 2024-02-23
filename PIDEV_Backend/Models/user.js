@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const {compare} = require("bcrypt");
 
 const userSchema = new mongoose.Schema({
     firstName : {
@@ -34,6 +35,14 @@ const userSchema = new mongoose.Schema({
         default: 'jobSeeker',
     },
 });
+
+userSchema.methods.isValidPassword = async function (password) {
+    try {
+        return await compare(password, this.password);
+    } catch (error) {
+        throw error;
+    }
+};
 
 const User = mongoose.model('User', userSchema);
 
