@@ -4,7 +4,7 @@ const passport = require('../Config/passport');
 const User = require('../Models/user');
 
 
-export const registerUser = async (req, res) => {
+const registerUser = async (req, res) => {
     try {
         const { firstName, lastName, birthDate, username, email, password, role } = req.body;
 
@@ -28,7 +28,7 @@ export const registerUser = async (req, res) => {
     }
 };
 
-export const loginUser = async (req, res, next) => {
+const loginUser = async (req, res, next) => {
     passport.authenticate('local', { session: false }, async (err, user, info) => {
         try {
             if (err || !user) {
@@ -56,4 +56,9 @@ export const loginUser = async (req, res, next) => {
             return res.status(500).json({ error: 'Internal Server Error' });
         }
     })(req, res, next);
+};
+
+module.exports = {
+    registerUser,
+    loginUser,
 };
