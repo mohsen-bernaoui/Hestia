@@ -3,7 +3,7 @@ const BASE_URL = 'http://localhost:3001';
 
 export const getUserProfile = async (username: string) => {
     try {
-      const response = await fetch(`${BASE_URL}/auth/profiles/${username}`);
+      const response = await fetch(`${BASE_URL}/user/profiles/${username}`);
       
       if (response.ok) {
         const data = await response.json();
