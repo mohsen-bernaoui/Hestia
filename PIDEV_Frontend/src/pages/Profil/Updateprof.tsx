@@ -3,28 +3,48 @@
 import DefaultLayout from '../../layout/DefaultLayout';
 import { validateFirstName, validateLastName,validateUserName,validateEmail,validationLocation,validationPhoneNumber} from '../Profil/validation';
 import Sidebarprofil from './Sidebar';
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import DatePickerOne from '../../components/Forms/DatePicker/DatePickerOne';
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
- 
+
+
     const [formData, setFormData] = useState({
       firstName: '',
       lastName: '',
       userName: '',
+      birthDate: '',
       email: '',
       location:'',
       phonenumber:'',
     });
-    const [errors, setErrors] = useState({
+  useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+
+    console.log('User Information:', storedUser);
+
+    // Pre-fill the form data
+    setFormData({
+      firstName: storedUser.firstName || '',
+      lastName: storedUser.lastName || '',
+      userName: storedUser.userName || '',
+      birthDate: storedUser.birthDate || '',
+      email: storedUser.email || '',
+      location: storedUser.location || '',
+      phonenumber: storedUser.phonenumber || '',
+    });
+  }, []);
+
+  const [errors, setErrors] = useState({
       firstName: '',
       lastName: '',
       userName: '',
+      birthDate: '',
       email: '',
       location:'',
       phonenumber:'',
     });
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleInputChange = (e: { target: { name: string; value: string } }) => {
       const { name, value } = e.target;
       let errorMessage = '';
       if (name === 'firstName') {
@@ -49,6 +69,10 @@ const UpdateProfile = () => {
         [name]: value,
       });
     };
+
+  const handleDateChange = (value: string) => {
+    handleInputChange({ target: { name: 'birthday', value } });
+  };
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       if (Object.values(errors).every((error) => error === '')) {
@@ -85,6 +109,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="FirstName"
                 name='firstName'
+                value={formData.firstName}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.firstName ? 'border-red-500' : '' 
@@ -102,6 +127,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="LastName"
                 name='lastName'
+                value={formData.lastName}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.lastName ? 'border-red-500' : '' 
@@ -115,7 +141,9 @@ const UpdateProfile = () => {
               <label className="mb-3 block text-black dark:text-white">
                 Birthday
               </label>
-              <DatePickerOne/>
+              <DatePickerOne
+                  value={formData.birthDate}
+                  onChange={handleDateChange}/>
             </div>
             <div>
               <label className="mb-3 block text-black dark:text-white">
@@ -125,6 +153,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="UserName"
                 name='userName'
+                value={formData.userName}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.userName ? 'border-red-500' : '' 
@@ -142,6 +171,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="Email"
                 name='email'
+                value={formData.email}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.email ? 'border-red-500' : '' 
