@@ -66,7 +66,7 @@ const UpdateProfile = () => {
     <Sidebarprofil activeSection={activeSection} setActiveSection={setActiveSection} />
 
     <div className="flex-1 ml-64 items-center justify-center "> 
-      <div className="grid grid-cols-1 gap-9 sm:grid-cols-2">
+      <div className="gap-9 ">
         <div className={`rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center`}>
           <div className="border-b border-stroke py-4 px-6.5 dark:border-strokedark w-full text-center">
             <h3 className="font-medium text-black dark:text-white">
