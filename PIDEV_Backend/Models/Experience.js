@@ -19,6 +19,7 @@ const experienceSchema = new mongoose.Schema({
     description: {
         type: String,
     },
+
 });
 const Experience = mongoose.model('Experience', experienceSchema);
 

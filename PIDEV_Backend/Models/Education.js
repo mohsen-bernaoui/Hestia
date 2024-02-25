@@ -17,3 +17,6 @@ const educationSchema = new mongoose.Schema({
         type: Date,
     },
 });
+const Education = mongoose.model('Experience', educationSchema);
+
+module.exports = Education;

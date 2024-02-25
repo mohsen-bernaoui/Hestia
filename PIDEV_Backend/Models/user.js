@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
 const {compare} = require("bcrypt");
-
+import Experience from './Experience';
+import Education from './Education';
+import Project from './Project';
 const userSchema = new mongoose.Schema({
     firstName : {
         type: String,
@@ -39,7 +41,13 @@ const userSchema = new mongoose.Schema({
     },
     phoneNumber:{
         type:String,
-    }
+    },
+    title:{
+        type:String,
+    },
+    experience:[Experience],
+    education:[Education],
+    project:[Project],
 });
 
 userSchema.methods.isValidPassword = async function (password) {
