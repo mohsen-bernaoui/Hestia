@@ -1,7 +1,11 @@
 import flatpickr from 'flatpickr';
 import { useEffect } from 'react';
 
-const DatePickerOne = () => {
+interface DatePickerOneProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+const DatePickerOne : React.FC<DatePickerOneProps> = ({ value, onChange }) => {
   useEffect(() => {
     // Init flatpickr
     flatpickr('.form-datepicker', {
@@ -25,6 +29,8 @@ const DatePickerOne = () => {
         <input
           className="form-datepicker w-full rounded border-[1.5px] border-stroke bg-transparent px-5 py-3 font-normal outline-none transition focus:border-primary active:border-primary dark:border-form-strokedark dark:bg-form-input dark:focus:border-primary"
           placeholder="mm/dd/yyyy"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
           data-class="flatpickr-right"
         />
 
