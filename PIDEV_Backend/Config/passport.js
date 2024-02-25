@@ -1,5 +1,6 @@
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
+const LinkedInStrategy = require('passport-linkedin-oauth2').Strategy;
 const JwtStrategy = require('passport-jwt').Strategy;
 const { ExtractJwt } = require('passport-jwt');
 const User = require('../Models/user');
@@ -28,13 +29,12 @@ passport.use(new LocalStrategy({
     }
 }));
 
-
 passport.use(new JwtStrategy({
     jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-    secretOrKey: 'Baha27777410',
-}, async (payload, done) => {
+    secretOrKey: process.env.ACCESS_TOKEN_SECRET,
+}, async (jwtPayload, done) => {
     try {
-        const user = await User.findById(payload.sub);
+        const user = await User.findById(jwtPayload.sub);
 
         if (!user) {
             return done(null, false);
@@ -46,4 +46,27 @@ passport.use(new JwtStrategy({
     }
 }));
 
+passport.use(new LinkedInStrategy({
+    clientID: process.env.LINKEDIN_CLIENT_ID,
+    clientSecret: process.env.LINKEDIN_CLIENT_SECRET,
+    callbackURL: "http://localhost:3001/auth/linkedin/callback",
+    scope: ['r_liteprofile', 'r_emailaddress', 'openid'],
+}, (token, tokenSecret, profile, done) => {
+    return done(null, profile);
+}));
+
+passport.serializeUser((user, done) => {
+    done(null, user.id);
+});
+
+passport.deserializeUser(async (id, done) => {
+    try {
+        const user = await User.findById(id);
+        done(null, user);
+    } catch (error) {
+        done(error);
+    }
+});
+
 module.exports = passport;
+

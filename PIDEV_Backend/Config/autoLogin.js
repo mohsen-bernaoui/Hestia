@@ -1,3 +1,5 @@
+const User = require("../Models/user")
+const jwt = require("jsonwebtoken");
 const autoLogin = async (req, res, next) => {
     try {
         const authToken = req.cookies.authToken;
@@ -6,16 +8,26 @@ const autoLogin = async (req, res, next) => {
 
             return next();
         }
-        const decoded = jwt.verify(authToken, 'Baha27777410');
+
+
+        const decoded = jwt.verify(authToken, process.env.ACCESS_TOKEN_SECRET);
+
+
         const user = await User.findById(decoded.sub);
+
         if (!user) {
+
             return next();
         }
+
+
         req.login(user, { session: false }, (error) => {
             if (error) {
                 console.error('Auto-login failed:', error);
                 return next();
             }
+
+
             return next();
         });
     } catch (error) {
@@ -23,5 +35,11 @@ const autoLogin = async (req, res, next) => {
         return next();
     }
 };
+
+const generateAccessToken = (user) => {
+    const accessTokenPayload = { sub: user.username, email: user.email, role: user.role };
+    return jwt.sign(accessTokenPayload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15m' });
+};
+
 
 module.exports = autoLogin;

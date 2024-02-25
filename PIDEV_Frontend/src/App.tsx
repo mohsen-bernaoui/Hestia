@@ -16,6 +16,7 @@ import Tables from './pages/Tables';
 import Alerts from './pages/UiElements/Alerts';
 import Buttons from './pages/UiElements/Buttons';
 import UpdateProfile from './pages/Profil/Updateprof';
+import Unauthorized from './pages/ErrorPages/unauthorized.tsx';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -39,6 +40,14 @@ function App() {
             <>
               <PageTitle title="eCommerce Dashboard | TailAdmin - Tailwind CSS Admin Dashboard Template" />
               <ECommerce />
+            </>
+          }
+        />
+        <Route
+          path="/Unauthorized"
+          element={
+            <>
+              <Unauthorized />
             </>
           }
         />
@@ -154,5 +163,6 @@ function App() {
     </>
   );
 }
+
 
 export default App;

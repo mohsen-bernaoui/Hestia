@@ -1,23 +1,29 @@
+require('dotenv').config();
 const express = require('express');
+const cookieParser = require('cookie-parser');
 const userRoutes = require('./Routes/user');
+const authRoutes = require('./Routes/auth');
 const morgan = require('morgan');
 const bodyParser = require('body-parser');
 const helmet = require('helmet');
 const cors = require('cors')
 const {contains} = require("validator");
 const connectDB = require('./Config/db');
+const passport = require('passport')
 
 const app = express();
+app.use(cookieParser());
 
 connectDB();
+
 
 app.use(morgan('dev'));
 app.use(bodyParser.json());
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
-app.use('/auth',userRoutes);
-
+app.use('/auth', authRoutes);
+app.use('/user', userRoutes);
 
 
 const PORT = process.env.PORT || 3001;
