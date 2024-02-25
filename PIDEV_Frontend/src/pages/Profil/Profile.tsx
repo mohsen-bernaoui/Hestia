@@ -15,46 +15,48 @@ interface UserData {
 const Profile = () => {
   const navigate = useNavigate()
   const [userData, setUserData] = useState<UserData | null>(null);
+  const [user, setUser] = useState<any>(null);
 
-  useEffect(() => {
-    const authToken = localStorage.getItem('token');
-    if (authToken) {
-      const storedUserData = localStorage.getItem('userData');
+    useEffect(() => {
+        const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+        setUser(storedUser);
+        console.log('User Information:', storedUser);
 
-      if (storedUserData) {
-        const parsedUserData = JSON.parse(storedUserData);
-        setUserData(parsedUserData);
-      } else {
-        // Fetch user data from the server if not available in local storage
-        fetch('http://localhost:3001/user/profile', {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${authToken}`,
-          },
-        })
-          .then(response => {
-            if (!response.ok) {
-              console.error('Auto-login failed:', response.statusText);
-              navigate('/auth/signin');
+        const authToken = localStorage.getItem('token');
+        if (authToken) {
+            const storedUserData = localStorage.getItem('userData');
+
+            if (storedUserData) {
+                const parsedUserData = JSON.parse(storedUserData);
+                setUserData(parsedUserData);
             } else {
-              console.log('Auto-login successful');
-              return response.json();
+                fetch('http://localhost:3001/user/profile', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`,
+                    },
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            console.error('Auto-login failed:', response.statusText);
+                            navigate('/auth/signin');
+                        } else {
+                            console.log('Auto-login successful');
+                            return response.json();
+                        }
+                    })
+                    .then(user => {
+                        localStorage.setItem('userData', JSON.stringify(user));
+                        setUserData(user);
+                        console.log('User Data:', user);
+                    })
+                    .catch(error => {
+                        console.error('An error occurred during auto-login:', error);
+                    });
             }
-          })
-          .then(user => {
-            localStorage.setItem('userData', JSON.stringify(user));
-
-            setUserData(user);
-
-            console.log('User Data:', user);
-          })
-          .catch(error => {
-            console.error('An error occurred during auto-login:', error);
-          });
-      }
-    }
-  }, [navigate]);
+        }
+    }, []);
 
 
 
@@ -228,7 +230,7 @@ const Profile = () => {
             <div className="mt-4 mr-150">
               <h3 className="mb-1.5 text-2xl font-semibold text-black dark:text-white">
                 {/* Display user's full name */}
-                {userData && `${userData.firstName} ${userData.lastName}`}
+                  {user && `${user.firstName} ${user.lastName}`}
               </h3>
 
 
