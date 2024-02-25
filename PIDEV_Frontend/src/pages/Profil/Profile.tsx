@@ -3,9 +3,22 @@ import DefaultLayout from '../../layout/DefaultLayout';
 import CoverOne from '../../images/cover/cover-01.png';
 import userSix from '../../images/user/user-06.png';
 import { Link } from 'react-router-dom';
+import {ChangeEvent, useState } from 'react';
 import '@fortawesome/fontawesome-free/css/all.css';
-//import { useState } from 'react';
+
 const Profile = () => {
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null)
+  const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = event.target.files?.[0];
+
+    if (selectedFile) {
+      const imageUrl = URL.createObjectURL(selectedFile);
+      setSelectedImage(imageUrl);
+    }
+  };
+ 
+   
 
   return (
     <DefaultLayout>
@@ -51,10 +64,15 @@ const Profile = () => {
             </label>
           </div>
         </div>
+
         <div className="px-4 pb-6 text-center lg:pb-8 xl:pb-11.5">
           <div className="relative z-30 ml-10 -mt-22 h-30 w-full max-w-30 rounded-full bg-white/20 p-1 backdrop-blur sm:h-44 sm:max-w-44 sm:p-3">
             <div className="relative drop-shadow-2">
-              <img src={userSix} alt="profile" />
+            {selectedImage ? (
+            <img src={selectedImage} alt="profile" />
+          ) : (
+            <img src={userSix} alt="profile" />
+          )}
               <label
                 htmlFor="profile"
                 className="absolute bottom-0 right-0 flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-full bg-primary text-white hover:bg-opacity-90 sm:bottom-2 sm:right-2"
@@ -85,6 +103,7 @@ const Profile = () => {
                   name="profile"
                   id="profile"
                   className="sr-only"
+                  onChange={handleImageChange}
                 />
               </label>
             </div>
@@ -101,43 +120,54 @@ const Profile = () => {
           </div>
           
         </div>
-        <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark">
-            <div className="border-b border-stroke py-4 px-6.5 dark:border-strokedark">
-              <h3 className="font-medium text-black dark:text-white">
-                Profil Information
-              </h3>
-             
+         {/* ********************Profile Information */}
+         <div className="rounded-md bg-white border border-stroke shadow-md dark:border-strokedark dark:bg-boxdark mt-8 p-6">
+        <div className="border-b border-stroke pb-4 mb-4 dark:border-strokedark">
+          <h3 className="text-lg font-medium text-black dark:text-white">
+            Profile Information
+          </h3>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {[
+            { label: 'Full Name', value: 'John Doe' },
+            { label: 'Mobile', value: '+1 (123) 456-7890' },
+            { label: 'Email', value: 'john.doe@example.com' },
+            { label: 'Location', value: 'City, Country' },
+          ].map((item, index) => (
+            <div key={index} className="mb-4">
+              <span className="text-sm text-gray-500 dark:text-gray-300">
+                {item.label}
+              </span>
+              <p className="text-lg font-semibold text-gray-800 dark:text-white">
+                {item.value}
+              </p>
             </div>
-           
-            <div className="flex flex-col gap-5.5 p-6.5">
-            <div className="flex flex-col">
-               <span className="text-sm text-gray-500 dark:text-gray-300">Full Name</span>
-               <label className="text-lg font-semibold text-gray-800 dark:text-white">John Doe</label>
-            </div>
-           <div className="flex flex-col">
-                <span className="text-sm text-gray-500 dark:text-gray-300">Mobile</span>
-                <label className="text-lg font-semibold text-gray-800 dark:text-white">+1 (123) 456-7890</label>
-           </div>
-          <div className="flex flex-col">
-               <span className="text-sm text-gray-500 dark:text-gray-300">Email</span>
-              <label className="text-lg font-semibold text-gray-800 dark:text-white">john.doe@example.com</label>
-          </div>
-           <div className="flex flex-col">
-              <span className="text-sm text-gray-500 dark:text-gray-300">Location</span>
-             <label className="text-lg font-semibold text-gray-800 dark:text-white">City, Country</label>
-          </div>
-            </div>
-          </div>
+          ))}
+        </div>
+      </div>
+
           {/* *******************************Experience********   */ }
           <div className="rounded-md bg-white border border-stroke shadow-md dark:border-strokedark dark:bg-boxdark">
           <div className="flex items-center justify-between border-b border-stroke p-4 px-6.5 dark:border-strokedark">
            <h3 className="font-medium text-lg text-black dark:text-white">
              Experience
            </h3>
-           <span className="text-gray-500 hover:text-gray-700 cursor-pointer">
+           <span className="text-gray-500 hover:text-gray-700 cursor-pointer"
+                  onClick={() => setShowAddForm(!showAddForm)}
+           >
            <i className="fas fa-plus"></i> Add Experience
            </span>
           </div>
+          {showAddForm && (
+          <div className="mb-4">
+               <label className="mb-3 block text-black dark:text-white">Title</label>
+               <input
+                  type="file"
+                  className="w-full cursor-pointer rounded-lg border-[1.5px] border-stroke bg-transparent outline-none transition file:mr-5 file:border-collapse file:cursor-pointer file:border-0 file:border-r file:border-solid file:border-stroke file:bg-whiter file:py-3 file:px-5 file:hover:bg-primary file:hover:bg-opacity-10 focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:file:border-form-strokedark dark:file:bg-white/30 dark:file:text-white dark:focus:border-primary"
+                />
+          </div>
+        )}
           <div className="flex flex-col p-6.5">
           <div className="mb-4">
              <h4 className="text-lg font-semibold text-gray-800 dark:text-white">
@@ -219,9 +249,10 @@ const Profile = () => {
       <p className="text-sm text-gray-500 dark:text-gray-300">Online Platform - Completion Year</p>
     </div>
 
-    {/* Add more education entries as needed */}
+
   </div>
 </div>
+
 
       </div>
     </DefaultLayout>

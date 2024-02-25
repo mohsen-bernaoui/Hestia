@@ -57,8 +57,49 @@ const loginUser = async (req, res, next) => {
         }
     })(req, res, next);
 };
+///update profil
+const updateprofile = async(req,res) =>{
+    try{
+      
+        const{firstName,lastName,birthDate,username,location,phoneNumber}=req.body;
+        const userToUpdate = await User.findById(req.params.id);
+        if (!userToUpdate) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+        userToUpdate.firstName=firstName;
+        userToUpdate.lastName=lastName;
+        userToUpdate.birthDate=birthDate;
+        userToUpdate.username=username;
+        userToUpdate.phoneNumber=phoneNumber;
+        userToUpdate.location=location;
+        await userToUpdate.save();
+        res.json({message: 'Profile updated successfully',userToUpdate});
+    }catch(error){
+        console.error(error);
+        res.status(500).json({error:'Internal server Error'});
+    }
+}
+// view other profil
+const getinfouser = async(req,res) =>{
+    try {
+        const { username } = req.params;
+        console.log('Username:', username);
+        const userProfile = await User.findOne({ username });
+    
+        if (!userProfile) {
+          return res.status(404).json({ message: 'User profile not found' });
+        }
+    
+        res.json(userProfile);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Internal Server Error' });
+    }
+};
 
 module.exports = {
     registerUser,
     loginUser,
+    updateprofile,
+    getinfouser,
 };
