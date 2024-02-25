@@ -15,46 +15,48 @@ interface UserData {
 const Profile = () => {
   const navigate = useNavigate()
   const [userData, setUserData] = useState<UserData | null>(null);
+  const [user, setUser] = useState<any>(null);
 
-  useEffect(() => {
-    const authToken = localStorage.getItem('token');
-    if (authToken) {
-      const storedUserData = localStorage.getItem('userData');
+    useEffect(() => {
+        const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+        setUser(storedUser);
+        console.log('User Information:', storedUser);
 
-      if (storedUserData) {
-        const parsedUserData = JSON.parse(storedUserData);
-        setUserData(parsedUserData);
-      } else {
-        // Fetch user data from the server if not available in local storage
-        fetch('http://localhost:3001/user/profile', {
-          method: 'GET',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${authToken}`,
-          },
-        })
-          .then(response => {
-            if (!response.ok) {
-              console.error('Auto-login failed:', response.statusText);
-              navigate('/auth/signin');
+        const authToken = localStorage.getItem('token');
+        if (authToken) {
+            const storedUserData = localStorage.getItem('userData');
+
+            if (storedUserData) {
+                const parsedUserData = JSON.parse(storedUserData);
+                setUserData(parsedUserData);
             } else {
-              console.log('Auto-login successful');
-              return response.json();
+                fetch('http://localhost:3001/user/profile', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`,
+                    },
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            console.error('Auto-login failed:', response.statusText);
+                            navigate('/auth/signin');
+                        } else {
+                            console.log('Auto-login successful');
+                            return response.json();
+                        }
+                    })
+                    .then(user => {
+                        localStorage.setItem('userData', JSON.stringify(user));
+                        setUserData(user);
+                        console.log('User Data:', user);
+                    })
+                    .catch(error => {
+                        console.error('An error occurred during auto-login:', error);
+                    });
             }
-          })
-          .then(user => {
-            localStorage.setItem('userData', JSON.stringify(user));
-
-            setUserData(user);
-
-            console.log('User Data:', user);
-          })
-          .catch(error => {
-            console.error('An error occurred during auto-login:', error);
-          });
-      }
-    }
-  }, [navigate]);
+        }
+    }, []);
 
 
 
@@ -172,21 +174,19 @@ const Profile = () => {
             </div>
           </div>
           <div className="mt-4 mr-150  ">
-            <h3 className="mb-1.5 text-2xl  font-semibold text-black dark:text-white">
-              Danish Heilium
-            </h3>
+          <h3 className="mb-1.5 text-2xl font-semibold text-black dark:text-white">
+                {/* Display user's full name */}
+                  {user && `${user.firstName} ${user.lastName}`}
+              </h3>
            
             <p className="font-medium">Ui/Ux Designer</p>
             <Link to="/profile/update"className="float-right -mt-7 text-gray-500 hover:text-gray-700 cursor-pointer">
               <i className="fas fa-pencil-alt text-gray-500"></i>
              </Link>
-                <span>Edit</span>
-
+                
             </div>
           </div>
 
-          {/* User details section */}
-         
         
           
         </div>
@@ -201,7 +201,7 @@ const Profile = () => {
             <div className="flex flex-col gap-5.5 p-6.5">
             <div className="flex flex-col">
                <span className="text-sm text-gray-500 dark:text-gray-300">Full Name</span>
-               <label className="text-lg font-semibold text-gray-800 dark:text-white">John Doe</label>
+               <label className="text-lg font-semibold text-gray-800 dark:text-white"> {user && `${user.firstName} ${user.lastName}`}</label>
             </div>
            <div className="flex flex-col">
                 <span className="text-sm text-gray-500 dark:text-gray-300">Mobile</span>
@@ -209,7 +209,7 @@ const Profile = () => {
            </div>
           <div className="flex flex-col">
                <span className="text-sm text-gray-500 dark:text-gray-300">Email</span>
-              <label className="text-lg font-semibold text-gray-800 dark:text-white">john.doe@example.com</label>
+              <label className="text-lg font-semibold text-gray-800 dark:text-white">  {user && `${user.email}`}</label>
           </div>
            <div className="flex flex-col">
               <span className="text-sm text-gray-500 dark:text-gray-300">Location</span>
