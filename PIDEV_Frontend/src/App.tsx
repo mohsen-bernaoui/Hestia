@@ -17,7 +17,7 @@ import Alerts from './pages/UiElements/Alerts';
 import Buttons from './pages/UiElements/Buttons';
 import UpdateProfile from './pages/Profil/Updateprof';
 import OtherProfile from './pages/Profil/viewotheruser';
-import Unauthorized from './pages/ErrorPages/unauthorized.tsx';
+//import Unauthorized from './pages/ErrorPages/unauthorized.tsx';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -44,14 +44,14 @@ function App() {
             </>
           }
         />
-        <Route
+        {/* <Route
           path="/Unauthorized"
           element={
             <>
               <Unauthorized />
             </>
           }
-        />
+        /> */}
         <Route
           path="/calendar"
           element={

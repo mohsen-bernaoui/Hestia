@@ -5,7 +5,7 @@ import DefaultLayout from '../../layout/DefaultLayout';
 import CoverOne from '../../images/cover/cover-01.png';
 import userSix from '../../images/user/user-06.png';
 
-import {ChangeEvent, useState } from 'react';
+import {ChangeEvent } from 'react';
 import '@fortawesome/fontawesome-free/css/all.css';
 
 interface UserData {
@@ -73,6 +73,7 @@ const Profile = () => {
    
 
   return (
+    
       <DefaultLayout>
         {/* Breadcrumb component */}
         <Breadcrumb pageName="Profile" />
@@ -180,7 +181,7 @@ const Profile = () => {
               <i className="fas fa-pencil-alt text-gray-500"></i>
              </Link>
                 <span>Edit</span>
-              </label>
+
             </div>
           </div>
 
@@ -302,28 +303,26 @@ const Profile = () => {
       </div>
        {/* *******************************project********   */ }
        <div className="rounded-md bg-white border border-stroke shadow-md dark:border-strokedark dark:bg-boxdark">
-  <div className="flex items-center justify-between border-b border-stroke p-4 px-6.5 dark:border-strokedark">
-    <h3 className="font-medium text-lg text-black dark:text-white">
-      Projects
-    </h3>
-    <span className="text-gray-500 hover:text-gray-700 cursor-pointer">
-      <i className="fas fa-plus"></i> Add Project
-    </span>
-  </div>
+      <div className="flex items-center justify-between border-b border-stroke p-4 px-6.5 dark:border-strokedark">
+       <h3 className="font-medium text-lg text-black dark:text-white">
+       Projects
+       </h3>
+       <span className="text-gray-500 hover:text-gray-700 cursor-pointer">
+        <i className="fas fa-plus"></i> Add Project
+       </span>
+      </div>
   
-  <div className="flex flex-col p-6.5">
-    <div className="mb-4">
-      <h4 className="text-lg font-semibold text-gray-800 dark:text-white">
+      <div className="flex flex-col p-6.5">
+       <div className="mb-4">
+         <h4 className="text-lg font-semibold text-gray-800 dark:text-white">
         E-Commerce Website
-      </h4>
+        </h4>
       <p className="text-sm text-gray-500 dark:text-gray-300">2021 - Ongoing</p>
       <p className="text-gray-600 dark:text-gray-400">
         Developed a fully functional e-commerce website with features such as product catalog, user authentication, and online payment integration.
-      </p>
-    </div>
-
-              {/* Project Entry 2 */}
-              <div className="mb-4">
+       </p>
+      </div>
+      <div className="mb-4">
                 <h4 className="text-lg font-semibold text-gray-800 dark:text-white">
                   Task Management App
                 </h4>
@@ -363,13 +362,12 @@ const Profile = () => {
                 </h4>
                 <p className="text-sm text-gray-500 dark:text-gray-300">Online Platform - Completion Year</p>
               </div>
-
-    {/* Add more education entries as needed */}
   </div>
 </div>
 
-      </div>
+      
     </DefaultLayout>
+    
   );
 };
 

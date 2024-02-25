@@ -22,6 +22,7 @@
     "axios": "^1.6.7",
     "flatpickr": "^4.6.13",
     "headlessui": "^0.0.0",
+    "jsonwebtoken": "^9.0.2",
     "jsvectormap": "^1.5.3",
     "jwt-decode": "^4.0.0",
     "linkedin-api-client": "^0.3.0",

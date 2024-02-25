@@ -6,8 +6,8 @@ import axios from 'axios';
 import LogoDark from '../../images/logo/logo-dark.svg';
 import Logo from '../../images/logo/logo.svg';
 import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
-import { jwtDecode } from 'jwt-decode';
 
+import {jwtDecode} from 'jwt-decode';
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
