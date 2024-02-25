@@ -34,6 +34,12 @@ const userSchema = new mongoose.Schema({
         enum: ['admin', 'jobSeeker', 'professional', 'teacher'],
         default: 'jobSeeker',
     },
+    location:{
+        type:String,
+    },
+    phoneNumber:{
+        type:String,
+    }
 });
 
 userSchema.methods.isValidPassword = async function (password) {
