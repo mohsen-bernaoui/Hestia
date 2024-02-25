@@ -28,7 +28,8 @@ const loginUser = async (req, res, next) => {
 
                 res.cookie('jwt', refreshToken, { httpOnly: true, secure: false, sameSite: 'none', maxAge: 7 * 24 * 60 * 60 * 1000 });
 
-                return res.json({ accessToken });
+
+                return res.json({ accessToken, user});
             });
         } catch (error) {
             return res.status(500).json({ error: 'Internal Server Error' });

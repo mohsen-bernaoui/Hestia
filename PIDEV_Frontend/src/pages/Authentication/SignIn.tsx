@@ -6,8 +6,8 @@ import axios from 'axios';
 import LogoDark from '../../images/logo/logo-dark.svg';
 import Logo from '../../images/logo/logo.svg';
 import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
-import { jwtDecode } from 'jwt-decode';
 
+import {jwtDecode} from 'jwt-decode';
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,7 +39,9 @@ const SignIn: React.FC = () => {
     event.preventDefault();
     try {
       const response = await axios.post('http://localhost:3001/auth/login', { email, password });
-      const accessToken = response.data.accessToken;
+      const { accessToken, user } = response.data;
+      console.log('User Information:', user);
+      localStorage.setItem('user', JSON.stringify(user));
       const decodedToken: any = jwtDecode(accessToken);
       const userRole = decodedToken.role;
       localStorage.setItem('accessToken', accessToken);

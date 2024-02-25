@@ -1,5 +1,5 @@
-import React, { ReactNode } from 'react';
-
+import { ReactNode } from 'react';
+import * as React from 'react';
 
 
 const DefaultLayoutLogin: React.FC<{ children: ReactNode }> = ({ children }) => {
