@@ -16,6 +16,6 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "src/lib.d.ts"],
+  "include": ["src", "src/lib.d.ts","node_modules/jwt-decode" ],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
