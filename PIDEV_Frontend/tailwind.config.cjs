@@ -16,6 +16,8 @@ module.exports = {
     },
     extend: {
       colors: {
+        green:'#008000',
+        red:'#FF0000',
         current: 'currentColor',
         transparent: 'transparent',
         white: '#FFFFFF',
