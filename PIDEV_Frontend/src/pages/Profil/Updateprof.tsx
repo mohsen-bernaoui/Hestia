@@ -7,7 +7,7 @@ import {useEffect, useState} from 'react';
 import DatePickerOne from '../../components/Forms/DatePicker/DatePickerOne';
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
-  const [user, setUser] = useState<any>(null);
+
 
     const [formData, setFormData] = useState({
       firstName: '',
@@ -20,7 +20,7 @@ const UpdateProfile = () => {
     });
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
-    setUser(storedUser);
+
     console.log('User Information:', storedUser);
 
     // Pre-fill the form data
