@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const {compare} = require("bcrypt");
+const bcrypt = require("bcrypt");
 
 const userSchema = new mongoose.Schema({
     firstName : {
@@ -48,6 +49,16 @@ userSchema.methods.isValidPassword = async function (password) {
     } catch (error) {
         throw error;
     }
+};
+userSchema.methods.comparePassword = async function(candidatePassword) {
+  try {
+    // Use bcrypt's compare function to compare passwords
+    const isMatch = await bcrypt.compare(candidatePassword, this.password);
+    return isMatch;
+  } catch (error) {
+    console.error('Error comparing passwords:', error);
+    throw new Error('Internal Server Error');
+  }
 };
 
 const User = mongoose.model('User', userSchema);

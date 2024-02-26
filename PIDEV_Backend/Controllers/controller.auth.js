@@ -3,6 +3,7 @@ const jwt = require("jsonwebtoken");
 const User = require("../Models/user");
 const asyncHandler = require("../Config/asyncHandler");
 const autoLogin = require("../Config/autoLogin");
+const bcrypt = require("bcrypt");
 
 
 const loginUser = async (req, res, next) => {
@@ -29,7 +30,7 @@ const loginUser = async (req, res, next) => {
                 res.cookie('jwt', refreshToken, { httpOnly: true, secure: false, sameSite: 'none', maxAge: 7 * 24 * 60 * 60 * 1000 });
 
 
-                return res.json({ accessToken, user});
+                return res.json({ accessToken, user });
             });
         } catch (error) {
             return res.status(500).json({ error: 'Internal Server Error' });
@@ -92,9 +93,9 @@ const refreshToken = async (req, res) => {
 
 const logout = (req, res) => {
     const cookies = req.cookies
-    if(!cookies?.jwt) return res.sendStatus(204)
-    res.clearCookie('jwt', { httpOnly: true, sameSite: 'None', secure: true})
-    res.json({message: 'cookie cleared'})
+    if (!cookies?.jwt) return res.sendStatus(204)
+    res.clearCookie('jwt', { httpOnly: true, sameSite: 'None', secure: true })
+    res.json({ message: 'cookie cleared' })
 }
 
 
@@ -116,6 +117,34 @@ const handleLinkedInCallback = async (req, res) => {
         res.status(500).json({ error: 'Internal Server Error' });
     }
 };
+const updatePassword = async (req, res) => {
+    const { userId, newPassword, oldPassword } = req.body;
+
+    try {
+        // Find the user by userId
+        const user = await User.findById(userId);
+
+        // Check if the old password matches
+        const isMatch = await user.comparePassword(oldPassword);
+        if (!isMatch) {
+            return res.status(401).json({ error: 'Invalid old password' });
+        } else {
+            // Hash the new password
+            const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+            user.password = hashedPassword;
+            await user.save();
+
+            res.json({ message: 'Password updated successfully' });
+        }
+
+    } catch (error) {
+        console.error('Error updating password:', error);
+        res.status(500).json({ error: 'Internal Server Error' });
+    }
+};
+
+
 
 
 module.exports = {
@@ -123,4 +152,5 @@ module.exports = {
     refreshToken,
     logout,
     handleLinkedInCallback,
+    updatePassword,
 };
