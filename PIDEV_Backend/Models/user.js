@@ -47,7 +47,7 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ['Homme', 'Femme'],
         default: 'Homme',
-    }
+    },
     location:{
         type:String,
     },
