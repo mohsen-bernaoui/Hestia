@@ -18,5 +18,5 @@ router.post('/linkedin/callback', (req, res) => {
 router.get('/autoLogin', autoLogin, (req, res) => {
     res.json({ message: 'This is a protected route. User may be auto-logged in.' });
 });
-
+router.post('/updatePassword', authController.updatePassword);
 module.exports = router;

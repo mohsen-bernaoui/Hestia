@@ -1,7 +1,7 @@
 import Breadcrumb from '../components/Breadcrumbs/Breadcrumb';
 import userThree from '../images/user/user-03.png';
 import DefaultLayout from '../layout/DefaultLayout';
-
+import { Link } from 'react-router-dom';
 const Settings = () => {
   return (
     <DefaultLayout>
@@ -193,6 +193,11 @@ const Settings = () => {
                   </div>
 
                   <div className="flex justify-end gap-4.5">
+                      <Link to="/pages/settings/updatePassword">
+                        <button className="flex justify-center rounded border border-stroke py-2 px-6 font-medium text-black hover:shadow-1 dark:border-strokedark dark:text-white">
+                          Update Password
+                        </button>
+                      </Link>
                     <button
                       className="flex justify-center rounded border border-stroke py-2 px-6 font-medium text-black hover:shadow-1 dark:border-strokedark dark:text-white"
                       type="submit"

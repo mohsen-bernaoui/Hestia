@@ -39,3 +39,25 @@ export const getUserProfile = async (username: string) => {
       throw new Error('Error updating user profile');
     }
   };
+export const UpdatePassword = async (userId: string, oldPassword: string, newPassword: string) => {
+  try {
+    const response = await fetch(`${BASE_URL}/auth/updatePassword`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ userId, oldPassword, newPassword }),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      return data;
+    } else {
+      console.error('Error updating password: 1', response.statusText);
+      throw new Error('Error updating password');
+    }
+  } catch (error) {
+    console.error('Error updating password: 2', error);
+    throw new Error('Error updating password');
+  }
+};

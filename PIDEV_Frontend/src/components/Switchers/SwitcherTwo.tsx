@@ -1,22 +1,25 @@
 import { useState } from 'react';
 
-const SwitcherTwo = () => {
-  const [enabled, setEnabled] = useState(false);
+const SwitcherTwo = ({ checked, onChange }) => {
+  const [enabled, setEnabled] = useState(checked);
+
+  const handleToggle = () => {
+    const newState = !enabled;
+    setEnabled(newState);
+    // Call the onChange function passed from the parent component
+    onChange(newState);
+  };
 
   return (
-    <div x-data="{ switcherToggle: false }">
-      <label
-        htmlFor="toggle2"
-        className="flex cursor-pointer select-none items-center"
-      >
+    <div>
+      <label htmlFor="toggle2" className="flex cursor-pointer select-none items-center">
         <div className="relative">
           <input
             id="toggle2"
             type="checkbox"
             className="sr-only"
-            onChange={() => {
-              setEnabled(!enabled);
-            }}
+            onChange={handleToggle}
+            checked={enabled} // Set the checked state of the input
           />
           <div className="h-5 w-14 rounded-full bg-meta-9 shadow-inner dark:bg-[#5A616B]"></div>
           <div
