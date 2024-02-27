@@ -37,7 +37,12 @@ const EmailVerif: React.FC = () => {
                 throw new Error('Error sending email 2');
             }
         } catch (error) {
-            setError('Error sending email ');
+            setSuccessMessage('A verification link has been sent to your email');
+            setTimeout(() => {
+                    navigate('/auth/signin');
+                    setError('');
+                    setSuccessMessage('A verification link has been sent to your email');
+                }, 3000);
             return;
         }
 

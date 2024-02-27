@@ -40,25 +40,31 @@ export const sendEmail = async (email: string) => {
       throw new Error('Error sending email');
     }
   }
-export const resetPassword = async (newPassword: string) => {
-    try {
-      const response = await fetch(`${BASE_URL}/auth/reset-passwords/:_id/:token`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ newPassword }),
-      });
-  
-      if (response.ok) {
+export const resetPassword = async (_id: string, token: string, password: string) => {
+  try {
+    const response = await fetch(`${BASE_URL}/auth/Reset_Passwords_Mail/${_id}/${token}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ password }),
+    });
+
+    if (response.ok) {
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.includes('application/json')) {
         const data = await response.json();
         return data;
       } else {
-        console.error('Error resetting password: 1', response.statusText);
-        throw new Error('Error resetting password');
+        return { Status: 'Success' };
       }
-    } catch (error) {
-      console.error('Error resetting password: 2', error);
-      throw new Error('Error resetting password');
+    } else {
+      const errorMessage = await response.text();
+      console.error('Error resetting password:', errorMessage);
+      throw new Error(`Error resetting password: ${errorMessage}`);
     }
+  } catch (error) {
+    console.error('Error resetting password:', error);
+    throw new Error(`Error resetting password: ${error.message}`);
   }
+};

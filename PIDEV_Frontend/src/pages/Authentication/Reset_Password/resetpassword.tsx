@@ -9,7 +9,7 @@ const ResetPasswordPage: React.FC = () => {
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const navigate = useNavigate();
-  //const { _id, token } = useParams<{ _id: string; token: string }>();
+  const { _id, token } = useParams<{ _id: string; token: string }>();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -23,20 +23,28 @@ const ResetPasswordPage: React.FC = () => {
     }
 
     try {
-      const response = await resetPassword(password);
-      if (response.Success) {
-        setTimeout(() => {
-          navigate('/auth/signin');
-          setError('');
-          setSuccessMessage('Password reset successfully');
-        }, 3000);
-      } else {
-        console.error('Error resetting password:', response.statusText);
-        throw new Error('Error resetting password');
-      }
-    } catch (error) {
-      setError('Error resetting password');
+    const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+    const userId = storedUser._id;
+
+    if (!userId) {
+        setError('User ID not found');
+        return;
     }
+
+    const response = await resetPassword(userId, token, password);
+    if (response && response.Status === 'Success') {
+        setSuccessMessage('Password reset successfully');
+        setPassword('');
+        setConfirmPassword('');
+        setTimeout(() => {
+            navigate('/auth/signin');
+        }, 3000);
+    } else {
+        setError(response && response.Status ? response.Status : 'Error resetting password. Please try again.');
+    }
+} catch (error) {
+    setError('Error resetting password');
+}
   };
 
   return (
