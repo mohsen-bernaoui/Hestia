@@ -38,6 +38,20 @@ const userSchema = new mongoose.Schema({
         enum: ['admin', 'jobSeeker', 'professional', 'teacher'],
         default: 'jobSeeker',
     },
+    image:{
+        type:String,
+        required:false,
+    },
+    status:{
+        type:String,
+        enum:['online','offline'],
+        default:'offline',
+    },
+    sexe: {
+        type: String,
+        enum: ['Homme', 'Femme'],
+        default: 'Homme',
+    },
     location:{
         type:String,
     },
