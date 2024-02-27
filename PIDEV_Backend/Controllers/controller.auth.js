@@ -2,8 +2,6 @@ const passport = require("../Config/passport");
 const jwt = require("jsonwebtoken");
 const User = require("../Models/user");
 const asyncHandler = require("../Config/asyncHandler");
-const autoLogin = require("../Config/autoLogin");
-
 
 const loginUser = async (req, res, next) => {
     passport.authenticate(['local', 'linkedin'], { session: false }, async (err, user, info) => {
@@ -24,10 +22,6 @@ const loginUser = async (req, res, next) => {
                 }
 
                 const accessToken = generateAccessToken(user);
-                const refreshToken = generateRefreshToken(user, req.body.rememberMe);
-
-                res.cookie('jwt', refreshToken, { httpOnly: true, secure: false, sameSite: 'none', maxAge: 7 * 24 * 60 * 60 * 1000 });
-
 
                 return res.json({ accessToken, user});
             });
@@ -43,59 +37,12 @@ const generateAccessToken = (user) => {
     const accessTokenPayload = { user, role: user.role };
     return jwt.sign(accessTokenPayload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15m' });
 };
-const generateRefreshToken = (user, rememberMe) => {
-    const accessTokenPayload = { sub: user._id, username: user.username, rememberMe };
-    return jwt.sign(accessTokenPayload, process.env.REFRESH_TOKEN_SECRET, { expiresIn: '7d' });
-};
-const refreshToken = async (req, res) => {
-    const cookies = req.cookies;
 
-    if (!cookies?.jwt) {
-        return res.status(401).json({ message: 'Unauthorized' });
-    }
-
-    const refreshToken = cookies.jwt;
-
-    jwt.verify(
-        refreshToken,
-        process.env.REFRESH_TOKEN_SECRET,
-        asyncHandler(async (err, decoded) => {
-            console.log('Decoded:', decoded);
-
-            if (err) {
-                console.error('Error verifying token:', err);
-                return res.status(401).json({ message: 'Forbidden' });
-            }
-
-            const foundUser = await User.findOne({ username: decoded.username });
-
-            if (!foundUser) {
-                console.log('User not found:', decoded.username); // Log the username for debugging
-                return res.status(401).json({ message: 'Unauthorized' });
-            }
-
-            const accessToken = jwt.sign(
-                {
-                    UserInfo: {
-                        username: foundUser.username,
-                        role: foundUser.role
-                    }
-                },
-                process.env.ACCESS_TOKEN_SECRET,
-                { expiresIn: '15m' }
-            );
-
-            res.json({ accessToken });
-        })
-    );
+const protectedRoute = (req, res) => {
+    res.json({ user: req.user });
 };
 
-const logout = (req, res) => {
-    const cookies = req.cookies
-    if(!cookies?.jwt) return res.sendStatus(204)
-    res.clearCookie('jwt', { httpOnly: true, sameSite: 'None', secure: true})
-    res.json({message: 'cookie cleared'})
-}
+
 
 
 const handleLinkedInCallback = async (req, res) => {
@@ -120,7 +67,6 @@ const handleLinkedInCallback = async (req, res) => {
 
 module.exports = {
     loginUser,
-    refreshToken,
-    logout,
     handleLinkedInCallback,
+    protectedRoute
 };

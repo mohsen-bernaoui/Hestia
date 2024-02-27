@@ -1,20 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
 import DefaultLayout from '../../layout/DefaultLayout';
 import CoverOne from '../../images/cover/cover-01.png';
 import userSix from '../../images/user/user-06.png';
-
 import {ChangeEvent } from 'react';
 import '@fortawesome/fontawesome-free/css/all.css';
 
-interface UserData {
-  firstName: string;
-  lastName: string;
-}
 const Profile = () => {
-  const navigate = useNavigate()
-  const [userData, setUserData] = useState<UserData | null>(null);
   const [user, setUser] = useState<any>(null);
 
     useEffect(() => {
@@ -22,42 +15,7 @@ const Profile = () => {
         setUser(storedUser);
         console.log('User Information:', storedUser);
 
-        const authToken = localStorage.getItem('token');
-        if (authToken) {
-            const storedUserData = localStorage.getItem('userData');
-
-            if (storedUserData) {
-                const parsedUserData = JSON.parse(storedUserData);
-                setUserData(parsedUserData);
-            } else {
-                fetch('http://localhost:3001/user/profile', {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${authToken}`,
-                    },
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            console.error('Auto-login failed:', response.statusText);
-                            navigate('/auth/signin');
-                        } else {
-                            console.log('Auto-login successful');
-                            return response.json();
-                        }
-                    })
-                    .then(user => {
-                        localStorage.setItem('userData', JSON.stringify(user));
-                        setUserData(user);
-                        console.log('User Data:', user);
-                    })
-                    .catch(error => {
-                        console.error('An error occurred during auto-login:', error);
-                    });
-            }
-        }
-    }, []);
-
+    },[]);
 
 
 

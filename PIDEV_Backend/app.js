@@ -7,15 +7,12 @@ const morgan = require('morgan');
 const bodyParser = require('body-parser');
 const helmet = require('helmet');
 const cors = require('cors')
-const {contains} = require("validator");
 const connectDB = require('./Config/db');
-const passport = require('passport')
 
 const app = express();
 app.use(cookieParser());
 
 connectDB();
-
 
 app.use(morgan('dev'));
 app.use(bodyParser.json());
