@@ -61,3 +61,55 @@ export const UpdatePassword = async (userId: string, oldPassword: string, newPas
     throw new Error('Error updating password');
   }
 };
+
+
+export const sendEmail = async (email: string) => {
+    try {
+      const response = await fetch(`${BASE_URL}/auth/send-email`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+  
+      if (response.ok) {
+        const data = await response.json();
+        return data;
+      } else {
+        console.error('Error sending email:', response.statusText);
+        throw new Error('Error sending email');
+      }
+    } catch (error) {
+      console.error('Error sending email:', error);
+      throw new Error('Error sending email');
+    }
+  }
+export const resetPassword = async (_id: string, token: string, password: string) => {
+  try {
+    const response = await fetch(`${BASE_URL}/auth/Reset_Passwords_Mail/${_id}/${token}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ password }),
+    });
+
+    if (response.ok) {
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.includes('application/json')) {
+        const data = await response.json();
+        return data;
+      } else {
+        return { Status: 'Success' };
+      }
+    } else {
+      const errorMessage = await response.text();
+      console.error('Error resetting password:', errorMessage);
+      throw new Error(`Error resetting password: ${errorMessage}`);
+    }
+  } catch (error) {
+    console.error('Error resetting password:', error);
+    throw new Error(`Error resetting password: ${error.message}`);
+  }
+};

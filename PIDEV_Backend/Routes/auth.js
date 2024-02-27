@@ -19,4 +19,7 @@ router.get('/autoLogin', autoLogin, (req, res) => {
     res.json({ message: 'This is a protected route. User may be auto-logged in.' });
 });
 router.post('/updatePassword', authController.updatePassword);
+router.post('/send-email', authController.emailVerif);
+router.post('/Reset_Passwords_Mail/:_id/:token', authController.resetPassword);
+
 module.exports = router;

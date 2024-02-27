@@ -319,6 +319,11 @@ const SignIn: React.FC = () => {
                     </Link>
                   </p>
                 </div>
+                <div className="mt-6 text-center">
+                    <Link to="/auth/EmailVerif" className="text-primary">
+                      Forgot your password?
+                    </Link>
+                </div>
               </form>
             </div>
           </div>
