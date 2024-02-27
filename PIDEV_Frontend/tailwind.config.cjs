@@ -18,6 +18,7 @@ module.exports = {
       colors: {
         green:'#008000',
         red:'#FF0000',
+        esprit: '#C62828',
         current: 'currentColor',
         transparent: 'transparent',
         white: '#FFFFFF',
