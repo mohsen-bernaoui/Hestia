@@ -18,6 +18,8 @@ import Buttons from './pages/UiElements/Buttons';
 import UpdateProfile from './pages/Profil/Updateprof';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
+import EmailVerif from './pages/Authentication/Reset_Password/EmailVerif';
+import ResetPasswordPage from './pages/Authentication/Reset_Password/resetpassword';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -43,7 +45,8 @@ function App() {
               <ECommerce />
             </>
           }
-        /><Route
+        />
+        <Route
           path="/Unauthorized"
           element={
             <>
@@ -69,7 +72,7 @@ function App() {
             </>
           }
         />
-         <Route
+        <Route
           path="/profile/update"
           element={
             <>
@@ -83,7 +86,7 @@ function App() {
           element={
             <>
               <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-             <OtherProfile/>
+              <OtherProfile />
             </>
           }
         />
@@ -168,10 +171,27 @@ function App() {
             </>
           }
         />
+        <Route
+          path="/auth/EmailVerif"
+          element={
+            <>
+              <PageTitle title="EmailVerif | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <EmailVerif />
+            </>
+          }
+        />
+        <Route
+          path="/auth/reset-password/:_id/:token"
+          element={
+            <>
+              <PageTitle title="ResetPasswordPage | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <ResetPasswordPage />
+            </>
+          }
+        />
       </Routes>
     </>
   );
 }
-
 
 export default App;
