@@ -6,6 +6,7 @@ const helmet = require('helmet');
 const cors = require('cors')
 const {contains} = require("validator");
 const connectDB = require('./Config/db');
+const dashboardRoute=require('./Routes/dashboard')
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 app.use('/auth',userRoutes);
+app.use('/dashboard',dashboardRoute);
 
 
 
