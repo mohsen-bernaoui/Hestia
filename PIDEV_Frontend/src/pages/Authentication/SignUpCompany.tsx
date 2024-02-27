@@ -46,8 +46,10 @@ const SignUpCompany: React.FC = () => {
     } catch (error: any) {
       if (error instanceof Error) {
         console.error('Registration failed:', error.message);
+        alert('Registration failed');
       } else {
         console.error('An unknown error occurred:', error);
+        alert('An unknown error occurred');
       }
     }
   };
