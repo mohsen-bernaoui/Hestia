@@ -9,6 +9,7 @@ const helmet = require('helmet');
 const cors = require('cors')
 const {contains} = require("validator");
 const connectDB = require('./Config/db');
+const dashboardRoute=require('./Routes/dashboard')
 const passport = require('passport')
 
 const app = express();
@@ -24,6 +25,7 @@ app.use(cors());
 app.use(express.json());
 app.use('/auth', authRoutes);
 app.use('/user', userRoutes);
+app.use('/dashboard',dashboardRoute);
 
 
 const PORT = process.env.PORT || 3001;

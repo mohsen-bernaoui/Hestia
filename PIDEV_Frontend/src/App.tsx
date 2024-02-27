@@ -16,6 +16,7 @@ import Tables from './pages/Tables';
 import Alerts from './pages/UiElements/Alerts';
 import Buttons from './pages/UiElements/Buttons';
 import UpdateProfile from './pages/Profil/Updateprof';
+import UserDetails from './pages/UserDetails';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
 function App() {
@@ -66,6 +67,15 @@ function App() {
             <>
               <PageTitle title="Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
               <Profile />
+            </>
+          }
+        />
+         <Route
+          path="/UserDetails/:id"
+          element={
+            <>
+              <PageTitle title="UserDetails | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <UserDetails />
             </>
           }
         />
