@@ -7,6 +7,7 @@ import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png'
 import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
 import {jwtDecode} from 'jwt-decode';
 import DarkModeSwitcher from "../../components/Header/DarkModeSwitcher";
+import Breadcrumb from "../../components/Breadcrumbs/Breadcrumb";
 
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -114,6 +115,7 @@ const SignIn: React.FC = () => {
 
   return (
     <DefaultLayoutLogin>
+      <Breadcrumb pageName="Sign In" />
 
       <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark ">
         <div className="flex flex-wrap items-center">

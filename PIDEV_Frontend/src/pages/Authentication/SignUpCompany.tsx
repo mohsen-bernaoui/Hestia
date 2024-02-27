@@ -5,6 +5,7 @@ import LogoDark from '../../images/logo/logo-dark.svg';
 import Logo from '../../images/logo/logo.svg';
 import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
 import { registerUser } from '../api';
+import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png'
 
 const SignUpCompany: React.FC = () => {
 
@@ -18,7 +19,7 @@ const SignUpCompany: React.FC = () => {
   const [RetypePass, setRetypePass] = useState('')
   const [error, setError] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.preventDefault();
     if (firstName.length === 0 || lastName.length === 0 || userName.length === 0 || email.length === 0 || password.length === 0 || RetypePass.length === 0 ||
       birthDate.length === 0 || gender.length === 0) {
@@ -34,7 +35,7 @@ const SignUpCompany: React.FC = () => {
       email: email,
       password: password,
       gender: gender,
-      role: 'company', // Ajout du rôle "teacher"
+      role: 'professional', // Ajout du rôle "teacher"
     };
 
     try {
@@ -63,13 +64,8 @@ const SignUpCompany: React.FC = () => {
         <div className="flex flex-wrap items-center">
           <div className="hidden w-full xl:block xl:w-1/2">
             <div className="py-17.5 px-26 text-center">
-              <Link className="mb-5.5 inline-block" to="/">
-                <img className="hidden dark:block" src={Logo} alt="Logo" />
-                <img className="dark:hidden" src={LogoDark} alt="Logo" />
-              </Link>
-              <p className="2xl:px-20">
-                Welcome to our WebSite Esprit Career . We hope you will find your dream job by using our Plateform.
-              </p>
+                <img className="hidden dark:block" src={Logo_PIDEV} alt="Logo" />
+                <img className="dark:hidden" src={Logo_PIDEV} alt="Logo" />
 
               <span className="mt-15 inline-block">
                 <svg
@@ -203,7 +199,7 @@ const SignUpCompany: React.FC = () => {
                 Sign Up to Esprit Career
               </h2>
 
-              <form onSubmit={handleSubmit}>
+              <form >
                 <div className="mb-4">
                   <label className="mb-2.5 block font-medium text-black dark:text-white">
                     Page manager First Name

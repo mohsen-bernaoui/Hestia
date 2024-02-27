@@ -1,8 +1,6 @@
 const passport = require("../Config/passport");
 const jwt = require("jsonwebtoken");
 const User = require("../Models/user");
-const asyncHandler = require("../Config/asyncHandler");
-const autoLogin = require("../Config/autoLogin");
 const nodemailer = require('nodemailer');
 const bcrypt = require('bcrypt');
 

@@ -5,6 +5,7 @@ import LogoDark from '../../images/logo/logo-dark.svg';
 import Logo from '../../images/logo/logo.svg';
 import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
 import { registerUser } from '../api';
+import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png'
 
 const SignUpTeacher: React.FC = () => {
 
@@ -73,14 +74,8 @@ const SignUpTeacher: React.FC = () => {
                 <div className="flex flex-wrap items-center">
                     <div className="hidden w-full xl:block xl:w-1/2">
                         <div className="py-17.5 px-26 text-center">
-                            <Link className="mb-5.5 inline-block" to="/">
-                                <img className="hidden dark:block" src={Logo} alt="Logo" />
-                                <img className="dark:hidden" src={LogoDark} alt="Logo" />
-                            </Link>
-                            <p className="2xl:px-20">
-                                Welcome to our WebSite Esprit Career . We hope you will find your dream job by using our Plateform.
-                            </p>
-
+                                <img className="hidden dark:block" src={Logo_PIDEV} alt="Logo" />
+                                <img className="dark:hidden" src={Logo_PIDEV} alt="Logo" />
                             <span className="mt-15 inline-block">
                                 <svg
                                     width="350"

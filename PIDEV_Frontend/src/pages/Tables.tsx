@@ -3,10 +3,11 @@ import TableOne from '../components/Tables/TableOne';
 import TableThree from '../components/Tables/TableThree';
 import TableTwo from '../components/Tables/TableTwo';
 import DefaultLayout from '../layout/DefaultLayout';
+import DefaultLayoutAdmin from "../layout/DefaultLayoutAdmin";
 
 const Tables = () => {
   return (
-    <DefaultLayout>
+    <DefaultLayoutAdmin>
       <Breadcrumb pageName="Tables" />
 
       <div className="flex flex-col gap-10">
@@ -14,7 +15,7 @@ const Tables = () => {
         <TableTwo />
         <TableThree />
       </div>
-    </DefaultLayout>
+    </DefaultLayoutAdmin>
   );
 };
 

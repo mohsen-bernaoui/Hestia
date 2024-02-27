@@ -9,6 +9,7 @@ import React, { useEffect,useState } from 'react';
 // import { getUserById } from '../components/api';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
+import DefaultLayoutAdmin from "../layout/DefaultLayoutAdmin";
 
 
 
@@ -36,7 +37,7 @@ const userDetails:React.FC = () => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const profileImage = user && user.image ? `http://127.0.0.1:5500/PIDEV_Backend/uploads/${user.image}` : (user && user.sexe === 'Femme' ? 'http://127.0.0.1:5500/PIDEV_Backend/uploads/unknownF.jpg' : 'http://127.0.0.1:5500/PIDEV_Backend/uploads/unknownH.jpg');
-  const statusColor =user &&user.status =='online' ? 'bg-green-500' : 'bg-red-500';
+  const statusColor =user &&user.status =='online' ? 'bg-green-600' : 'bg-red-500';
 
   useEffect(() => {
     const fetchData = async () => {
@@ -54,7 +55,7 @@ const userDetails:React.FC = () => {
   
 
   return (
-    <DefaultLayout>
+    <DefaultLayoutAdmin>
       <Breadcrumb pageName="Profile" />
 
       <div className="overflow-hidden rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark">
@@ -369,7 +370,7 @@ const userDetails:React.FC = () => {
           </div>
         </div>
       </div>
-    </DefaultLayout>
+    </DefaultLayoutAdmin>
   );
 };
 

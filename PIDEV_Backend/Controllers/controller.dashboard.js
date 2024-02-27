@@ -19,7 +19,7 @@ const affichageUsers =async(req,res)=>{
 //ajout user
 const ajoutUser=async(req,res)=>{
     try{
-        const{firstName,lastName,birthDate,username,email,password,role,image,status,sexe}=req.body;
+        const{firstName,lastName,birthDate,username,email,password,role,image,status,gender}=req.body;
         const hashedPassword=await bcrypt.hash(password,10);
 
         const newUser = new User({
@@ -32,7 +32,7 @@ const ajoutUser=async(req,res)=>{
             role,
             image,
             status,
-            sexe,
+            gender,
         });
         await newUser.save();
         res.status(201).json({message:'User added successfully'});

@@ -36,22 +36,8 @@ const userSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ['admin', 'jobSeeker', 'professional', 'teacher','company'],
-        default:"company",
-    },
-    image:{
-        type:String,
-        required:false,
-    },
-    status:{
-        type:String,
-        enum:['online','offline'],
-        default:'offline',
-    },
-    sexe: {
-        type: String,
-        enum: ['Homme', 'Femme'],
-        default: 'Homme',
+        enum: ['admin', 'jobSeeker', 'professional', 'teacher'],
+        default:"professional",
     },
     image:{
         type:String,
@@ -95,7 +81,6 @@ userSchema.methods.isValidPassword = async function (password) {
 };
 userSchema.methods.comparePassword = async function(candidatePassword) {
   try {
-    // Use bcrypt's compare function to compare passwords
     const isMatch = await bcrypt.compare(candidatePassword, this.password);
     return isMatch;
   } catch (error) {
