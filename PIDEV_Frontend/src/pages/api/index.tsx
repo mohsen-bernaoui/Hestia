@@ -17,3 +17,25 @@ export const getUserProfile = async (username: string) => {
       throw new Error('Error fetching user profile');
     }
   };
+  export const updateUserProfile = async (username: string, updatedData: any) => {
+    try {
+      const response = await fetch(`${BASE_URL}/user/profile/update/${username}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(updatedData),
+      });
+  
+      if (response.ok) {
+        const data = await response.json();
+        return data;
+      } else {
+        console.error('Error updating user profile:', response.statusText);
+        throw new Error('Error updating user profile');
+      }
+    } catch (error) {
+      console.error('Error updating user profile:', error);
+      throw new Error('Error updating user profile');
+    }
+  };

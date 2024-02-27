@@ -15,6 +15,6 @@ const projectSchema = new mongoose.Schema({
         type: Date,
     },
 });
-const Project = mongoose.model('Experience', projectSchema);
+const Project = mongoose.model('Project', projectSchema);
 
 module.exports = Project;

@@ -21,41 +21,6 @@ const Profile = () => {
         const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
         setUser(storedUser);
         console.log('User Information:', storedUser);
-
-        const authToken = localStorage.getItem('token');
-        if (authToken) {
-            const storedUserData = localStorage.getItem('userData');
-
-            if (storedUserData) {
-                const parsedUserData = JSON.parse(storedUserData);
-                setUserData(parsedUserData);
-            } else {
-                fetch('http://localhost:3001/user/profile', {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': `Bearer ${authToken}`,
-                    },
-                })
-                    .then(response => {
-                        if (!response.ok) {
-                            console.error('Auto-login failed:', response.statusText);
-                            navigate('/auth/signin');
-                        } else {
-                            console.log('Auto-login successful');
-                            return response.json();
-                        }
-                    })
-                    .then(user => {
-                        localStorage.setItem('userData', JSON.stringify(user));
-                        setUserData(user);
-                        console.log('User Data:', user);
-                    })
-                    .catch(error => {
-                        console.error('An error occurred during auto-login:', error);
-                    });
-            }
-        }
     }, []);
 
 
@@ -77,15 +42,13 @@ const Profile = () => {
   return (
     
       <DefaultLayout>
-        {/* Breadcrumb component */}
+      
         <Breadcrumb pageName="Profile" />
 
-        {/* Main profile container */}
+      
         <div
           className="overflow-hidden rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark">
-          {/* Cover photo */}
           <div className="relative z-20 h-35 md:h-65">
-            {/* Your cover photo image */}
             <img
               src={CoverOne}
               alt="profile cover"
@@ -100,7 +63,6 @@ const Profile = () => {
               >
                 <input type="file" name="cover" id="cover" className="sr-only" />
                 <span>
-                {/* Your SVG for edit icon */}
                   <svg
                     className="fill-current"
                     width="14"
@@ -205,7 +167,7 @@ const Profile = () => {
             </div>
            <div className="flex flex-col">
                 <span className="text-sm text-gray-500 dark:text-gray-300">Mobile</span>
-                <label className="text-lg font-semibold text-gray-800 dark:text-white">+1 (123) 456-7890</label>
+                <label className="text-lg font-semibold text-gray-800 dark:text-white">  99637892</label>
            </div>
           <div className="flex flex-col">
                <span className="text-sm text-gray-500 dark:text-gray-300">Email</span>
@@ -213,7 +175,7 @@ const Profile = () => {
           </div>
            <div className="flex flex-col">
               <span className="text-sm text-gray-500 dark:text-gray-300">Location</span>
-             <label className="text-lg font-semibold text-gray-800 dark:text-white">City, Country</label>
+             <label className="text-lg font-semibold text-gray-800 dark:text-white">{user && `${user.location}`}</label>
           </div>
             </div>
           </div>

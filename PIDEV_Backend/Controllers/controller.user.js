@@ -42,8 +42,8 @@ const getProfile = (req, res) => {
 const updateprofile = async(req,res) =>{
     try{
       
-        const{firstName,lastName,birthDate,username,location,phoneNumber}=req.body;
-        const userToUpdate = await User.findById(req.params.id);
+        const{firstName,lastName,birthDate,username,email,location,phoneNumber}=req.body;
+        const userToUpdate = await User.findOne({ username: req.params.username });
         if (!userToUpdate) {
             return res.status(404).json({ error: 'User not found' });
         }
@@ -51,8 +51,10 @@ const updateprofile = async(req,res) =>{
         userToUpdate.lastName=lastName;
         userToUpdate.birthDate=birthDate;
         userToUpdate.username=username;
-        userToUpdate.phoneNumber=phoneNumber;
+        userToUpdate.email=email;
         userToUpdate.location=location;
+        userToUpdate.phoneNumber=phoneNumber;
+        
         await userToUpdate.save();
         res.json({message: 'Profile updated successfully',userToUpdate});
     }catch(error){

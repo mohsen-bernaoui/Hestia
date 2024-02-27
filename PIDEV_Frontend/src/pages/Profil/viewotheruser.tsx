@@ -13,6 +13,7 @@ interface UserProfile {
     firstName:string;
     lastName:string;
     email:string;
+    location:string;
 }
 const OtherProfile = () => {
     const { username } = useParams();
@@ -155,7 +156,7 @@ const OtherProfile = () => {
           </div>
            <div className="flex flex-col">
               <span className="text-sm text-gray-500 dark:text-gray-300">Location</span>
-             <label className="text-lg font-semibold text-gray-800 dark:text-white">City, Country</label>
+             <label className="text-lg font-semibold text-gray-800 dark:text-white">{userProfile?.location}</label>
           </div>
             </div>
           </div>

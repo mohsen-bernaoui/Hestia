@@ -10,7 +10,7 @@ router.post('/register', userController.registerUser);
 router.get('/profile', passport.authenticate('jwt', { session: false }), userController.getProfile);
 
 
-router.put('/profile/update/:id',userController.updateprofile);
+router.put('/profile/update/:username',userController.updateprofile);
 router.get('/profiles/:username',userController.getinfouser);
 
 module.exports = router;

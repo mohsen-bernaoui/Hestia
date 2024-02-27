@@ -5,19 +5,24 @@ import { validateFirstName, validateLastName,validateUserName,validateEmail,vali
 import Sidebarprofil from './Sidebar';
 import {useEffect, useState} from 'react';
 import DatePickerOne from '../../components/Forms/DatePicker/DatePickerOne';
+import { updateUserProfile } from '../api';
+import { useNavigate } from 'react-router-dom';
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
-
-
+  const [successMessage, setSuccessMessage] = useState<string>('');
+  const [errorMessage, setErrorMessage] = useState<string>('');
+  const navigate = useNavigate();
     const [formData, setFormData] = useState({
       firstName: '',
       lastName: '',
-      userName: '',
+      username: '',
       birthDate: '',
       email: '',
       location:'',
       phonenumber:'',
     });
+
+   
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
 
@@ -27,7 +32,7 @@ const UpdateProfile = () => {
     setFormData({
       firstName: storedUser.firstName || '',
       lastName: storedUser.lastName || '',
-      userName: storedUser.userName || '',
+      username: storedUser.username || '',
       birthDate: storedUser.birthDate || '',
       email: storedUser.email || '',
       location: storedUser.location || '',
@@ -73,14 +78,36 @@ const UpdateProfile = () => {
   const handleDateChange = (value: string) => {
     handleInputChange({ target: { name: 'birthday', value } });
   };
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      if (Object.values(errors).every((error) => error === '')) {
-        console.log('Formulaire soumis !', formData);
-      } else {
-        console.log('Le formulaire a des erreurs. Veuillez les corriger.');
-      }
-    };
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    try {
+      const result = await updateUserProfile(formData.username, formData);
+      console.log('Profile updated successfully:', result);
+      setFormData(prevFormData => ({
+        ...prevFormData,
+        username: formData.username,
+        firstName:formData.firstName,
+        lastName:formData.lastName,
+        location:formData.location,
+        email:formData.email
+      }));
+     
+       setSuccessMessage('Profile updated successfully');
+      
+       const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+    const updatedUser = { ...storedUser, ...formData };
+       localStorage.setItem('user', JSON.stringify(updatedUser));
+   
+       setTimeout(() => {
+         navigate('/profile');
+       }, 2000);
+    } catch (error) {
+      console.error('Error updating profile:');
+      setErrorMessage('Error updating profile');
+    }
+  };
+    
     return ( 
         
          
@@ -153,7 +180,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="UserName"
                 name='userName'
-                value={formData.userName}
+                value={formData.username}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.userName ? 'border-red-500' : '' 
@@ -192,6 +219,7 @@ const UpdateProfile = () => {
                           type="text"
                           placeholder="Location"
                           name='location'
+                          value={formData.location}
                           onChange={handleInputChange}
                           className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                             errors.location ? 'border-red-500' : '' 
@@ -209,6 +237,7 @@ const UpdateProfile = () => {
                           type="text"
                           placeholder="Phone Number"
                           name='phonenumber'
+                          value={formData.phonenumber}
                           onChange={handleInputChange}
                           className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                             errors.phonenumber ? 'border-red-500' : '' 
@@ -223,11 +252,24 @@ const UpdateProfile = () => {
                   )}
           </div>
           <button type="submit"  className="bg-blue-500 text-white py-2 px-4 rounded ml-100">Update</button>
+          
           </form>
+          {successMessage && (
+              <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-2 rounded mt-4">
+                {successMessage}
+              </div>
+            )}
+
+          {errorMessage && (
+              <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mt-4">
+                {errorMessage}
+              </div>
+            )}
         </div>
       </div>
     </div>
   </div>
+ 
 </DefaultLayout>
         </>
         

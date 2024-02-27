@@ -1,6 +1,6 @@
 export const validateFirstName = (value:string) => {
-    if (value.length > 10) {
-      return 'The firstname must be 10 characters or less.';
+    if (value.length > 20) {
+      return 'The firstname must be 20 characters or less.';
     }
     if (/\d/.test(value)) {
       return 'The firstname cannot contain numbers.';
@@ -9,8 +9,8 @@ export const validateFirstName = (value:string) => {
   };
 
   export const validateLastName = (value:string) => {
-    if (value.length > 10) {
-      return 'The lastname must be 10 characters or less.';
+    if (value.length > 20) {
+      return 'The lastname must be 20 characters or less.';
     }
     if (/\d/.test(value)) {
       return 'The lastname cannot contain numbers.';
@@ -20,9 +20,6 @@ export const validateFirstName = (value:string) => {
   export const validateUserName=(value:string)=>{
     if(value.length>10){
         return 'The Username must be 10 characters or less.'
-    }
-    if(/\d/.test(value)){
-        return 'The Username cannot contain numbers.'
     }
     return'';
   }
