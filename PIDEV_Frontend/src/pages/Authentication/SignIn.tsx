@@ -3,12 +3,11 @@ import * as React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 //import { LinkedIn } from 'react-linkedin-login-oauth2';
-import LogoDark from '../../images/logo/logo-dark.svg';
-import Logo from '../../images/logo/logo.svg';
+import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png'
 import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
-//import jwtDecode from 'jwt-decode';
-//import { jwtDecode } from 'jwt-decode/build/esm';
-import {jwtDecode } from 'jwt-decode';
+import {jwtDecode} from 'jwt-decode';
+import DarkModeSwitcher from "../../components/Header/DarkModeSwitcher";
+
 const SignIn: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -19,53 +18,53 @@ const SignIn: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    handleLinkedInCallback();
+  }, []);
+
+  useEffect(() => {
     const rememberMeValue = localStorage.getItem('rememberMe');
     const accessToken = localStorage.getItem('accessToken');
-    handleLinkedInCallback();
 
     if (rememberMeValue === 'true' && accessToken) {
-      const decodedToken: any = jwtDecode(accessToken);
-      const userRole = decodedToken.role;
+      try {
+        const decodedToken: any = jwtDecode(accessToken);
+        const userRole = decodedToken.role;
 
-      if (userRole === 'admin') {
-        navigate('/chart');
-      } else {
-        navigate('/profile');
+        if (userRole === 'admin') {
+          navigate('/chart');
+        } else {
+          navigate('/profile');
+        }
+      } catch (error) {
+        console.error('Error decoding token:', error);
+        navigate('/auth/signin')
       }
     }
   }, [navigate]);
-
 
   const handleLogin = async (event: React.MouseEvent<HTMLInputElement, MouseEvent>) => {
     event.preventDefault();
     try {
       const response = await axios.post('http://localhost:3001/auth/login', { email, password });
       const { accessToken, user } = response.data;
-      console.log('User Information:', user);
+
       localStorage.setItem('user', JSON.stringify(user));
-      const decodedToken: any = jwtDecode(accessToken);
-      const userRole = decodedToken.role;
       localStorage.setItem('accessToken', accessToken);
+
       if (rememberMe) {
         localStorage.setItem('rememberMe', 'true');
       } else {
         localStorage.removeItem('rememberMe');
       }
-      console.log('Access token:', accessToken);
-      if (userRole === 'admin') {
-        setSuccessMessage('Welcome back Admin');
-        setTimeout(() => {
-          setSuccessMessage('');
-          navigate('/chart');
-        }, 3000);
-      } else {
-        setSuccessMessage('Login successful!');
-        setTimeout(() => {
-          setSuccessMessage('');
-          navigate('/profile');
-        }, 3000);
-      }
 
+      const userRole = user.role;
+      const successMessageText = userRole === 'admin' ? 'Welcome back Admin' : 'Login successful!';
+
+      setSuccessMessage(successMessageText);
+      setTimeout(() => {
+        setSuccessMessage('');
+        navigate(userRole === 'admin' ? '/chart' : '/profile');
+      }, 3000);
     } catch (error) {
       console.error('Login failed', error);
       setErrorMessage('Invalid login credentials. Please try again.');
@@ -74,6 +73,7 @@ const SignIn: React.FC = () => {
       }, 3000);
     }
   };
+
 
 
   const initiateLinkedInLogin = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
@@ -119,16 +119,9 @@ const SignIn: React.FC = () => {
         <div className="flex flex-wrap items-center">
           <div className="hidden w-full xl:block xl:w-1/2">
             <div className="py-17.5 px-26 text-center">
-              <Link className="mb-5.5 inline-block" to="/">
-                <img className="hidden dark:block" src={Logo} alt="Logo" />
-                <img className="dark:hidden" src={LogoDark} alt="Logo" />
-              </Link>
-
-              <p className="2xl:px-20">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit
-                suspendisse.
-              </p>
-
+                <img className="hidden dark:block" src={Logo_PIDEV} alt="Logo" />
+                <img className="dark:hidden" src={Logo_PIDEV} alt="Logo" />
+                {/*<DarkModeSwitcher />*/}
               <span className="mt-15 inline-block">
                 <svg
                   width="350"
@@ -227,7 +220,7 @@ const SignIn: React.FC = () => {
                 <div className="flex items-center mb-5">
                   <input
                     type="checkbox"
-                    className="appearance-none w-9 focus:outline-none checked:bg-blue-300 h-5 bg-gray-300 rounded-full before:inline-block before:rounded-full before:bg-red-500 before:h-4 before:w-4 checked:before:translate-x-full shadow-inner transition-all duration-300 before:ml-0.5"
+                    className="appearance-none w-9 focus:outline-none checked:bg-red-300 h-5 bg-gray-300 rounded-full before:inline-block before:rounded-full before:bg-red-800 before:h-4 before:w-4 checked:before:translate-x-full shadow-inner transition-all duration-300 before:ml-0.5"
                     checked={rememberMe}
                     onChange={() => setRememberMe(!rememberMe)}
                   />
@@ -240,7 +233,7 @@ const SignIn: React.FC = () => {
                     type="submit"
                     value="Sign In"
                     onClick={(event) => handleLogin(event)}
-                    className="w-full cursor-pointer rounded-lg border border-red-500 bg-red-500 p-4 text-white transition hover:bg-opacity-90"
+                    className="w-full cursor-pointer rounded-lg border border-red-900 bg-red-800 p-4 text-white transition hover:bg-opacity-90"
                   />
                 </div>
 

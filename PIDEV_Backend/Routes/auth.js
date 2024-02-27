@@ -3,13 +3,12 @@ const User = require('../Models/user');
 const passport = require("../Config/passport");
 const express = require("express");
 const autoLogin = require("../Config/autoLogin")
-const {authenticate} = require("../Config/passport");
 const router = express.Router();
+const authenticateToken = require('../Middlewares/tokens')
 
 
 router.post('/login', authController.loginUser);
-router.get('/refresh', authController.refreshToken);
-router.post('/logout', authController.logout);
+router.get('/protected-route' ,authController.protectedRoute);
 
 router.post('/linkedin/callback', (req, res) => {
     const authorizationCode = req.body.code;

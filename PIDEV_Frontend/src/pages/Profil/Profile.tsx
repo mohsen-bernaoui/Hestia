@@ -1,30 +1,26 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
 import DefaultLayout from '../../layout/DefaultLayout';
 import CoverOne from '../../images/cover/cover-01.png';
 import userSix from '../../images/user/user-06.png';
-
 import {ChangeEvent } from 'react';
 import '@fortawesome/fontawesome-free/css/all.css';
 
-interface UserData {
-  firstName: string;
-  lastName: string;
-}
 const Profile = () => {
-  const navigate = useNavigate()
-  const [userData, setUserData] = useState<UserData | null>(null);
   const [user, setUser] = useState<any>(null);
 
     useEffect(() => {
         const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
         setUser(storedUser);
         console.log('User Information:', storedUser);
-    }, []);
+
+    },[]);
 
 
 
+
+  const [showAddForm, setShowAddForm] = useState(false);
 
   //const [showAddForm, setShowAddForm] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
@@ -42,13 +38,15 @@ const Profile = () => {
   return (
     
       <DefaultLayout>
-      
+        {/* Breadcrumb component */}
         <Breadcrumb pageName="Profile" />
 
-      
+        {/* Main profile container */}
         <div
           className="overflow-hidden rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark">
+          {/* Cover photo */}
           <div className="relative z-20 h-35 md:h-65">
+            {/* Your cover photo image */}
             <img
               src={CoverOne}
               alt="profile cover"
@@ -63,6 +61,7 @@ const Profile = () => {
               >
                 <input type="file" name="cover" id="cover" className="sr-only" />
                 <span>
+                {/* Your SVG for edit icon */}
                   <svg
                     className="fill-current"
                     width="14"

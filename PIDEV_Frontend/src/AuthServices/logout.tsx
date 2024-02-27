@@ -1,4 +1,3 @@
-export const logout = () => {
+export function logout() {
   localStorage.removeItem('accessToken');
-};
-
+}
