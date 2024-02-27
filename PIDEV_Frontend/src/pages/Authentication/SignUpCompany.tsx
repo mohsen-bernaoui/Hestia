@@ -1,12 +1,12 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
 import LogoDark from '../../images/logo/logo-dark.svg';
 import Logo from '../../images/logo/logo.svg';
-import DefaultLayout from '../../layout/DefaultLayout';
+import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
+import { registerUser } from '../api';
 
-const SignUp: React.FC = () => {
-
+const SignUpCompany: React.FC = () => {
 
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
@@ -18,21 +18,43 @@ const SignUp: React.FC = () => {
   const [RetypePass, setRetypePass] = useState('')
   const [error, setError] = useState(false)
 
-  const onlyLetters = /^[A-Za-z]+$/;
-
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (firstName.length == 0 || lastName.length == 0 || userName.length == 0 || email.length == 0 || password.length == 0 || RetypePass.length == 0 ||
-      birthDate.length === 0 ||   // Vérification de la date d'anniversaire
-      gender.length === 0) {
-      setError(true)
+    if (firstName.length === 0 || lastName.length === 0 || userName.length === 0 || email.length === 0 || password.length === 0 || RetypePass.length === 0 ||
+      birthDate.length === 0 || gender.length === 0) {
+      setError(true);
+      return;
     }
-    console.log(firstName, lastName)
-  }
+    // Création de l'objet userData avec les données du formulaire
+    const userData = {
+      firstName: firstName,
+      lastName: lastName,
+      birthDate: birthDate,
+      username: userName,
+      email: email,
+      password: password,
+      gender: gender,
+      role: 'company', // Ajout du rôle "teacher"
+    };
+
+    try {
+      // Appel de la fonction registerUser avec les données utilisateur
+      const response = await registerUser(userData);
+      console.log(response); // Afficher la réponse du backend
+      alert('Account created successfully');
+      window.location.href = '/auth/signin';
+    } catch (error: any) {
+      if (error instanceof Error) {
+        console.error('Registration failed:', error.message);
+      } else {
+        console.error('An unknown error occurred:', error);
+      }
+    }
+  };
 
 
   return (
-    <DefaultLayout>
+    <DefaultLayoutLogin>
       <Breadcrumb pageName="Sign Up" />
 
       <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark">
@@ -44,7 +66,7 @@ const SignUp: React.FC = () => {
                 <img className="dark:hidden" src={LogoDark} alt="Logo" />
               </Link>
               <p className="2xl:px-20">
-                Welcome to our WebSite EspritEmploymentEcho . We hope you will find your dream job by using our Plateform.
+                Welcome to our WebSite Esprit Career . We hope you will find your dream job by using our Plateform.
               </p>
 
               <span className="mt-15 inline-block">
@@ -176,13 +198,13 @@ const SignUp: React.FC = () => {
             <div className="w-full p-4 sm:p-12.5 xl:p-17.5">
               <span className="mb-1.5 block font-medium">Start for free</span>
               <h2 className="mb-9 text-2xl font-bold text-black dark:text-white sm:text-title-xl2">
-                Sign Up to EspritEmploymentEcho
+                Sign Up to Esprit Career
               </h2>
 
               <form onSubmit={handleSubmit}>
                 <div className="mb-4">
                   <label className="mb-2.5 block font-medium text-black dark:text-white">
-                    First Name
+                    Page manager First Name
                   </label>
                   <div className="relative">
                     <input
@@ -234,7 +256,7 @@ const SignUp: React.FC = () => {
                 </div>
                 <div className="mb-4">
                   <label className="mb-2.5 block font-medium text-black dark:text-white">
-                    Last Name
+                    Page manager Last Name
                   </label>
                   <div className="relative">
                     <input
@@ -283,7 +305,36 @@ const SignUp: React.FC = () => {
                 </div>
                 <div className="mb-4">
                   <label className="mb-2.5 block font-medium text-black dark:text-white">
-                    User Name
+                    Gender
+                  </label>
+                  <div className="relative">
+                    <select onChange={e => setgender(e.target.value)} className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                    >
+                      <option value="" disabled selected>Select your gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
+                    {error && gender.length <= 0 ?
+                      <label className='text-red'>gender can't be Empty</label> : ""
+                    }
+
+                    <span className="absolute right-4 top-4">
+                      <svg
+                        className="fill-current"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 22 22"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+                <div className="mb-4">
+                  <label className="mb-2.5 block font-medium text-black dark:text-white">
+                    Company Name
                   </label>
                   <div className="relative">
                     <input
@@ -293,22 +344,10 @@ const SignUp: React.FC = () => {
                       className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
                     {/* ********************************************************************************************************************** */}
-                    {error && userName.length <= 0 ? (
-                      <label className="text-red">User Name can't be Empty</label>
-                    ) : (
-                      userName.length > 0 && /\s/.test(userName) ? (
-                        <label className="text-red">You can't have space in your User Name</label>
-                      ) : (
-                        userName.length > 10 ? (
-                          <label className="text-red">User Name should not exceed 10 characters</label>
-                        ) : (
-                          userName.length > 0 && !/^[a-zA-Z0-9 _-]+$/.test(userName) ? (
-                            <label className="text-red">Your User Name should contain only letters, numbers, hyphens and underscores</label>
-                          ) : null
-                        )
-                      )
-                    )}
 
+                    {error && userName.length <= 0 && (
+                      <label className="text-red">Company Name can't be Empty</label>
+                    )}
 
                     {/* ********************************************************************************************************************** */}
 
@@ -339,7 +378,7 @@ const SignUp: React.FC = () => {
 
                 <div className="mb-4">
                   <label className="mb-2.5 block font-medium text-black dark:text-white">
-                    Date of Birth
+                    Date of Creation
                   </label>
                   <div className="relative">
                     <input
@@ -349,7 +388,7 @@ const SignUp: React.FC = () => {
                       className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
                     {error && birthDate.length <= 0 ?
-                      <label className='text-red'>Birth Date can't be Empty</label> : ""
+                      <label className='text-red'>Date of Creation can't be Empty</label> : ""
                     }
 
                     <span className="absolute right-4 top-4">
@@ -379,14 +418,14 @@ const SignUp: React.FC = () => {
                     />
                     {/* ******************************************************************************* */}
                     {error && email.length <= 0 ? (
-                    <label className='text-red'>Email can't be Empty</label>
-                  ) : (
-                    email.length > 0 &&!/^\S+@\S+\.\S+$/.test(email) ? (
-                      <label className='text-red'>Email is invalid</label>
-                    ) : null
-                  )}
+                      <label className='text-red'>Email can't be Empty</label>
+                    ) : (
+                      email.length > 0 && !/^\S+@\S+\.\S+$/.test(email) ? (
+                        <label className='text-red'>Email is invalid</label>
+                      ) : null
+                    )}
 
-                  {/* ******************************************************************************* */}
+                    {/* ******************************************************************************* */}
 
                     <span className="absolute right-4 top-4">
                       <svg
@@ -407,35 +446,7 @@ const SignUp: React.FC = () => {
                     </span>
                   </div>
                 </div>
-                <div className="mb-4">
-                  <label className="mb-2.5 block font-medium text-black dark:text-white">
-                    Gender
-                  </label>
-                  <div className="relative">
-                    <select onChange={e => setgender(e.target.value)} className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
-                    >
-                      <option value="" disabled selected>Select your gender</option>
-                      <option value="male">Male</option>
-                      <option value="female">Female</option>
-                      <option value="other">Other</option>
-                    </select>
-                    {error && gender.length <= 0 ?
-                      <label className='text-red'>gender can't be Empty</label> : ""
-                    }
 
-                    <span className="absolute right-4 top-4">
-                      <svg
-                        className="fill-current"
-                        width="22"
-                        height="22"
-                        viewBox="0 0 22 22"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                      </svg>
-                    </span>
-                  </div>
-                </div>
 
                 <div className="mb-4">
                   <label className="mb-2.5 block font-medium text-black dark:text-white">
@@ -449,19 +460,19 @@ const SignUp: React.FC = () => {
                       className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
                     {/* Message pour la taille du mot de passe */}
-                      {password.length > 0 && password.length < 8 ? (
-                        <label className='text-red'>Password must be at least 8 characters long</label>
-                      ) : null}
+                    {password.length > 0 && password.length < 8 ? (
+                      <label className='text-red'>Password must be at least 8 characters long</label>
+                    ) : null}
 
-                      {/* Message pour la composition du mot de passe */}
-                      {password.length >= 8 && !/(?=.*[A-Z])(?=.*\d)/.test(password) ? (
-                        <label className='text-red'>Password must contain at least one uppercase letter and one digit</label>
-                      ) : null}
+                    {/* Message pour la composition du mot de passe */}
+                    {password.length >= 8 && !/(?=.*[A-Z])(?=.*\d)/.test(password) ? (
+                      <label className='text-red'>Password must contain at least one uppercase letter and one digit</label>
+                    ) : null}
 
-                      {/* Message pour le champ vide */}
-                      {error && password.length <= 0 ? (
-                        <label className='text-red'>Password can't be Empty</label>
-                      ) : null}
+                    {/* Message pour le champ vide */}
+                    {error && password.length <= 0 ? (
+                      <label className='text-red'>Password can't be Empty</label>
+                    ) : null}
 
 
                     <span className="absolute right-4 top-4">
@@ -534,11 +545,12 @@ const SignUp: React.FC = () => {
                 </div>
 
                 <div className="mb-5">
-                  <input
+                  <button
+                    onClick={(e) => handleSubmit(e)}
                     type="submit"
-                    value="Create account"
-                    className="w-full cursor-pointer rounded-lg border border-primary bg-primary p-4 text-white transition hover:bg-opacity-90"
-                  />
+                    className="w-full cursor-pointer rounded-lg border border-primary bg-primary p-4 text-white transition hover:bg-opacity-90">
+                    Create account
+                  </button>
                 </div>
 
                 <button className="flex w-full items-center justify-center gap-3.5 rounded-lg border border-stroke bg-gray p-4 hover:bg-opacity-50 dark:border-strokedark dark:bg-meta-4 dark:hover:bg-opacity-50">
@@ -591,8 +603,8 @@ const SignUp: React.FC = () => {
           </div>
         </div>
       </div>
-    </DefaultLayout>
+    </DefaultLayoutLogin>
   );
 };
 
-export default SignUp;
+export default SignUpCompany;

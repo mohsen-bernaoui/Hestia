@@ -31,14 +31,19 @@ const userSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ['admin', 'jobSeeker', 'professional', 'teacher'],
-        default: 'jobSeeker',
+        enum: ['admin', 'jobSeeker', 'professional', 'teacher','company'],
+        default:"company",
     },
     location:{
         type:String,
     },
     phoneNumber:{
         type:String,
+    },
+    gender:{
+        type:String,
+        enum: ['female', 'male','other'],
+        required: true,
     }
 });
 

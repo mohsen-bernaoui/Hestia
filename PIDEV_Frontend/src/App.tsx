@@ -4,7 +4,6 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import Loader from './common/Loader';
 import PageTitle from './components/PageTitle';
 import SignIn from './pages/Authentication/SignIn';
-import SignUp from './pages/Authentication/SignUp';
 import Calendar from './pages/Calendar';
 import Chart from './pages/Chart';
 import ECommerce from './pages/Dashboard/ECommerce';
@@ -18,6 +17,9 @@ import Buttons from './pages/UiElements/Buttons';
 import UpdateProfile from './pages/Profil/Updateprof';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
+import ChoiceOne from './pages/Authentication/Role/choiceOne';
+import SignUpCompany from './pages/Authentication/SignUpCompany';
+import SignUpTeacher from './pages/Authentication/SignUpTeacher';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -164,7 +166,26 @@ function App() {
           element={
             <>
               <PageTitle title="Signup | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-              <SignUp />
+              <SignUpTeacher />
+            </>
+          }
+        />
+        
+        <Route
+          path="/auth/SignUpCompany"
+          element={
+            <>
+              <PageTitle title="Signup | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <SignUpCompany />
+            </>
+          }
+        />
+        <Route
+          path="/auth/choice"
+          element={
+            <>
+              <PageTitle title="Choose | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <ChoiceOne />
             </>
           }
         />
