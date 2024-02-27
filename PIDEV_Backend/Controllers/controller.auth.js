@@ -13,7 +13,7 @@ const transporter = nodemailer.createTransport({
         user: process.env.MAILTRAP_Username,
         pass: process.env.MAILTRAP_Password,
     },
-});const bcrypt = require("bcrypt");
+});
 
 
 const loginUser = async (req, res, next) => {
