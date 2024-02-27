@@ -1,13 +1,60 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
 import LogoDark from '../../images/logo/logo-dark.svg';
 import Logo from '../../images/logo/logo.svg';
-import DefaultLayout from '../../layout/DefaultLayout';
+import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
+import { registerUser } from '../api';
 
-const SignUp: React.FC = () => {
+const SignUpCompany: React.FC = () => {
+
+  const [firstName, setFirstName] = useState('')
+  const [lastName, setLastName] = useState('')
+  const [userName, setUserName] = useState('')
+  const [birthDate, setBirthDate] = useState('')
+  const [email, setEmail] = useState('')
+  const [gender, setgender] = useState('')
+  const [password, setPassword] = useState('')
+  const [RetypePass, setRetypePass] = useState('')
+  const [error, setError] = useState(false)
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (firstName.length === 0 || lastName.length === 0 || userName.length === 0 || email.length === 0 || password.length === 0 || RetypePass.length === 0 ||
+      birthDate.length === 0 || gender.length === 0) {
+      setError(true);
+      return;
+    }
+    // Création de l'objet userData avec les données du formulaire
+    const userData = {
+      firstName: firstName,
+      lastName: lastName,
+      birthDate: birthDate,
+      username: userName,
+      email: email,
+      password: password,
+      gender: gender,
+      role: 'company', // Ajout du rôle "teacher"
+    };
+
+    try {
+      // Appel de la fonction registerUser avec les données utilisateur
+      const response = await registerUser(userData);
+      console.log(response); // Afficher la réponse du backend
+      alert('Account created successfully');
+      window.location.href = '/auth/signin';
+    } catch (error: any) {
+      if (error instanceof Error) {
+        console.error('Registration failed:', error.message);
+      } else {
+        console.error('An unknown error occurred:', error);
+      }
+    }
+  };
+
+
   return (
-    <DefaultLayout>
+    <DefaultLayoutLogin>
       <Breadcrumb pageName="Sign Up" />
 
       <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark">
@@ -19,8 +66,7 @@ const SignUp: React.FC = () => {
                 <img className="dark:hidden" src={LogoDark} alt="Logo" />
               </Link>
               <p className="2xl:px-20">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit
-                suspendisse.
+                Welcome to our WebSite Esprit Career . We hope you will find your dream job by using our Plateform.
               </p>
 
               <span className="mt-15 inline-block">
@@ -152,20 +198,37 @@ const SignUp: React.FC = () => {
             <div className="w-full p-4 sm:p-12.5 xl:p-17.5">
               <span className="mb-1.5 block font-medium">Start for free</span>
               <h2 className="mb-9 text-2xl font-bold text-black dark:text-white sm:text-title-xl2">
-                Sign Up to TailAdmin
+                Sign Up to Esprit Career
               </h2>
 
-              <form>
+              <form onSubmit={handleSubmit}>
                 <div className="mb-4">
                   <label className="mb-2.5 block font-medium text-black dark:text-white">
-                    Name
+                    Page manager First Name
                   </label>
                   <div className="relative">
                     <input
+                      onChange={e => setFirstName(e.target.value)}
                       type="text"
-                      placeholder="Enter your full name"
-                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-primary focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                      placeholder="Enter your First Name"
+                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
+
+                    {/* ********************************************************************************************************************** */}
+                    {error && firstName.length <= 0 ? (
+                      <label className="text-red">First Name can't be Empty</label>
+                    ) : (
+                      firstName.length > 0 && /\s/.test(firstName) ? (
+                        <label className="text-red">You can't have space in your First Name</label>
+                      ) : (
+                        !/^[a-zA-Z]+$/.test(firstName) && firstName.length > 0 ? (
+                          <label className="text-red">Your First Name should have only letters</label>
+                        ) : null
+                      )
+                    )}
+                    {/* ********************************************************************************************************************** */}
+
+
 
                     <span className="absolute right-4 top-4">
                       <svg
@@ -176,6 +239,128 @@ const SignUp: React.FC = () => {
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                       >
+                        {/*pour avoir l'icone */}
+                        <g opacity="0.5">
+                          <path
+                            d="M11.0008 9.52185C13.5445 9.52185 15.607 7.5281 15.607 5.0531C15.607 2.5781 13.5445 0.584351 11.0008 0.584351C8.45703 0.584351 6.39453 2.5781 6.39453 5.0531C6.39453 7.5281 8.45703 9.52185 11.0008 9.52185ZM11.0008 2.1656C12.6852 2.1656 14.0602 3.47185 14.0602 5.08748C14.0602 6.7031 12.6852 8.00935 11.0008 8.00935C9.31641 8.00935 7.94141 6.7031 7.94141 5.08748C7.94141 3.47185 9.31641 2.1656 11.0008 2.1656Z"
+                            fill=""
+                          />
+                          <path
+                            d="M13.2352 11.0687H8.76641C5.08828 11.0687 2.09766 14.0937 2.09766 17.7719V20.625C2.09766 21.0375 2.44141 21.4156 2.88828 21.4156C3.33516 21.4156 3.67891 21.0719 3.67891 20.625V17.7719C3.67891 14.9531 5.98203 12.6156 8.83516 12.6156H13.2695C16.0883 12.6156 18.4258 14.9187 18.4258 17.7719V20.625C18.4258 21.0375 18.7695 21.4156 19.2164 21.4156C19.6633 21.4156 20.007 21.0719 20.007 20.625V17.7719C19.9039 14.0937 16.9133 11.0687 13.2352 11.0687Z"
+                            fill=""
+                          />
+                        </g>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+                <div className="mb-4">
+                  <label className="mb-2.5 block font-medium text-black dark:text-white">
+                    Page manager Last Name
+                  </label>
+                  <div className="relative">
+                    <input
+                      onChange={e => setLastName(e.target.value)}
+                      type="text"
+                      placeholder="Enter your Last Name"
+                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                    />
+                    {/* ********************************************************************************************************************** */}
+                    {error && lastName.length <= 0 ? (
+                      <label className="text-red">Last Name can't be Empty</label>
+                    ) : (
+                      lastName.length > 0 && /\s/.test(lastName) ? (
+                        <label className="text-red">You can't have space in your Last Name</label>
+                      ) : (
+                        !/^[a-zA-Z]+$/.test(lastName) && lastName.length > 0 ? (
+                          <label className="text-red">Your Last Name should have only letters</label>
+                        ) : null
+                      )
+                    )}
+                    {/* ********************************************************************************************************************** */}
+
+                    <span className="absolute right-4 top-4">
+                      <svg
+                        className="fill-current"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 22 22"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        {/*pour avoir l'icone */}
+                        <g opacity="0.5">
+                          <path
+                            d="M11.0008 9.52185C13.5445 9.52185 15.607 7.5281 15.607 5.0531C15.607 2.5781 13.5445 0.584351 11.0008 0.584351C8.45703 0.584351 6.39453 2.5781 6.39453 5.0531C6.39453 7.5281 8.45703 9.52185 11.0008 9.52185ZM11.0008 2.1656C12.6852 2.1656 14.0602 3.47185 14.0602 5.08748C14.0602 6.7031 12.6852 8.00935 11.0008 8.00935C9.31641 8.00935 7.94141 6.7031 7.94141 5.08748C7.94141 3.47185 9.31641 2.1656 11.0008 2.1656Z"
+                            fill=""
+                          />
+                          <path
+                            d="M13.2352 11.0687H8.76641C5.08828 11.0687 2.09766 14.0937 2.09766 17.7719V20.625C2.09766 21.0375 2.44141 21.4156 2.88828 21.4156C3.33516 21.4156 3.67891 21.0719 3.67891 20.625V17.7719C3.67891 14.9531 5.98203 12.6156 8.83516 12.6156H13.2695C16.0883 12.6156 18.4258 14.9187 18.4258 17.7719V20.625C18.4258 21.0375 18.7695 21.4156 19.2164 21.4156C19.6633 21.4156 20.007 21.0719 20.007 20.625V17.7719C19.9039 14.0937 16.9133 11.0687 13.2352 11.0687Z"
+                            fill=""
+                          />
+                        </g>
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+                <div className="mb-4">
+                  <label className="mb-2.5 block font-medium text-black dark:text-white">
+                    Gender
+                  </label>
+                  <div className="relative">
+                    <select onChange={e => setgender(e.target.value)} className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                    >
+                      <option value="" disabled selected>Select your gender</option>
+                      <option value="male">Male</option>
+                      <option value="female">Female</option>
+                      <option value="other">Other</option>
+                    </select>
+                    {error && gender.length <= 0 ?
+                      <label className='text-red'>gender can't be Empty</label> : ""
+                    }
+
+                    <span className="absolute right-4 top-4">
+                      <svg
+                        className="fill-current"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 22 22"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+                <div className="mb-4">
+                  <label className="mb-2.5 block font-medium text-black dark:text-white">
+                    Company Name
+                  </label>
+                  <div className="relative">
+                    <input
+                      onChange={e => setUserName(e.target.value)}
+                      type="text"
+                      placeholder="Enter your User Name"
+                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                    />
+                    {/* ********************************************************************************************************************** */}
+
+                    {error && userName.length <= 0 && (
+                      <label className="text-red">Company Name can't be Empty</label>
+                    )}
+
+                    {/* ********************************************************************************************************************** */}
+
+                    <span className="absolute right-4 top-4">
+                      <svg
+                        className="fill-current"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 22 22"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        {/*pour avoir l'icone */}
                         <g opacity="0.5">
                           <path
                             d="M11.0008 9.52185C13.5445 9.52185 15.607 7.5281 15.607 5.0531C15.607 2.5781 13.5445 0.584351 11.0008 0.584351C8.45703 0.584351 6.39453 2.5781 6.39453 5.0531C6.39453 7.5281 8.45703 9.52185 11.0008 9.52185ZM11.0008 2.1656C12.6852 2.1656 14.0602 3.47185 14.0602 5.08748C14.0602 6.7031 12.6852 8.00935 11.0008 8.00935C9.31641 8.00935 7.94141 6.7031 7.94141 5.08748C7.94141 3.47185 9.31641 2.1656 11.0008 2.1656Z"
@@ -193,14 +378,54 @@ const SignUp: React.FC = () => {
 
                 <div className="mb-4">
                   <label className="mb-2.5 block font-medium text-black dark:text-white">
+                    Date of Creation
+                  </label>
+                  <div className="relative">
+                    <input
+                      onChange={e => setBirthDate(e.target.value)}
+                      type="date"
+                      placeholder="Enter your date of birth"
+                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                    />
+                    {error && birthDate.length <= 0 ?
+                      <label className='text-red'>Date of Creation can't be Empty</label> : ""
+                    }
+
+                    <span className="absolute right-4 top-4">
+                      <svg
+                        className="fill-current"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 22 22"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mb-4">
+                  <label className="mb-2.5 block font-medium text-black dark:text-white">
                     Email
                   </label>
                   <div className="relative">
                     <input
+                      onChange={e => setEmail(e.target.value)}
                       type="email"
                       placeholder="Enter your email"
-                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-primary focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
+                    {/* ******************************************************************************* */}
+                    {error && email.length <= 0 ? (
+                      <label className='text-red'>Email can't be Empty</label>
+                    ) : (
+                      email.length > 0 && !/^\S+@\S+\.\S+$/.test(email) ? (
+                        <label className='text-red'>Email is invalid</label>
+                      ) : null
+                    )}
+
+                    {/* ******************************************************************************* */}
 
                     <span className="absolute right-4 top-4">
                       <svg
@@ -222,16 +447,33 @@ const SignUp: React.FC = () => {
                   </div>
                 </div>
 
+
                 <div className="mb-4">
                   <label className="mb-2.5 block font-medium text-black dark:text-white">
                     Password
                   </label>
                   <div className="relative">
                     <input
+                      onChange={e => setPassword(e.target.value)}
                       type="password"
                       placeholder="Enter your password"
-                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-primary focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
+                    {/* Message pour la taille du mot de passe */}
+                    {password.length > 0 && password.length < 8 ? (
+                      <label className='text-red'>Password must be at least 8 characters long</label>
+                    ) : null}
+
+                    {/* Message pour la composition du mot de passe */}
+                    {password.length >= 8 && !/(?=.*[A-Z])(?=.*\d)/.test(password) ? (
+                      <label className='text-red'>Password must contain at least one uppercase letter and one digit</label>
+                    ) : null}
+
+                    {/* Message pour le champ vide */}
+                    {error && password.length <= 0 ? (
+                      <label className='text-red'>Password can't be Empty</label>
+                    ) : null}
+
 
                     <span className="absolute right-4 top-4">
                       <svg
@@ -263,10 +505,20 @@ const SignUp: React.FC = () => {
                   </label>
                   <div className="relative">
                     <input
+                      onChange={e => setRetypePass(e.target.value)}
                       type="password"
                       placeholder="Re-enter your password"
-                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-primary focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
+                      className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
+                    {/* Message pour la vérification de la correspondance des mots de passe */}
+                    {error && RetypePass.length > 0 && password !== RetypePass ? (
+                      <label className='text-red'>Passwords do not match</label>
+                    ) : null}
+
+                    {/* Message pour le champ vide */}
+                    {error && RetypePass.length <= 0 ? (
+                      <label className='text-red'>Password can't be Empty</label>
+                    ) : null}
 
                     <span className="absolute right-4 top-4">
                       <svg
@@ -293,11 +545,12 @@ const SignUp: React.FC = () => {
                 </div>
 
                 <div className="mb-5">
-                  <input
+                  <button
+                    onClick={(e) => handleSubmit(e)}
                     type="submit"
-                    value="Create account"
-                    className="w-full cursor-pointer rounded-lg border border-primary bg-primary p-4 text-white transition hover:bg-opacity-90"
-                  />
+                    className="w-full cursor-pointer rounded-lg border border-primary bg-primary p-4 text-white transition hover:bg-opacity-90">
+                    Create account
+                  </button>
                 </div>
 
                 <button className="flex w-full items-center justify-center gap-3.5 rounded-lg border border-stroke bg-gray p-4 hover:bg-opacity-50 dark:border-strokedark dark:bg-meta-4 dark:hover:bg-opacity-50">
@@ -307,7 +560,7 @@ const SignUp: React.FC = () => {
                       height="20"
                       viewBox="0 0 20 20"
                       fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
+
                     >
                       <g clipPath="url(#clip0_191_13499)">
                         <path
@@ -350,8 +603,8 @@ const SignUp: React.FC = () => {
           </div>
         </div>
       </div>
-    </DefaultLayout>
+    </DefaultLayoutLogin>
   );
 };
 
-export default SignUp;
+export default SignUpCompany;

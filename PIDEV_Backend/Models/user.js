@@ -36,8 +36,22 @@ const userSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ['admin', 'jobSeeker', 'professional', 'teacher'],
-        default: 'jobSeeker',
+        enum: ['admin', 'jobSeeker', 'professional', 'teacher','company'],
+        default:"company",
+    },
+    image:{
+        type:String,
+        required:false,
+    },
+    status:{
+        type:String,
+        enum:['online','offline'],
+        default:'offline',
+    },
+    sexe: {
+        type: String,
+        enum: ['Homme', 'Femme'],
+        default: 'Homme',
     },
     image:{
         type:String,
@@ -58,6 +72,11 @@ const userSchema = new mongoose.Schema({
     },
     phoneNumber:{
         type:String,
+    },
+    gender:{
+        type:String,
+        enum: ['female', 'male','other'],
+        required: true,
     },
     title:{
         type:String,

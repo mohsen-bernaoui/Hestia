@@ -5,7 +5,7 @@ const User = require('../Models/user');
 
 const registerUser = async (req, res) => {
     try {
-        const { firstName, lastName, birthDate, username, email, password, location, phoneNumber, project,title,experience,education,role } = req.body;
+        const { firstName, lastName, birthDate, username, email, password, gender , location, phoneNumber, project,title,experience,education,role } = req.body;
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -15,6 +15,7 @@ const registerUser = async (req, res) => {
             birthDate,
             username,
             email,
+            gender,
             password: hashedPassword,
             location: '',
             phoneNumber: '',
@@ -22,7 +23,7 @@ const registerUser = async (req, res) => {
             experience:[],
             education:[],
             project:[],
-            //role,
+            role,
         });
 
         await newUser.save();
