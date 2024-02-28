@@ -4,8 +4,26 @@ import TableThree from '../components/Tables/TableThree';
 import TableTwo from '../components/Tables/TableTwo';
 import DefaultLayout from '../layout/DefaultLayout';
 import DefaultLayoutAdmin from "../layout/DefaultLayoutAdmin";
+import {useEffect} from "react";
+import {jwtDecode} from "jwt-decode";
+import {useNavigate} from "react-router-dom";
 
 const Tables = () => {
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const accessToken = localStorage.getItem('accessToken');
+
+        if (!accessToken) {
+            navigate('/auth/signin');
+        } else {
+            const decodedToken: any = jwtDecode(accessToken);
+
+            if (decodedToken.role !== 'admin') {
+                navigate('/Unauthorized ');
+            }
+        }
+    }, [navigate]);
   return (
     <DefaultLayoutAdmin>
       <Breadcrumb pageName="Tables" />

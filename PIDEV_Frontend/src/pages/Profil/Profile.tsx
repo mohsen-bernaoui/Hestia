@@ -1,14 +1,24 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import {Link, useNavigate} from 'react-router-dom';
 import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
 import DefaultLayout from '../../layout/DefaultLayout';
 import CoverOne from '../../images/cover/cover-01.png';
 import userSix from '../../images/user/user-06.png';
 import {ChangeEvent } from 'react';
 import '@fortawesome/fontawesome-free/css/all.css';
+import {jwtDecode} from "jwt-decode";
 
 const Profile = () => {
   const [user, setUser] = useState<any>(null);
+    const navigate = useNavigate();
+
+    useEffect(() => {
+        const accessToken = localStorage.getItem('accessToken');
+
+        if (!accessToken) {
+            navigate('/auth/signin');
+        }
+    }, [navigate]);
 
     useEffect(() => {
         const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
@@ -16,6 +26,7 @@ const Profile = () => {
         console.log('User Information:', storedUser);
 
     },[]);
+
 
 
 

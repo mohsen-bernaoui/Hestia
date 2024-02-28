@@ -64,7 +64,7 @@ const SignIn: React.FC = () => {
       setSuccessMessage(successMessageText);
       setTimeout(() => {
         setSuccessMessage('');
-        navigate(userRole === 'admin' ? '/chart' : '/profile');
+        navigate(userRole === 'admin' ? '/tables' : '/profile');
       }, 3000);
     } catch (error) {
       console.error('Login failed', error);
