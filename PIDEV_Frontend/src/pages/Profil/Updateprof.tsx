@@ -7,6 +7,7 @@ import {useEffect, useState} from 'react';
 import DatePickerOne from '../../components/Forms/DatePicker/DatePickerOne';
 import { updateUserProfile } from '../api';
 import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
   const [successMessage, setSuccessMessage] = useState<string>('');
@@ -113,10 +114,10 @@ const UpdateProfile = () => {
          
         <>
         <DefaultLayout>
-  <div className="flex"> 
+  <div className="flex flex-col md:flex-row"> 
     <Sidebarprofil activeSection={activeSection} setActiveSection={setActiveSection} />
 
-    <div className="flex-1 ml-64 items-center justify-center "> 
+    <div className="flex-1 md:ml-64 items-center justify-center "> 
       <div className="gap-9 ">
         <div className={`rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center`}>
           <div className="border-b border-stroke py-4 px-6.5 dark:border-strokedark w-full text-center">
@@ -251,8 +252,14 @@ const UpdateProfile = () => {
                     </>
                   )}
           </div>
-          <button type="submit"  className="bg-blue-500 text-white py-2 px-4 rounded ml-100">Update</button>
-          
+          <div className="flex flex-col items-center lg:flex-row lg:justify-center">
+          <button type="submit"  className="my-5 inline-flex items-center justify-center rounded-md border border-x-primary py-2 px-6 text-center font-medium text-primary hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline">Update</button>
+          <Link to="/profile">
+            <button className='mt-4 lg:mt-0 mx-auto lg:mx-4 inline-flex items-center justify-center rounded-md border border-black py-2 px-6 text-center font-medium text-black hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline'>
+              Cancel
+            </button>
+          </Link>
+          </div>
           </form>
           {successMessage && (
               <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-2 rounded mt-4">
