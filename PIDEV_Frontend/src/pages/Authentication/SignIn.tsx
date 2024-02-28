@@ -222,7 +222,7 @@ const SignIn: React.FC = () => {
                 <div className="flex items-center mb-5">
                   <input
                     type="checkbox"
-                    className="appearance-none w-9 focus:outline-none checked:bg-red-300 h-5 bg-gray-300 rounded-full before:inline-block before:rounded-full before:bg-red-800 before:h-4 before:w-4 checked:before:translate-x-full shadow-inner transition-all duration-300 before:ml-0.5"
+                    className="appearance-none w-9 focus:outline-none checked:bg-rederror h-5 bg-gray-300 rounded-full before:inline-block before:rounded-full before:bg-red before:h-4 before:w-4 checked:before:translate-x-full shadow-inner transition-all duration-300 before:ml-0.5"
                     checked={rememberMe}
                     onChange={() => setRememberMe(!rememberMe)}
                   />
@@ -235,7 +235,7 @@ const SignIn: React.FC = () => {
                     type="submit"
                     value="Sign In"
                     onClick={(event) => handleLogin(event)}
-                    className="w-full cursor-pointer rounded-lg border border-red-900 bg-red-800 p-4 text-white transition hover:bg-opacity-90"
+                    className="w-full cursor-pointer rounded-lg border border-red bg-red p-4 text-white transition hover:bg-opacity-90"
                   />
                 </div>
 
@@ -329,7 +329,7 @@ const SignIn: React.FC = () => {
           className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-50"
           onClick={() => setSuccessMessage('')} // Dismiss success message on click
         >
-          <div className="bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-lg relative z-50"
+          <div className="bg-sucessgreen border border-grrentwo text-green-700 px-6 py-4 rounded-lg relative z-50"
                role="alert">
             <strong className="font-bold">Success!</strong>
             <span className="block sm:inline"> {successMessage}</span>
@@ -342,7 +342,7 @@ const SignIn: React.FC = () => {
           className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-50"
           onClick={() => setErrorMessage('')}
         >
-          <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg relative z-50"
+          <div className="bg-rederror border border-red text-red-700 px-6 py-4 rounded-lg relative z-50"
                role="alert">
             <strong className="font-bold">Error!</strong>
             <span className="block sm:inline"> {errorMessage}</span>
