@@ -6,18 +6,25 @@ const authRoutes = require('./Routes/auth');
 const morgan = require('morgan');
 const bodyParser = require('body-parser');
 const helmet = require('helmet');
-const cors = require('cors')
+const cors = require('cors');
+const {logger} = require('./Middlewares/logger')
 const connectDB = require('./Config/db');
 
 const app = express();
 app.use(cookieParser());
 
+app.use(logger);
 connectDB();
+
+app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true,
+}));
 
 app.use(morgan('dev'));
 app.use(bodyParser.json());
 app.use(helmet());
-app.use(cors());
+
 app.use(express.json());
 app.use('/auth', authRoutes);
 app.use('/user', userRoutes);

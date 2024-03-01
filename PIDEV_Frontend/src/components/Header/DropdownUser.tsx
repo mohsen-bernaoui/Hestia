@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import LogoutButton from "../Buttons/LogoutButton";
 import UserOne from '../../images/user/user-01.png';
-import { logout } from '../../AuthServices/logout';
+import {useSendLogoutMutation} from "../../ApiSlices/authApiSlice";
 
 const DropdownUser = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -11,12 +12,12 @@ const DropdownUser = () => {
   const dropdown = useRef<any>(null);
   const navigate = useNavigate();
 
-  const handleDisconnect = () => {
-    if (showLogoutConfirmation) {
-      logout();
-      navigate('/auth/signin');
-    }
-  };
+
+
+
+
+
+
 
   const handleLogout = () => {
     setShowLogoutConfirmation(true);
@@ -203,6 +204,11 @@ const DropdownUser = () => {
             </button>
           </li>
         </ul>
+        <ul className="flex flex-col gap-5 border-b border-stroke px-6 py-7.5 dark:border-strokedark">
+          <li>
+            <LogoutButton/>
+          </li>
+        </ul>
       </div>
       {showLogoutConfirmation && (
         <div
@@ -219,7 +225,6 @@ const DropdownUser = () => {
                 Cancel
               </button>
               <button
-                onClick={handleDisconnect}
                 className="px-4 py-2 text-sm font-medium text-red-600 hover:text-red-800"
               >
                 Log Out

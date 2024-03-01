@@ -1,85 +1,70 @@
-import { useEffect, useState } from 'react';
-import * as React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
-//import { LinkedIn } from 'react-linkedin-login-oauth2';
-import LogoDark from '../../images/logo/logo-dark.svg';
-import Logo from '../../images/logo/logo.svg';
-import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png'
-import EspritLogo from '../../images/brand/Esprit Connect Logo.png'
+import { useLoginMutation } from '../../ApiSlices/authApiSlice';
+import { setCredentials } from '../../ApiSlices/authSlice';
 import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
+import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png';
+import {useDispatch} from "react-redux";
+import usePersist from "../../hooks/userPersist";
+import {preview} from "vite";
 
-import {jwtDecode} from 'jwt-decode';
-import DarkModeSwitcher from "../../components/Header/DarkModeSwitcher";
 const SignIn: React.FC = () => {
+  const userRef = useRef<HTMLInputElement>(null);
+  const errRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
+  const [persist, setPersist] = usePersist();
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+  const [errMsg, setErrMsg] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
-  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [login, { isLoading }] = useLoginMutation();
 
   useEffect(() => {
-    handleLinkedInCallback();
+    userRef.current?.focus();
   }, []);
 
-  useEffect(() => {
-    const rememberMeValue = localStorage.getItem('rememberMe');
-    const accessToken = localStorage.getItem('accessToken');
 
-    if (rememberMeValue === 'true' && accessToken) {
-      try {
-        const decodedToken: any = jwtDecode(accessToken);
-        const userRole = decodedToken.role;
 
-        if (userRole === 'admin') {
-          navigate('/chart');
-        } else {
-          navigate('/profile');
-        }
-      } catch (error) {
-        console.error('Error decoding token:', error);
-        navigate('/auth/signin')
-      }
-    }
-  }, [navigate]);
-
-  const handleLogin = async (event: React.MouseEvent<HTMLInputElement, MouseEvent>) => {
-    event.preventDefault();
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:3001/auth/login', { email, password });
-      const { accessToken, user } = response.data;
-
-      localStorage.setItem('user', JSON.stringify(user));
-      localStorage.setItem('accessToken', accessToken);
-
-      if (rememberMe) {
-        localStorage.setItem('rememberMe', 'true');
-      } else {
-        localStorage.removeItem('rememberMe');
-      }
-
-      const userRole = user.role;
-      const successMessageText = userRole === 'admin' ? 'Welcome back Admin' : 'Login successful!';
-
+      const { accessToken, username, role } = await login({ email, password }).unwrap();
+      dispatch(setCredentials({ accessToken, username, role }));
+      setEmail('');
+      setPassword('');
+      const successMessageText = role === 'admin' ? 'Welcome back Admin' : 'Login successful!';
       setSuccessMessage(successMessageText);
       setTimeout(() => {
         setSuccessMessage('');
-        navigate(userRole === 'admin' ? '/chart' : '/profile');
+        navigate(role === 'admin' ? '/tables' : '/ProfileTest');
       }, 3000);
-    } catch (error) {
-      console.error('Login failed', error);
-      setErrorMessage('Invalid login credentials. Please try again.');
-      setTimeout(() => {
-        setErrorMessage('');
-      }, 3000);
+    } catch (err) {
+      if (!err.status) {
+        setErrMsg('No Server Response');
+      } else if (err.status === 400) {
+        setErrMsg('Missing Username or Password');
+      } else if (err.status === 401) {
+        setErrMsg('Unauthorized');
+      } else {
+        setErrMsg(err.data?.message);
+      }
+      errRef.current?.focus();
     }
   };
 
+  const handleUserInput = (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value);
+  const handlePwdInput = (e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value);
+  const handlePersist = () => setPersist(prev => !prev);
 
+  const errClass = errMsg ? 'errmsg' : 'offscreen';
 
-  const initiateLinkedInLogin = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+  if (isLoading) return <p>Loading...</p>;
+
+  const initiateLinkedInLogin = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
 
     try {
@@ -90,31 +75,6 @@ const SignIn: React.FC = () => {
       setErrorMessage('Failed to initiate LinkedIn login');
     }
   };
-  const handleLinkedInCallback = async () => {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get('code');
-
-    if (code) {
-      // Call your backend endpoint to handle the LinkedIn callback
-      try {
-        const response = await axios.post('http://localhost:3001/auth/linkedin/callback', { code });
-        const accessToken = response.data.accessToken;
-
-        // Do something with the access token (e.g., store it in local storage)
-        localStorage.setItem('linkedinAccessToken', accessToken);
-
-        // Handle successful LinkedIn login
-      } catch (error) {
-        console.error('LinkedIn login failed', error);
-        setErrorMessage('Failed to process LinkedIn callback');
-      }
-    }
-  };
-
-
-
-
-
   return (
     <DefaultLayoutLogin>
 
@@ -153,8 +113,11 @@ const SignIn: React.FC = () => {
                   <div className="relative">
                     <input
                       type="email"
+                      id="email"
+                      ref={userRef}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
+                      required
                       className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-primary focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
 
@@ -188,6 +151,7 @@ const SignIn: React.FC = () => {
                       value={password}
                       placeholder="6+ Characters, 1 Capital letter"
                       onChange={(e) => setPassword(e.target.value)}
+                      required
                       className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-primary focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
 
@@ -224,8 +188,8 @@ const SignIn: React.FC = () => {
                   <input
                     type="checkbox"
                     className="appearance-none w-9 focus:outline-none checked:bg-red-300 h-5 bg-gray-300 rounded-full before:inline-block before:rounded-full before:bg-red-800 before:h-4 before:w-4 checked:before:translate-x-full shadow-inner transition-all duration-300 before:ml-0.5"
-                    checked={rememberMe}
-                    onChange={() => setRememberMe(!rememberMe)}
+                    onChange={handlePersist}
+                    checked={persist}
                   />
                   <label className="text-black dark:text-white ml-2">Remember Me</label>
                 </div>
@@ -235,7 +199,7 @@ const SignIn: React.FC = () => {
                   <input
                     type="submit"
                     value="Sign In"
-                    onClick={(event) => handleLogin(event)}
+                    onClick={(event) => handleSubmit(event)}
                     className="w-full cursor-pointer rounded-lg border border-red-900 bg-red-800 p-4 text-white transition hover:bg-opacity-90"
                   />
                 </div>

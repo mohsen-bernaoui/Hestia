@@ -2,6 +2,7 @@ const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const passport = require('../Config/passport');
 const User = require('../Models/user');
+const asyncHandler = require('express-async-handler')
 
 const registerUser = async (req, res) => {
     try {
@@ -29,9 +30,6 @@ const registerUser = async (req, res) => {
     }
 };
 
-const getProfile = (req, res) => {
-    res.json({ user: req.user });
-};
 
 
 ///update profil
@@ -76,7 +74,6 @@ const getinfouser = async(req,res) =>{
 
 module.exports = {
     registerUser,
-    getProfile,
     updateprofile,
     getinfouser,
 };

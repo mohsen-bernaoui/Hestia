@@ -5,9 +5,13 @@ import { validateFirstName, validateLastName,validateUserName,validateEmail,vali
 import Sidebarprofil from './Sidebar';
 import {useEffect, useState} from 'react';
 import DatePickerOne from '../../components/Forms/DatePicker/DatePickerOne';
+import {useDispatch, useSelector} from "react-redux";
+import {selectCurrentUsername} from "../../ApiSlices/authSlice";
+import {useGetUserInfoQuery} from "../../ApiSlices/userApiSlice";
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
   const [user, setUser] = useState<any>(null);
+
 
     const [formData, setFormData] = useState({
       firstName: '',
@@ -18,20 +22,26 @@ const UpdateProfile = () => {
       location:'',
       phonenumber:'',
     });
+  const dispatch = useDispatch();
+  const currentUsername = useSelector(selectCurrentUsername);
+  const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
+  console.log('userInfo:', userInfo);
+  console.log('currentUsername:', currentUsername);
   useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
-    setUser(storedUser);
-    console.log('User Information:', storedUser);
+
+    // const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+    // setUser(storedUser);
+    // console.log('User Information:', storedUser);
 
     // Pre-fill the form data
     setFormData({
-      firstName: storedUser.firstName || '',
-      lastName: storedUser.lastName || '',
-      userName: storedUser.userName || '',
-      birthDate: storedUser.birthDate || '',
-      email: storedUser.email || '',
-      location: storedUser.location || '',
-      phonenumber: storedUser.phonenumber || '',
+      firstName: userInfo.firstName || '',
+      lastName: userInfo.lastName || '',
+      userName: userInfo.userName || '',
+      birthDate: userInfo.birthDate || '',
+      email: userInfo.email || '',
+      location: userInfo.location || '',
+      phonenumber: userInfo.phonenumber || '',
     });
   }, []);
 

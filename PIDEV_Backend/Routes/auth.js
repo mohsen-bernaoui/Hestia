@@ -4,14 +4,15 @@ const passport = require("../Config/passport");
 const express = require("express");
 const autoLogin = require("../Config/autoLogin")
 const router = express.Router();
-const authenticateToken = require('../Middlewares/tokens')
+const loginLimiter = require("../Middlewares/loginLimiter")
 
 
-router.post('/login', authController.loginUser);
+router.post('/login',loginLimiter , authController.loginUser);
+router.get('/refresh', authController.refresh);
+router.post('/logout',authController.logout);
 router.get('/protected-route' ,authController.protectedRoute);
 
 router.post('/linkedin/callback', (req, res) => {
-    const authorizationCode = req.body.code;
     res.json({ accessToken: 'your_access_token' });
 });
 router.get('/autoLogin', autoLogin, (req, res) => {

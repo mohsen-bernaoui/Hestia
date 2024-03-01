@@ -18,6 +18,10 @@ import Buttons from './pages/UiElements/Buttons';
 import UpdateProfile from './pages/Profil/Updateprof';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
+import Welcome from './pages/Authentication/Welcome';
+import Login from './pages/Authentication/SignInTest';
+import ProfileTest from './pages/Profil/profileTest';
+import PersistLogin from "./pages/Authentication/PersistLogin";
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -43,11 +47,36 @@ function App() {
               <ECommerce />
             </>
           }
-        /><Route
+        />
+        <Route
           path="/Unauthorized"
           element={
             <>
               <Unauthorized />
+            </>
+          }
+        />
+        <Route
+          path="/welcome"
+          element={
+            <>
+              <Welcome />
+            </>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <>
+              <Login />
+            </>
+          }
+        />
+        <Route
+          path="/ProfileTest"
+          element={
+            <>
+              <ProfileTest />
             </>
           }
         />
@@ -60,24 +89,26 @@ function App() {
             </>
           }
         />
-        <Route
-          path="/profile"
-          element={
-            <>
-              <PageTitle title="Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-              <Profile />
-            </>
-          }
-        />
-         <Route
-          path="/profile/update"
-          element={
-            <>
-              <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-              <UpdateProfile />
-            </>
-          }
-        />
+          <Route element={<PersistLogin/>}>
+              <Route
+                  path="/profile"
+                  element={
+                      <>
+                          <PageTitle title="Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+                          <Profile />
+                      </>
+                  }
+              />
+              <Route
+                  path="/profile/update"
+                  element={
+                      <>
+                          <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+                          <UpdateProfile />
+                      </>
+                  }
+              />
+          </Route>
         <Route
           path="/profiles/:username"
           element={
