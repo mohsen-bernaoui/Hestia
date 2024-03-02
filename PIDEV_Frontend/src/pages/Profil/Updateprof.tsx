@@ -123,10 +123,10 @@ const UpdateProfile = () => {
          
         <>
         <DefaultLayout>
-  <div className="flex"> 
+  <div className="flex flex-col md:flex-row"> 
     <Sidebarprofil activeSection={activeSection} setActiveSection={setActiveSection} />
 
-    <div className="flex-1 ml-64 items-center justify-center "> 
+    <div className="flex-1 md:ml-64 items-center justify-center "> 
       <div className="gap-9 ">
         <div className={`rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center`}>
           <div className="border-b border-stroke py-4 px-6.5 dark:border-strokedark w-full text-center">
