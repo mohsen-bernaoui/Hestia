@@ -22,6 +22,7 @@ import Welcome from './pages/Authentication/Welcome';
 import Login from './pages/Authentication/SignInTest';
 import ProfileTest from './pages/Profil/profileTest';
 import PersistLogin from "./pages/Authentication/PersistLogin";
+import Home from './pages/Home/Home';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -44,7 +45,7 @@ function App() {
           element={
             <>
               <PageTitle title="eCommerce Dashboard | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-              <ECommerce />
+              <Home />
             </>
           }
         />
