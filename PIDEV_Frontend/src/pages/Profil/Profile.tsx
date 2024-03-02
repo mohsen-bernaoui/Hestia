@@ -4,10 +4,11 @@ import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
 import DefaultLayout from '../../layout/DefaultLayout';
 import CoverOne from '../../images/cover/cover-01.png';
 import userSix from '../../images/user/user-06.png';
-import Modal from 'react-modal';import { ChangeEvent } from 'react';
+//import Modal from 'react-modal';
+import { ChangeEvent } from 'react';
 import '@fortawesome/fontawesome-free/css/all.css';
 import axios from 'axios';
-import {jwtDecode} from "jwt-decode";
+
 
 const Profile = () => {
   const [user, setUser] = useState<any>(null);
@@ -511,11 +512,11 @@ const Profile = () => {
             {/* Add more Project Entries here */}
           </div>
         </div>
-        <Modal
+      {/*  <Modal
           isOpen={isModalOpen}
           onRequestClose={handleCloseModal}
         >
-          {/* Contenu de votre formulaire */}
+          
           <form onSubmit={(e) => { e.preventDefault(); handleFormSubmit(educations); }}>
             <label>degree</label>
             <input type='text'></input>
@@ -526,7 +527,7 @@ const Profile = () => {
           <button className="mt-4" onClick={handleCloseModal}>
             Fermer le modal
           </button>
-        </Modal>
+        </Modal>*/}
       </DefaultLayout >
 
 
