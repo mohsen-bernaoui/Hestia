@@ -7,6 +7,8 @@ import {useEffect, useState} from 'react';
 import DatePickerOne from '../../components/Forms/DatePicker/DatePickerOne';
 import { updateUserProfile } from '../api';
 import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
   const [successMessage, setSuccessMessage] = useState<string>('');
@@ -123,6 +125,19 @@ const UpdateProfile = () => {
             <h3 className="font-medium text-black dark:text-white">
             {activeSection === 'personal' ? 'Personal Information' : 'Other Information'}
             </h3>
+          </div>
+          <div>
+            {successMessage && (
+              <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-2 rounded mt-4">
+                {successMessage}
+              </div>
+            )}
+
+          {errorMessage && (
+              <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mt-4">
+                {errorMessage}
+              </div>
+            )}
           </div>
           <form onSubmit={handleSubmit} className="w-full">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5.5 p-6.5 w-full">
@@ -251,20 +266,34 @@ const UpdateProfile = () => {
                     </>
                   )}
           </div>
-          <button type="submit"  className="bg-blue-500 text-white py-2 px-4 rounded ml-100">Update</button>
           
+          <div className="flex justify-center gap-4.5 mb-5">
+                      <Link to="/pages/settings/updatePassword">
+                        <button className="flex justify-center rounded border border-stroke py-2 px-6 font-medium text-black hover:shadow-1 dark:border-strokedark dark:text-white">
+                          Update Password
+                        </button>
+                      </Link>
+                      <Link to="/profile">
+                    <button
+                      className="flex justify-center rounded border border-stroke py-2 px-6 font-medium text-black hover:shadow-1 dark:border-strokedark dark:text-white"
+                      
+                    >
+                      Cancel
+                    </button>
+                    </Link>
+                    <button
+                      className="flex justify-center rounded bg-primary py-2 px-6 font-medium text-gray hover:bg-opacity-90"
+                      type="submit"
+                    >
+                      Save
+                      
+                    </button>
+                  </div>
           </form>
-          {successMessage && (
-              <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-2 rounded mt-4">
-                {successMessage}
-              </div>
-            )}
 
-          {errorMessage && (
-              <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mt-4">
-                {errorMessage}
-              </div>
-            )}
+          
+
+            
         </div>
       </div>
     </div>
