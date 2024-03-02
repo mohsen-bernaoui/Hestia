@@ -12,6 +12,11 @@ const updatePassword: React.FC = () => {
     const [error, setError] = useState('');
     const [successMessage, setSuccessMessage] = useState('');
     const [isSwitchOn, setIsSwitchOn] = useState(false);
+    const [passwordValidation, setPasswordValidation] = useState({
+        minLength: false,
+        uppercase: false,
+        number: false
+    });
     const navigate = useNavigate();
 
     const [user, setUser] = useState({});
@@ -20,11 +25,23 @@ const updatePassword: React.FC = () => {
         setUser(storedUser);
     }, []);
 
+    useEffect(() => {
+        validatePassword(newPassword);
+    }, [newPassword]);
+
+    const validatePassword = (password: string) => {
+        setPasswordValidation({
+            minLength: password.length >= 8,
+            uppercase: /[A-Z]/.test(password),
+            number: /[0-9]/.test(password)
+        });
+    };
+
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError('');
         setSuccessMessage('');
-        
+
         if (!isSwitchOn) {
             setError('Please confirm by turning on the switch to proceed.');
             return;
@@ -38,7 +55,7 @@ const updatePassword: React.FC = () => {
         try {
             const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
             const userId = storedUser._id; // Retrieve user ID from storedUser
-            const response = await UpdatePassword(userId, oldPassword, newPassword);
+            const response = await UpdatePassword(userId,oldPassword,newPassword);
             console.log(response);
             if (response.status === 'Incorrect old password') {
                 setError(response.status);
@@ -52,6 +69,7 @@ const updatePassword: React.FC = () => {
             setError((error as Error).message || 'An error occurred while resetting password');
         }
     };
+
     return (
         <div className="flex flex-col items-center justify-center h-screen bg-gray-100 dark:bg-dark dark:text-gray-300 ">
             <Breadcrumb pageName="Update Password" />
@@ -72,7 +90,6 @@ const updatePassword: React.FC = () => {
                             required
                             value={oldPassword}
                             onChange={(e) => setOldPassword(e.target.value)}
-                        
                         />
                         <label htmlFor="new-password" className="block text-gray-700 mb-5">
                             New Password
@@ -86,6 +103,15 @@ const updatePassword: React.FC = () => {
                             value={newPassword}
                             onChange={(e) => setNewPassword(e.target.value)}
                         />
+                        {newPassword && (
+                            <div className="text-sm text-gray-600 mb-2">
+                                <ul>
+                                    {!passwordValidation.minLength && <li>Password must be at least 8 characters long.</li>}
+                                    {!passwordValidation.uppercase && <li>Password must contain at least one uppercase letter.</li>}
+                                    {!passwordValidation.number && <li>Password must contain at least one number.</li>}
+                                </ul>
+                            </div>
+                        )}
                         <label htmlFor="confirm-password" className="block text-gray-700 mb-5">
                             Confirm Password
                         </label>
@@ -113,9 +139,9 @@ const updatePassword: React.FC = () => {
                     </button>
                     <Link to="/pages/settings">
                         <button className="mx-4 mb-5 inline-flex items-center justify-center rounded-md border border-black py-4 px-10 text-center font-medium text-black hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline">
-                          Cancel
+                            Cancel
                         </button>
-                      </Link>
+                    </Link>
                 </form>
             </div>
         </div>

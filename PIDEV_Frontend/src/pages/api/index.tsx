@@ -110,8 +110,21 @@ export const resetPassword = async (_id: string, token: string, password: string
     }
   } catch (error) {
     console.error('Error resetting password:', error);
-    throw new Error(`Error resetting password: ${error.message}`);
-  }
+    if (error instanceof Error) {
+        if (error.message === 'Passwords do not match') {
+            throw new Error('Passwords do not match');
+        } else if (error.message === 'New password must be different from the old password') {
+            throw new Error('New password must be different from the old password');
+        } else {
+            throw new Error(`Error resetting password: ${error.message}`);
+        }
+    } else {
+        throw new Error('Unknown error occurred while resetting password');
+    }
+}
+
+
+  
 };
   
 
