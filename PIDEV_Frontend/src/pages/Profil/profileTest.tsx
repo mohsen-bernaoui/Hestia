@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
 import DefaultLayout from '../../layout/DefaultLayout';
@@ -6,7 +6,6 @@ import CoverOne from '../../images/cover/cover-01.png';
 import userSix from '../../images/user/user-06.png';
 import {ChangeEvent } from 'react';
 import '@fortawesome/fontawesome-free/css/all.css';
-import axios from 'axios';
 import {useDispatch, useSelector} from 'react-redux';
 import { selectCurrentToken, selectCurrentUsername } from '../../ApiSlices/authSlice';
 import {useGetUserInfoQuery} from "../../ApiSlices/userApiSlice";
@@ -20,26 +19,6 @@ const ProfileTest = () => {
   console.log('userInfo:', userInfo);
   console.log('currentUsername:', currentUsername);
 
-  // useEffect(() => {
-    // const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
-    // setUser(storedUser);
-    // console.log('User Information:', storedUser);
-
-  //   if (token && username) {
-  //     axios.get(`http://localhost:3001/user/profiles/${username}`,
-  //       {
-  //         headers: {
-  //           Authorization: `Bearer ${token}`
-  //         }
-  //       })
-  //       .then(response => {
-  //         setUser(response.data);
-  //       })
-  //       .catch(error => {
-  //         console.error('Error fetching user data:', error);
-  //       });
-  //   }
-  // },[]);
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];

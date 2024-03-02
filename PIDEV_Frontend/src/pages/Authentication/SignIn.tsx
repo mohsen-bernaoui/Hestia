@@ -8,6 +8,7 @@ import {useDispatch} from "react-redux";
 import usePersist from "../../hooks/userPersist";
 import {preview} from "vite";
 import Breadcrumb from "../../components/Breadcrumbs/Breadcrumb";
+import DarkModeSwitcher from "../../components/Header/DarkModeSwitcher";
 
 const SignIn: React.FC = () => {
   const userRef = useRef<HTMLInputElement>(null);
@@ -56,13 +57,10 @@ const SignIn: React.FC = () => {
       errRef.current?.focus();
     }
   };
-
   const handleUserInput = (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value);
   const handlePwdInput = (e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value);
   const handlePersist = () => setPersist(prev => !prev);
-
   const errClass = errMsg ? 'errmsg' : 'offscreen';
-
   if (isLoading) return <p>Loading...</p>;
 
   const initiateLinkedInLogin = async (event: React.MouseEvent<HTMLButtonElement>) => {
@@ -79,14 +77,13 @@ const SignIn: React.FC = () => {
   return (
     <DefaultLayoutLogin>
       <Breadcrumb pageName="Sign In" />
-
       <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark ">
         <div className="flex flex-wrap items-center">
           <div className="hidden w-full xl:block xl:w-1/2">
             <div className="py-17.5 px-26 text-center">
                 <img className="hidden dark:block" src={Logo_PIDEV} alt="Logo" />
                 <img className="dark:hidden" src={Logo_PIDEV} alt="Logo" />
-                {/*<DarkModeSwitcher />*/}
+
               <span className="mt-15 inline-block">
                 <svg
                   width="350"
@@ -294,9 +291,9 @@ const SignIn: React.FC = () => {
       {successMessage && (
         <div
           className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-50"
-          onClick={() => setSuccessMessage('')} // Dismiss success message on click
+          onClick={() => setSuccessMessage('')}
         >
-          <div className="bg-sucessgreen border border-grrentwo text-green-700 px-6 py-4 rounded-lg relative z-50"
+          <div className="bg-green-200 border border-green-500 text-green-700 px-6 py-4 rounded-lg relative z-50"
                role="alert">
             <strong className="font-bold">Success!</strong>
             <span className="block sm:inline"> {successMessage}</span>
@@ -309,7 +306,7 @@ const SignIn: React.FC = () => {
           className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-50"
           onClick={() => setErrorMessage('')}
         >
-          <div className="bg-rederror border border-red text-red-700 px-6 py-4 rounded-lg relative z-50"
+          <div className="bg-red-400 border border-red text-red-700 px-6 py-4 rounded-lg relative z-50"
                role="alert">
             <strong className="font-bold">Error!</strong>
             <span className="block sm:inline"> {errorMessage}</span>
