@@ -6,25 +6,35 @@ import CoverOne from '../../images/cover/cover-01.png';
 import userSix from '../../images/user/user-06.png';
 import {ChangeEvent } from 'react';
 import '@fortawesome/fontawesome-free/css/all.css';
+import axios from 'axios';
 import {jwtDecode} from "jwt-decode";
 
 const Profile = () => {
   const [user, setUser] = useState<any>(null);
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const accessToken = localStorage.getItem('accessToken');
-
-        if (!accessToken) {
-            navigate('/auth/signin');
-        }
-    }, [navigate]);
 
     useEffect(() => {
-        const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
-        setUser(storedUser);
-        console.log('User Information:', storedUser);
+        // const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+        // setUser(storedUser);
+        // console.log('User Information:', storedUser);
+      const username = localStorage.getItem('username');
+      const token = localStorage.getItem('accessToken');
 
+      if (username) {
+        axios.get(`http://localhost:3001/user/profiles/${username}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
+          })
+          .then(response => {
+            setUser(response.data);
+          })
+          .catch(error => {
+            console.error('Error fetching user data:', error);
+          });
+      }
     },[]);
 
 
@@ -152,7 +162,7 @@ const Profile = () => {
               </h3>
            
             <p className="font-medium">Ui/Ux Designer</p>
-            <Link to="/profile/update"className="float-right -mt-7 text-gray-500 hover:text-gray-700 cursor-pointer">
+            <Link to="/profile/update" className="float-right -mt-7 text-gray-500 hover:text-gray-700 cursor-pointer">
               <i className="fas fa-pencil-alt text-gray-500"></i>
              </Link>
                 

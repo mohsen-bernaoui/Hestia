@@ -5,12 +5,14 @@ import { validateFirstName, validateLastName,validateUserName,validateEmail,vali
 import Sidebarprofil from './Sidebar';
 import {useEffect, useState} from 'react';
 import DatePickerOne from '../../components/Forms/DatePicker/DatePickerOne';
-import { updateUserProfile } from '../api';
-import { useNavigate } from 'react-router-dom';
-import { Link } from 'react-router-dom';
-
+import {useDispatch, useSelector} from "react-redux";
+import {selectCurrentUsername} from "../../ApiSlices/authSlice";
+import {useGetUserInfoQuery} from "../../ApiSlices/userApiSlice";
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
+  const [user, setUser] = useState<any>(null);
+
+
   const [successMessage, setSuccessMessage] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const navigate = useNavigate();
@@ -23,22 +25,26 @@ const UpdateProfile = () => {
       location:'',
       phonenumber:'',
     });
-
-   
+  const dispatch = useDispatch();
+  const currentUsername = useSelector(selectCurrentUsername);
+  const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
+  console.log('userInfo:', userInfo);
+  console.log('currentUsername:', currentUsername);
   useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
 
-    console.log('User Information:', storedUser);
+    // const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+    // setUser(storedUser);
+    // console.log('User Information:', storedUser);
 
     // Pre-fill the form data
     setFormData({
-      firstName: storedUser.firstName || '',
-      lastName: storedUser.lastName || '',
-      username: storedUser.username || '',
-      birthDate: storedUser.birthDate || '',
-      email: storedUser.email || '',
-      location: storedUser.location || '',
-      phonenumber: storedUser.phonenumber || '',
+      firstName: userInfo.firstName || '',
+      lastName: userInfo.lastName || '',
+      userName: userInfo.userName || '',
+      birthDate: userInfo.birthDate || '',
+      email: userInfo.email || '',
+      location: userInfo.location || '',
+      phonenumber: userInfo.phonenumber || '',
     });
   }, []);
 
@@ -94,13 +100,13 @@ const UpdateProfile = () => {
         location:formData.location,
         email:formData.email
       }));
-     
+
        setSuccessMessage('Profile updated successfully');
-      
+
        const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
     const updatedUser = { ...storedUser, ...formData };
        localStorage.setItem('user', JSON.stringify(updatedUser));
-   
+
        setTimeout(() => {
          navigate('/profile');
        }, 2000);
@@ -109,7 +115,7 @@ const UpdateProfile = () => {
       setErrorMessage('Error updating profile');
     }
   };
-    
+
     return ( 
         
          
@@ -266,7 +272,7 @@ const UpdateProfile = () => {
                     </>
                   )}
           </div>
-          
+
           <div className="flex justify-center gap-4.5 mb-5">
                       <Link to="/pages/settings/updatePassword">
                         <button className="flex justify-center rounded border border-stroke py-2 px-6 font-medium text-black hover:shadow-1 dark:border-strokedark dark:text-white">
@@ -276,7 +282,7 @@ const UpdateProfile = () => {
                       <Link to="/profile">
                     <button
                       className="flex justify-center rounded border border-stroke py-2 px-6 font-medium text-black hover:shadow-1 dark:border-strokedark dark:text-white"
-                      
+
                     >
                       Cancel
                     </button>
@@ -286,19 +292,19 @@ const UpdateProfile = () => {
                       type="submit"
                     >
                       Save
-                      
+
                     </button>
                   </div>
           </form>
 
-          
 
-            
+
+
         </div>
       </div>
     </div>
   </div>
- 
+
 </DefaultLayout>
         </>
         
