@@ -8,6 +8,8 @@ import DatePickerOne from '../../components/Forms/DatePicker/DatePickerOne';
 import {useDispatch, useSelector} from "react-redux";
 import {selectCurrentUsername} from "../../ApiSlices/authSlice";
 import {useGetUserInfoQuery} from "../../ApiSlices/userApiSlice";
+import {updateUserProfile} from "../api";
+import {Link, useNavigate} from "react-router-dom";
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
   const [user, setUser] = useState<any>(null);
@@ -40,7 +42,7 @@ const UpdateProfile = () => {
     setFormData({
       firstName: userInfo.firstName || '',
       lastName: userInfo.lastName || '',
-      userName: userInfo.userName || '',
+      username: userInfo.userName || '',
       birthDate: userInfo.birthDate || '',
       email: userInfo.email || '',
       location: userInfo.location || '',
@@ -157,7 +159,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="FirstName"
                 name='firstName'
-                value={formData.firstName}
+                value={userInfo.firstName}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.firstName ? 'border-red-500' : '' 
@@ -175,7 +177,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="LastName"
                 name='lastName'
-                value={formData.lastName}
+                value={userInfo.lastName}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.lastName ? 'border-red-500' : '' 
@@ -190,7 +192,7 @@ const UpdateProfile = () => {
                 Birthday
               </label>
               <DatePickerOne
-                  value={formData.birthDate}
+                  value={userInfo.birthDate}
                   onChange={handleDateChange}/>
             </div>
             <div>
@@ -201,7 +203,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="UserName"
                 name='userName'
-                value={formData.username}
+                value={userInfo.username}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.userName ? 'border-red-500' : '' 
@@ -219,7 +221,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="Email"
                 name='email'
-                value={formData.email}
+                value={userInfo.email}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.email ? 'border-red-500' : '' 
@@ -240,7 +242,7 @@ const UpdateProfile = () => {
                           type="text"
                           placeholder="Location"
                           name='location'
-                          value={formData.location}
+                          value={userInfo.location}
                           onChange={handleInputChange}
                           className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                             errors.location ? 'border-red-500' : '' 
@@ -258,7 +260,7 @@ const UpdateProfile = () => {
                           type="text"
                           placeholder="Phone Number"
                           name='phonenumber'
-                          value={formData.phonenumber}
+                          value={userInfo.phonenumber}
                           onChange={handleInputChange}
                           className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                             errors.phonenumber ? 'border-red-500' : '' 

@@ -3,6 +3,7 @@ const jwt = require("jsonwebtoken");
 const User = require("../Models/user");
 const nodemailer = require('nodemailer');
 const bcrypt = require('bcrypt');
+const asyncHandler = require("../Config/asyncHandler");
 
 const transporter = nodemailer.createTransport({
     host: 'sandbox.smtp.mailtrap.io',

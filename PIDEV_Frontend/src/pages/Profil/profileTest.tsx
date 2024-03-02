@@ -159,7 +159,8 @@ const ProfileTest = () => {
             </h3>
 
             <p className="font-medium">Ui/Ux Designer</p>
-            <Link to="/profile/update" className="float-right -mt-7 text-gray-500 hover:text-gray-700 cursor-pointer">
+            <Link to="/profile/update" className="float-right -mt-7
+            text-gray-500 hover:text-gray-700 cursor-pointer">
               <i className="fas fa-pencil-alt text-gray-500"></i>
             </Link>
 
