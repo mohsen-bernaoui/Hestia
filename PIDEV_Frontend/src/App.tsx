@@ -19,6 +19,7 @@ import UpdateProfile from './pages/Profil/Updateprof';
 import UserDetails from './pages/UserDetails';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
+import Profiletest from './pages/Profil/profil';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -94,6 +95,15 @@ function App() {
             <>
               <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
              <OtherProfile/>
+            </>
+          }
+        />
+         <Route
+          path="/profiletest"
+          element={
+            <>
+              <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+             <Profiletest/>
             </>
           }
         />
