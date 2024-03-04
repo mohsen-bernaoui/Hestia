@@ -16,7 +16,7 @@ const transporter = nodemailer.createTransport({
 
 
 const loginUser = async (req, res, next) => {
-    passport.authenticate(['local', 'linkedin'], { session: false }, async (err, user, info) => {
+    passport.authenticate(['local'], { session: false }, async (err, user, info) => {
         try {
             if (err || !user) {
                 return res.status(401).json({ error: info ? info.message : 'Login failed' });

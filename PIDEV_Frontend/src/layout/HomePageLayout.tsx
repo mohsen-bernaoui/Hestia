@@ -4,7 +4,7 @@ import Header from '../components/Header/index';
 import HomeNavbar from '../components/Header/HomeNavBar';
 import HomeFooter from '../components/Footer/HomeFooter';
 
-const DefaultLayout: React.FC<{ children: ReactNode }> = ({ children }) => {
+const HomePageLayout: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   return (
     <div className="dark:bg-boxdark-2 dark:text-bodydark">
@@ -13,7 +13,6 @@ const DefaultLayout: React.FC<{ children: ReactNode }> = ({ children }) => {
         {/* <!-- ===== Content Area Start ===== --> */}
         <div className="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
           {/* <!-- ===== Header Start ===== --> */}
-          <HomeNavbar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
           {/* <!-- ===== Header End ===== --> */}
 
           {/* <!-- ===== Main Content Start ===== --> */}
@@ -33,4 +32,4 @@ const DefaultLayout: React.FC<{ children: ReactNode }> = ({ children }) => {
   );
 };
 
-export default DefaultLayout;
+export default HomePageLayout;
