@@ -11,8 +11,6 @@ import { selectCurrentToken, selectCurrentUsername } from '../../ApiSlices/authS
 import {useGetUserInfoQuery} from "../../ApiSlices/userApiSlice";
 
 const ProfileTest = () => {
-  // const [user, setUser] = useState<any>(null);
-  // const token = useSelector(selectCurrentToken);
   const dispatch = useDispatch();
   const currentUsername = useSelector(selectCurrentUsername);
   const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
@@ -28,9 +26,6 @@ const ProfileTest = () => {
       setSelectedImage(imageUrl);
     }
   };
-
-
-
   return (
 
     <DefaultLayout>

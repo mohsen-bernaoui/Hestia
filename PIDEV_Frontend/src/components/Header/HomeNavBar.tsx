@@ -2,14 +2,26 @@ import React, { useState } from 'react';
 import { BookOpenIcon, Bars3BottomRightIcon, XMarkIcon } from '@heroicons/react/24/solid'
 import DarkModeSwitcher from './DarkModeSwitcher';
 import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png';
+import {useNavigate} from "react-router-dom";
 
-const HomeNavBar = () => {
+const HomeNavBar = ({signUpRef}) => {
+  const navigate = useNavigate();
+
   let Links =[
     {name:"HOME",link:"/"},
     {name:"ABOUT US",link:"/"},
     {name:"CONTACT US",link:"/"},
   ];
   let [open, setOpen] =useState(false);
+
+  const handleSignInClick = () => {
+    navigate('/auth/signin')
+  };
+  const handleSignUpClick = () => {
+    // Scroll to the SignUpCard section
+    signUpRef.current.scrollIntoView({ behavior: 'smooth' });
+  };
+
 
   return (
     <div className='shadow-md w-full fixed top-0 left-0 '>
@@ -35,6 +47,7 @@ const HomeNavBar = () => {
               </li>))
           }
           <button type="button"
+                  onClick={handleSignUpClick}
                   className="text-white md:ml-8 bg-gradient-to-r from-red-900 via-red-700 to-red-500 hover:bg-gradient-to-br
               focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 shadow-lg shadow-red-500/50 dark:shadow-lg
               dark:shadow-cyan-800/80 font-medium rounded-lg text-sm px-10 py-3 text-center me-2 mb-2
@@ -42,6 +55,7 @@ const HomeNavBar = () => {
             Sign Up
           </button>
           <button type="button"
+                  onClick={handleSignInClick}
                   className="text-white bg-gradient-to-r from-red-900 via-red-700 to-red-500 hover:bg-gradient-to-br
               focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 shadow-lg shadow-red-500/50 dark:shadow-lg
               dark:shadow-cyan-800/80 font-medium rounded-lg text-sm px-10 py-3 text-center me-2 mb-2

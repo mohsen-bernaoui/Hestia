@@ -6,9 +6,11 @@ import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
 import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png';
 import {useDispatch} from "react-redux";
 import usePersist from "../../hooks/userPersist";
-import {preview} from "vite";
+import userLogin from "../../images/cover/UserLogin.png"
+import userLoginDark from "../../images/cover/UserLoginDark.png"
 import Breadcrumb from "../../components/Breadcrumbs/Breadcrumb";
 import DarkModeSwitcher from "../../components/Header/DarkModeSwitcher";
+import SigninBreadcrumbs from "../../components/Breadcrumbs/SigninBreadcrumbs";
 
 const SignIn: React.FC = () => {
   const userRef = useRef<HTMLInputElement>(null);
@@ -61,7 +63,7 @@ const SignIn: React.FC = () => {
   const handlePwdInput = (e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value);
   const handlePersist = () => setPersist(prev => !prev);
   const errClass = errMsg ? 'errmsg' : 'offscreen';
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <span className="loading loading-dots loading-lg"></span>;
 
   const initiateLinkedInLogin = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
@@ -76,37 +78,27 @@ const SignIn: React.FC = () => {
   };
   return (
     <DefaultLayoutLogin>
-      <Breadcrumb pageName="Sign In" />
+      <SigninBreadcrumbs pageName="Sign In" />
       <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark ">
-        <div className="flex flex-wrap items-center">
-          <div className="hidden w-full xl:block xl:w-1/2">
-            <div className="py-17.5 px-26 text-center">
-                <img className="hidden dark:block" src={Logo_PIDEV} alt="Logo" />
-                <img className="dark:hidden" src={Logo_PIDEV} alt="Logo" />
 
-              <span className="mt-15 inline-block">
-                <svg
-                  width="350"
-                  height="350"
-                  viewBox="0 0 350 350"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                </svg>
-              </span>
+        <div className="flex py-1">
+          <div className="hidden w-full xl:block xl:w-1/2">
+            <div className="py-5 px-26 text-center">
+                <img className="dark:hidden" src={userLogin} alt="Logo" />
+                <img className="hidden dark:block" src={userLoginDark} alt="Logo" />
             </div>
           </div>
 
           <div className="w-full border-stroke dark:border-strokedark xl:w-1/2 xl:border-l-2">
-            <div className="w-full p-4 sm:p-12.5 xl:p-17.5">
+            <div className="w-full p-1 sm:p-12.5 xl:p-10">
               <span className="mb-1.5 block font-medium text-center">Welcome</span>
-              <h2 className="mb-9 text-2xl font-bold text-black dark:text-white sm:text-title-xl2 text-center">
+              <h2 className="mb-2 text-2xl font-bold text-black dark:text-white sm:text-title-xl2 text-center">
                 Sign In
               </h2>
 
               <form>
                 <div className="mb-4">
-                  <label className="mb-2.5 block font-medium text-black dark:text-white">
+                  <label className="mb-2 block font-medium text-black dark:text-white">
                     Email
                   </label>
                   <div className="relative">
@@ -186,7 +178,13 @@ const SignIn: React.FC = () => {
                 <div className="flex items-center mb-5">
                   <input
                     type="checkbox"
-                    className="appearance-none w-9 focus:outline-none checked:bg-red-300 h-5 bg-gray-300 rounded-full before:inline-block before:rounded-full before:bg-red-800 before:h-4 before:w-4 checked:before:translate-x-full shadow-inner transition-all duration-300 before:ml-0.5"
+                    className="appearance-none w-9 focus:outline-none
+                     h-5 bg-gray-300 dark:bg-graydark
+                    rounded-full before:inline-block before:rounded-full
+                    before:bg-red-800 before:h-4 before:w-4
+                    checked:before:translate-x-full shadow-inner transition-all
+                    duration-300 before:ml-0.5 dark:before:bg-cyan-800
+                    dark:checked:bg-cyan-300"
                     onChange={handlePersist}
                     checked={persist}
                   />
@@ -199,7 +197,10 @@ const SignIn: React.FC = () => {
                     type="submit"
                     value="Sign In"
                     onClick={(event) => handleSubmit(event)}
-                    className="w-full cursor-pointer rounded-lg border border-red-900 bg-red-800 p-4 text-white transition hover:bg-opacity-90"
+                    className="w-full cursor-pointer rounded-lg border
+                    border-red-900 bg-red-800 p-4 text-white transition
+                    hover:bg-opacity-90 dark:bg-cyan-900
+               dark:hover:bg-cyan-700 dark:focus:ring-cyan-400 dark:border-cyan-900"
                   />
                 </div>
 
@@ -270,16 +271,16 @@ const SignIn: React.FC = () => {
                       </button>
 
                 </div>
-                <div className="mt-6 text-center">
+                <div className="mt-4 text-center">
                   <p>
                     Don’t have any account?{' '}
-                    <Link to="/auth/signup" className="text-primary">
+                    <Link to="/auth/signup" className=" text-red-900 dark:text-cyan-500">
                       Sign Up
                     </Link>
                   </p>
                 </div>
-                <div className="mt-6 text-center">
-                    <Link to="/auth/EmailVerif" className="text-primary">
+                <div className="mt-4 text-center">
+                    <Link to="/auth/EmailVerif" className="text-red-900 dark:text-cyan-500">
                       Forgot your password?
                     </Link>
                 </div>

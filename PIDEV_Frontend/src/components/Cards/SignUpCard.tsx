@@ -5,7 +5,7 @@ import Company from '../../images/cards/CompanySignUp.jpg';
 
 const SignUpCard = () => {
   return (
-    <div className="flex justify-center items-center min-h-screen">
+    <div className="flex justify-center items-center min-h-screen mt-15">
       <div className="flex flex-col sm:flex-row justify-center sm:space-x-4">
         {/* Student Card */}
         <div className="max-w-sm mb-4 sm:mb-0 bg-white dark:bg-black border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
@@ -40,7 +40,10 @@ const SignUpCard = () => {
             </a>
             <p className="mb-3 font-normal text-gray-700 dark:text-gray-400">Share your knowledge and experience by teaching and mentoring students.</p>
             <a href="#"
-               className="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-red-800 rounded-lg hover:bg-red-600 focus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-cyan-900 dark:hover:bg-cyan-700 dark:focus:ring-cyan-400">
+               className="inline-flex items-center px-3 py-2 text-sm font-medium
+               text-center text-white bg-red-800 rounded-lg hover:bg-red-600
+               ocus:ring-4 focus:outline-none focus:ring-red-300 dark:bg-cyan-900
+               dark:hover:bg-cyan-700 dark:focus:ring-cyan-400">
               Join Now
               <svg className="rtl:rotate-180 w-3.5 h-3.5 ms-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
                    fill="none" viewBox="0 0 14 10">

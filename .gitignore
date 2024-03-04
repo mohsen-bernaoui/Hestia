@@ -4,6 +4,6 @@ node_modules/
 # Ignore node_modules in PIDEV_Backend
 PIDEV_Backend/node_modules/
 PIDEV_Backend/logs/
-
+PIDEV_Backend/.env/
 # Ignore node_modules in PIDEV_Frontend
 PIDEV_Frontend/node_modules/
