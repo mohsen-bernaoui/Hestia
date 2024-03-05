@@ -46,7 +46,7 @@ const SignUpCompany: React.FC = () => {
       password: password,
       gender: gender,
       CompanyLink: CompanyLink,
-      role: 'company', // Ajout du rôle "teacher"
+      role: 'professional', // Ajout du rôle "teacher"
 
     };
 
