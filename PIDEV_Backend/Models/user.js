@@ -30,6 +30,10 @@ const userSchema = new mongoose.Schema({
         unique: true,
         lowercase: true,
     },
+    securityAnswers: [{
+        type: String,
+        required: true,
+    }],
     password: {
         type: String,
         required: true,
@@ -64,6 +68,27 @@ const userSchema = new mongoose.Schema({
         enum: ['female', 'male','other'],
         required: true,
     },
+    ProfileStatus:{
+        type:String,
+        enum:['active','deactivated','pending','banned','deleted'],
+        default:'active',
+    },
+     loginAttempts: {
+        type: [
+            {
+                timestamp: {
+                    type: Date,
+                    default: Date.now
+                }
+            }
+        ],
+        default: []
+    },
+    recoveryEmail: {
+        type: String,
+        unique: true,
+        lowercase: true,
+    },
     title:{
         type:String,
     },
@@ -88,6 +113,33 @@ userSchema.methods.comparePassword = async function(candidatePassword) {
     throw new Error('Internal Server Error');
   }
 };
+userSchema.methods.isAccountBlocked = function() {
+    const today = new Date().setHours(0, 0, 0, 0); // Get today's date at 00:00:00
+    const failedAttemptsToday = this.loginAttempts.filter(attempt => {
+        return new Date(attempt.timestamp).setHours(0, 0, 0, 0) === today;
+    });
+
+    return failedAttemptsToday.length >= 3;
+};
+
+// Middleware to track login attempts
+userSchema.pre('save', function(next) {
+    if (!this.isModified('password')) {
+        return next();
+    }
+
+    const today = new Date().setHours(0, 0, 0, 0); // Get today's date at 00:00:00
+    const failedAttemptsToday = this.loginAttempts.filter(attempt => {
+        return new Date(attempt.timestamp).setHours(0, 0, 0, 0) === today;
+    });
+
+    if (failedAttemptsToday.length >= 3) {
+        const err = new Error('Account is blocked due to too many failed login attempts today');
+        return next(err);
+    }
+
+    next();
+});
 
 const User = mongoose.model('User', userSchema);
 

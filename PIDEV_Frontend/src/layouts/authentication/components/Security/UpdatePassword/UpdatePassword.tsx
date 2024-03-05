@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
-import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
-import SwitcherTwo from '../../components/Switchers/SwitcherTwo';
-import { UpdatePassword } from '../api/index';
+import Breadcrumb from '../../../../../components/Breadcrumbs/Breadcrumb';
+import SwitcherTwo from '../../../../../components/Switchers/SwitcherTwo';
+import { UpdatePassword } from '../../../../../pages/api/index';
 import { Link } from 'react-router-dom';
 
 const updatePassword: React.FC = () => {
@@ -133,7 +133,7 @@ const updatePassword: React.FC = () => {
                     </div>
                     <button
                         type="submit"
-                        className="mb-5 inline-flex items-center justify-center rounded-md border border-primary py-4 px-10 text-center font-medium text-primary hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline"
+                        className="mt-5 mb-5 inline-flex items-center justify-center rounded-md border border-primary py-4 px-10 text-center font-medium text-primary hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline"
                     >
                         Submit
                     </button>

@@ -61,30 +61,75 @@ export const UpdatePassword = async (userId: string, oldPassword: string, newPas
     throw new Error('Error updating password');
   }
 };
-
-
-export const sendEmail = async (email: string) => {
-    try {
-      const response = await fetch(`${BASE_URL}/auth/send-email`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email }),
-      });
-  
-      if (response.ok) {
-        const data = await response.json();
-        return data;
-      } else {
-        console.error('Error sending email:', response.statusText);
-        throw new Error('Error sending email');
-      }
-    } catch (error) {
-      console.error('Error sending email:', error);
-      throw new Error('Error sending email');
+/////////////////////////////
+export const recoverymail = async (_id: string,recoveryEmail: string) => {
+  try {
+    const response = await fetch(`${BASE_URL}/auth/addRecoveryMail`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({_id,recoveryEmail }),
+    });
+     if (response.ok) {
+      const data = await response.json();
+      return data;
+    } else {
+      console.error('Error updating RecoveryEmail: 1', response.statusText);
+      throw new Error('Error updating RecoveryEmail');
     }
+  } catch (error) {
+    console.error('Error updating RecoveryEmail: 2', error);
+    throw new Error('Error updating RecoveryEmail');
   }
+}
+///////////////////////////////////
+export const updateSecurityQuestions = async (userId: string, securityAnswers: { answer: string }[]) => {
+    try {
+        const response = await fetch(`${BASE_URL}/auth/SecurityQuestion`, {
+           method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                _id: userId, // Update to _id to match your backend
+                securityAnswers, // Update to securityAnswers to match your backend
+            }),
+        });
+
+        if (!response.ok) {
+            throw new Error('Failed to update security answers');
+        }
+
+        return await response.json();
+    } catch (error) {
+        throw error;
+    }
+};
+////////////////////////////////
+export const sendEmail = async (email: string): Promise<any> => {
+    try {
+        const response = await fetch(`${BASE_URL}/auth/send-email`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email }),
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            return data;
+        } else {
+            const errorMessage = await response.text(); // Get error message from response body
+            console.error('Error sending email:', errorMessage);
+            throw new Error(errorMessage);
+        }
+    } catch (error) {
+        console.error('Error sending email:', error);
+        throw new Error('Error sending email');
+    }
+};
 export const resetPassword = async (_id: string, token: string, password: string) => {
   try {
     const response = await fetch(`${BASE_URL}/auth/Reset_Passwords_Mail/${_id}/${token}`, {
@@ -153,3 +198,27 @@ export const resetPassword = async (_id: string, token: string, password: string
     throw new Error('Registration failed');
   }
 };
+///////////////////
+export const verifySecurityAnswers = async  (email: string, securityAnswers: { answer: string }[]) => {
+  try {
+    const response = await fetch(`${BASE_URL}/auth/verifySecurityQuestion`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, securityAnswers }),
+    });
+
+    if (response.ok) {
+        const data = await response.json();
+        return data;
+    } else {
+        const errorMessage = await response.text(); // Get error message from response body
+        console.error('Error verifying security answers:', errorMessage);
+        throw new Error(errorMessage);
+    }
+} catch (error) {
+    console.error('Error verifying security answers:', error);
+    throw new Error('Error verifying security answers');
+}
+}
