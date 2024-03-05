@@ -145,7 +145,7 @@ const UpdateProfile = () => {
             <>
             <div>
               <label className="mb-3 block text-black dark:text-white">
-                FirstName
+                First Name
               </label>
               <input
                 type="text"
@@ -163,7 +163,7 @@ const UpdateProfile = () => {
             </div>
             <div>
               <label className="mb-3 block text-black dark:text-white">
-                LastName
+                Last Name
               </label>
               <input
                 type="text"
@@ -268,9 +268,9 @@ const UpdateProfile = () => {
           </div>
           
           <div className="flex justify-center gap-4.5 mb-5">
-                      <Link to="/pages/settings/updatePassword">
+                      <Link to="/auth/account-security">
                         <button className="flex justify-center rounded border border-stroke py-2 px-6 font-medium text-black hover:shadow-1 dark:border-strokedark dark:text-white">
-                          Update Password
+                          Account Security
                         </button>
                       </Link>
                       <Link to="/profile">

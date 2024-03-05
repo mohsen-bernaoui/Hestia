@@ -95,9 +95,8 @@ const DropdownUser = () => {
         ref={dropdown}
         onFocus={() => setDropdownOpen(true)}
         onBlur={() => setDropdownOpen(false)}
-        className={`absolute right-0 mt-4 flex w-62.5 flex-col rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark ${
-          dropdownOpen === true ? 'block' : 'hidden'
-        }`}
+        className={`absolute right-0 mt-4 flex w-62.5 flex-col rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark ${dropdownOpen === true ? 'block' : 'hidden'
+          }`}
       >
         <ul className="flex flex-col gap-5 border-b border-stroke px-6 py-7.5 dark:border-strokedark">
           <li>
@@ -207,10 +206,17 @@ const DropdownUser = () => {
       {showLogoutConfirmation && (
         <div
           ref={logoutConfirmationRef}
-          className="fixed inset-0 bg-opacity-50 bg-black flex items-center justify-center z-50"
+          className="my-55.5 fixed inset-0 bg-opacity-50 bg-black flex items-center justify-center z-50"
+          aria-labelledby="logoutConfirmationTitle"
+          aria-describedby="logoutConfirmationDescription"
         >
-          <div className="bg-white p-10 rounded-md shadow-md flex flex-col items-center">
-            <p className="text-lg font-medium mb-4">Are you sure you want to log out?</p>
+          <div className="bg-whiten p-10 rounded-md shadow-md flex flex-col items-center">
+            <h2 id="logoutConfirmationTitle" className="text-lg font-medium mb-4">
+              Are you sure you want to log out?
+            </h2>
+            <p id="logoutConfirmationDescription" className="text-sm text-gray-600 mb-4">
+              You will be logged out of your account.
+            </p>
             <div className="flex justify-end">
               <button
                 onClick={handleCancelLogout}
@@ -220,18 +226,19 @@ const DropdownUser = () => {
               </button>
               <button
                 onClick={handleDisconnect}
-                className="px-4 py-2 text-sm font-medium text-red-600 hover:text-red-800"
+                className="px-4 py-2 text-sm font-medium text-red hover:text-red-800"
               >
                 Log Out
               </button>
             </div>
           </div>
         </div>
+
       )}
 
     </div>
-        );
+  );
 
-      };
+};
 
 export default DropdownUser;

@@ -20,10 +20,12 @@ import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
 import EmailVerif from './pages/Authentication/Reset_Password/EmailVerif';
 import ResetPasswordPage from './pages/Authentication/Reset_Password/resetpassword';
-import UpdatePassword from './pages/UpdatePassword/UpdatePassword';
+import UpdatePassword from './layouts/authentication/components/Security/UpdatePassword/UpdatePassword';
+import AccountSecurity from './layouts/authentication/components/Security/AccountSecurity/AccountSecurity';
 import ChoiceOne from './pages/Authentication/Role/choiceOne';
 import SignUpCompany from './pages/Authentication/SignUpCompany';
 import SignUpTeacher from './pages/Authentication/SignUpTeacher';
+import SecurityQuestions from './pages/Authentication/Reset_Password/SecurityQuestions/SecurityQuestions';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -308,6 +310,24 @@ function App() {
             <>
               <PageTitle title="ResetPasswordPage | TailAdmin - Tailwind CSS Admin Dashboard Template" />
               <ResetPasswordPage />
+            </>
+          }
+        />
+        <Route
+          path="/auth/account-security"
+          element={
+            <>
+              <PageTitle title="Account Security | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <AccountSecurity />
+            </>
+          }
+        />
+        <Route
+          path="/auth/security-questions"
+          element={
+            <>
+              <PageTitle title="Security Questions | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <SecurityQuestions />
             </>
           }
         />

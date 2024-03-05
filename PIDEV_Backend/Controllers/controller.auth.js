@@ -20,12 +20,15 @@ const loginUser = async (req, res, next) => {
             if (err || !user) {
                 return res.status(401).json({ error: info ? info.message : 'Login failed' });
             }
-
             const isPasswordValid = await user.isValidPassword(req.body.password);
 
             if (!isPasswordValid) {
                 return res.status(401).json({ error: 'Invalid email or password' });
             }
+
+            // Clear login attempts upon successful login
+            user.loginAttempts = [];
+            await user.save();
 
             req.login(user, { session: false }, async (error) => {
                 if (error) {
@@ -34,13 +37,14 @@ const loginUser = async (req, res, next) => {
 
                 const accessToken = generateAccessToken(user);
 
-                return res.json({ accessToken, user});
+                return res.json({ accessToken, user });
             });
         } catch (error) {
             return res.status(500).json({ error: 'Internal Server Error' });
         }
     })(req, res, next);
 };
+
 
 
 
@@ -74,7 +78,12 @@ const handleLinkedInCallback = async (req, res) => {
 const emailVerif = async (req, res) => {
     const { email } = req.body;
     try {
-        const user = await User.findOne({ email });
+        const user = await User.findOne({
+        $or: [
+            { email: email }, // Check if email matches
+            { recoveryEmail: email } // Check if recoveryEmail matches
+        ]
+    });
         if (!user) {
             return res.status(404).json({ error: 'User not found' });
         }
@@ -125,7 +134,7 @@ const emailVerif = async (req, res) => {
         <body>
             <div class="container">
                 <h1>Reset Your Password</h1>
-                <p>Dear user,</p>
+                <p>Dear ${user.username},</p>
                 <p>Please click the following link to reset your password:</p>
                 <p><a href="http://localhost:5173/auth/reset-password/${user._id}/${token}">Reset Password</a></p>
                 <p>If you did not request a password reset, please ignore this email.</p>
@@ -173,6 +182,72 @@ const resetPassword = async (req, res) => {
 
         console.log("Password reset successful");
         res.json({ Status: "Success" });
+        const mailOptions = {
+            from: 'Hesita@esprit.com',
+            to: user.email,
+            subject: 'Password Update',
+            html: `
+        <html>
+        <head>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    background-color: #f4f4f4;
+                    margin: 0;
+                    padding: 0;
+                }
+                .container {
+                    max-width: 600px;
+                    margin: 20px auto;
+                    padding: 20px;
+                    background-color: #ffffff;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                }
+                h1 {
+                    color: #333333;
+                }
+                p {
+                    color: #666666;
+                    line-height: 1.6;
+                }
+                a {
+                    color: #007bff;
+                    text-decoration: none;
+                }
+                a:hover {
+                    text-decoration: underline;
+                }
+                .footer {
+                    margin-top: 20px;
+                    text-align: center;
+                    color: #999999;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1>Password Update</h1>
+                <p>Dear ${user.username},</p>
+                <p>Your Password has been changed</p>
+                <p>Regards,<br>Your Application Team</p>
+            </div>
+            <div class="footer">
+                This email was sent by Hesita@esprit.com. Please do not reply to this email.
+            </div>
+        </body>
+        </html>
+    `,
+        };
+
+        transporter.sendMail(mailOptions, function (error, info) {
+            if (error) {
+                console.error('Error sending email:', error);
+                return res.status(500).json({ error: 'Internal Server Error' });
+            } else {
+                return res.json({ status: 'Success', message: 'Reset password link sent successfully' });
+            }
+        });
     } catch (error) {
         console.error("Error resetting password:", error);
         res.status(500).json({ Status: "An error occurred while resetting the password" });
@@ -205,8 +280,287 @@ const updatePassword = async (req, res) => {
         res.status(500).json({ error: 'Internal Server Error' });
     }
 };
+const addRecoveryMail = async (req, res) => {
+    const { _id, recoveryEmail } = req.body;
+    try {
+        // Check if the recovery email is already used as an email or another recovery email
+        const existingUser = await User.findOne({
+            $or: [{ email: recoveryEmail }, { recoveryEmail: recoveryEmail }]
+        });
+        
+        if (existingUser && existingUser._id.toString() !== _id) {
+            // The recovery email is already in use for another account
+            // You may prompt the user for confirmation here
+            return res.status(400).json({ error: 'Recovery email already in use for another account. Do you want to proceed?' });
+        }
+
+        // If the recovery email is not already in use, proceed with updating the user document
+        let user = await User.findById(_id);
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        // Update the user document with the recovery email
+        user.recoveryEmail = recoveryEmail;
+        user = await user.save();
+
+        // Send email to the main email with the recovery email
+        const mainMailOptions = {
+            from: 'Hesita@esprit.com',
+            to: user.email, // Sending email to the main account
+            subject: 'Recovery Email',
+            html: `
+                <html>
+    <head>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                margin: 0;
+                padding: 0;
+            }
+            .container {
+                max-width: 600px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #ffffff;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            h1 {
+                color: #333333;
+            }
+            p {
+                color: #666666;
+                line-height: 1.6;
+            }
+            a {
+                color: #007bff;
+                text-decoration: none;
+            }
+            a:hover {
+                text-decoration: underline;
+            }
+            .footer {
+                margin-top: 20px;
+                text-align: center;
+                color: #999999;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Recovery Email</h1>
+            <p>Dear ${user.username},</p>
+            <p>Your recovery email: ${recoveryEmail}</p>
+            <p>If you did not request this change, please ignore this email.</p>
+            <p>Regards,<br>Your Application Team</p>
+        </div>
+        <div class="footer">
+            This email was sent by Hesita@esprit.com. Please do not reply to this email.
+        </div>
+    </body>
+</html>
+            `,
+        };
+
+        // Send email to the recovery email
+        const recoveryMailOptions = {
+            from: 'Hesita@esprit.com',
+            to: recoveryEmail,
+            subject: 'Recovery Email Confirmation',
+            html: `
+               <html>
+    <head>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                margin: 0;
+                padding: 0;
+            }
+            .container {
+                max-width: 600px;
+                margin: 20px auto;
+                padding: 20px;
+                background-color: #ffffff;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+            h1 {
+                color: #333333;
+            }
+            p {
+                color: #666666;
+                line-height: 1.6;
+            }
+            a {
+                color: #007bff;
+                text-decoration: none;
+            }
+            a:hover {
+                text-decoration: underline;
+            }
+            .footer {
+                margin-top: 20px;
+                text-align: center;
+                color: #999999;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Recovery Email Confirmation</h1>
+            <p>Dear ${user.username},</p>
+            <p>You have added ${recoveryEmail} as your recovery email.</p>
+            <p>If you did not request this change, please ignore this email.</p>
+            <p>Regards,<br>Your Application Team</p>
+        </div>
+    </body>
+</html>
+
+            `,
+        };
+
+        // Send both emails
+        transporter.sendMail(mainMailOptions, function (error, info) {
+            if (error) {
+                console.error('Error sending main email:', error);
+                return res.status(500).json({ error: 'Internal Server Error' });
+            }
+        });
+
+        transporter.sendMail(recoveryMailOptions, function (error, info) {
+            if (error) {
+                console.error('Error sending recovery email:', error);
+                return res.status(500).json({ error: 'Internal Server Error' });
+            } else {
+                return res.json({ status: 'Success', message: 'Recovery email sent successfully' });
+            }
+        });
+    } catch (error) {
+        console.error('Error adding recovery email and sending email:', error);
+        return res.status(500).json({ error: 'Internal Server Error' });
+    }
+};
 
 
+const SecurityQuestion = async (req, res) => {
+    const { _id, securityAnswers } = req.body; // Update to securityAnswers
+    try {
+        const user = await User.findOne({ _id });
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        // Update only the answers for the security questions
+        user.securityAnswers = securityAnswers.map(item => item.answer);
+
+        await user.save();
+
+        res.json({ status: 'Success', message: 'Security answers added successfully' });
+    } catch (error) {
+        console.error('Error adding security answers:', error);
+        res.status(500).json({ error: 'Internal Server Error' });
+    }
+};
+
+const verifySecurityQuestion = async (req, res) => {
+    const { email, securityAnswers } = req.body;
+
+    try {
+        const user = await User.findOne({
+            $or: [
+                { email: email },
+                { recoveryEmail: email }
+            ]
+        });
+
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        const isMatch = securityAnswers.every((item, index) => item.answer === user.securityAnswers[index]);
+
+        if (!isMatch) {
+            return res.status(401).json({ error: 'Invalid security answers' });
+        }
+
+        const token = jwt.sign({ id: user._id }, "jwt_secret_key", { expiresIn: "15m" });
+
+        const mailOptions = {
+            from: 'Hesita@esprit.com',
+            to: email,
+            subject: 'Reset Password Link',
+            html: `
+                <html>
+                <head>
+                    <style>
+                        body {
+                            font-family: Arial, sans-serif;
+                            background-color: #f4f4f4;
+                            margin: 0;
+                            padding: 0;
+                        }
+                        .container {
+                            max-width: 600px;
+                            margin: 20px auto;
+                            padding: 20px;
+                            background-color: #ffffff;
+                            border-radius: 8px;
+                            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                        }
+                        h1 {
+                            color: #333333;
+                        }
+                        p {
+                            color: #666666;
+                            line-height: 1.6;
+                        }
+                        a {
+                            color: #007bff;
+                            text-decoration: none;
+                        }
+                        a:hover {
+                            text-decoration: underline;
+                        }
+                        .footer {
+                            margin-top: 20px;
+                            text-align: center;
+                            color: #999999;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="container">
+                        <h1>Reset Your Password</h1>
+                        <p>Dear ${user.username},</p>
+                        <p>Please click the following link to reset your password:</p>
+                        <p><a href="http://localhost:5173/auth/reset-password/${user._id}/${token}">Reset Password</a></p>
+                        <p>If you did not request a password reset, please ignore this email.</p>
+                        <p>Regards,<br>Your Application Team</p>
+                    </div>
+                    <div class="footer">
+                        This email was sent by Hesita@esprit.com. Please do not reply to this email.
+                    </div>
+                </body>
+                </html>
+            `,
+        };
+
+        transporter.sendMail(mailOptions, function (error, info) {
+            if (error) {
+                console.error('Error sending email:', error);
+                return res.status(500).json({ error: 'Internal Server Error' });
+            } else {
+                return res.json({ status: 'Success', message: 'Reset password link sent successfully' });
+            }
+        });
+    } catch (error) {
+        console.error('Error verifying user and sending email:', error);
+        return res.status(500).json({ error: 'Internal Server Error' });
+    }
+};
 
 
 module.exports = {
@@ -216,4 +570,7 @@ module.exports = {
     updatePassword,
     emailVerif,
     resetPassword,
+    addRecoveryMail,
+    SecurityQuestion,
+    verifySecurityQuestion,
 };

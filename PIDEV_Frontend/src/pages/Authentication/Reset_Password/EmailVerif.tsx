@@ -12,6 +12,9 @@ const EmailVerif: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setError('');
+        setSuccessMessage('');
+
         if (!email) {
             setError('Email is required');
             return;
@@ -23,32 +26,15 @@ const EmailVerif: React.FC = () => {
 
         try {
             const response = await sendEmail(email);
-            if (response.ok) {
-            console.log('response', response)
+            console.log('Response:', response);
 
-                setTimeout(() => {
-                    navigate('/auth/signin');
-                    setError('');
-                    setSuccessMessage('A verification link has been sent to your email');
-                }, 3000);
-            } else {
-                console.log('response', response)
-                console.error('Error sending email: 1', response.statusText);
-                throw new Error('Error sending email 2');
-            }
-        } catch (error) {
             setSuccessMessage('A verification link has been sent to your email');
             setTimeout(() => {
-                    navigate('/auth/signin');
-                    setError('');
-                    setSuccessMessage('A verification link has been sent to your email');
-                }, 3000);
-            return;
+                navigate('/auth/signin');
+            }, 3000);
+        } catch (error) {
+            setError('Please verify your email');
         }
-
-
-
-
     };
 
     const validateEmail = (email: string) => {
@@ -66,7 +52,7 @@ const EmailVerif: React.FC = () => {
                     {successMessage && <div className="text-green-600">{successMessage}</div>}
                     <div className="mb-5 w-90">
                         <label htmlFor="current-email" className="block text-gray-700 mb-5">
-                            Enter your Email
+                            Recover you account by entering your email
                         </label>
                         <input
                             type="email"
@@ -78,6 +64,7 @@ const EmailVerif: React.FC = () => {
                             onChange={(e) => setEmail(e.target.value)}
                         />
                     </div>
+                    <div className='flex items-center justify-center '>
                     <button
                         type="submit"
                         className="mb-5 inline-flex items-center justify-center rounded-md border border-primary py-4 px-10 text-center font-medium text-primary hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline"
@@ -89,7 +76,13 @@ const EmailVerif: React.FC = () => {
                             Cancel
                         </button>
                     </Link>
+                    </div>
                 </form>
+                <div className="mt-6 text-center">
+                    <Link to="/auth/EmailVerif" className="text-primary">
+                      Answer Security Questions ?
+                    </Link>
+                </div>
             </div>
         </div>
     );
