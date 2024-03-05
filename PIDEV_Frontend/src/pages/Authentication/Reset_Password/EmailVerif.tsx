@@ -79,7 +79,7 @@ const EmailVerif: React.FC = () => {
                     </div>
                 </form>
                 <div className="mt-6 text-center">
-                    <Link to="/auth/EmailVerif" className="text-primary">
+                    <Link to="/auth/security-questions" className="text-primary">
                       Answer Security Questions ?
                     </Link>
                 </div>

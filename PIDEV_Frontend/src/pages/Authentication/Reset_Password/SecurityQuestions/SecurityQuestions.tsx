@@ -52,7 +52,7 @@ const SecurityQuestions: React.FC = () => {
     };
 
     const handleCancel = () => {
-        navigate('/auth/signin'); // Navigate to the sign-in page when the cancel button is clicked
+        navigate('/auth/EmailVerif'); // Navigate to the sign-in page when the cancel button is clicked
     };
 
     return (
