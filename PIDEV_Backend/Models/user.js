@@ -41,7 +41,20 @@ const userSchema = new mongoose.Schema({
     role: {
         type: String,
         enum: ['admin', 'jobSeeker', 'professional', 'teacher'],
-        default:"professional",
+    },
+    image:{
+        type:String,
+        required:false,
+    },
+    status:{
+        type:String,
+        enum:['online','offline'],
+        default:'offline',
+    },
+    sexe: {
+        type: String,
+        enum: ['Homme', 'Femme'],
+        default: 'Homme',
     },
     image:{
         type:String,
@@ -86,6 +99,12 @@ const userSchema = new mongoose.Schema({
     },
     title:{
         type:String,
+    },
+    CompanyLink: {
+        type: String
+    },
+    Country: {
+        type: String
     },
     experience:[Experience.schema],
     education:[Education.schema],
