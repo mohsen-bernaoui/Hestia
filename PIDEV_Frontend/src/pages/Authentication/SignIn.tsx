@@ -1,83 +1,71 @@
-import { useEffect, useState } from 'react';
-import * as React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
-//import { LinkedIn } from 'react-linkedin-login-oauth2';
-import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png'
+import { useLoginMutation } from '../../ApiSlices/authApiSlice';
+import { setCredentials } from '../../ApiSlices/authSlice';
 import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
-import {jwtDecode} from 'jwt-decode';
-import DarkModeSwitcher from "../../components/Header/DarkModeSwitcher";
+import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png';
+import {useDispatch} from "react-redux";
+import usePersist from "../../hooks/userPersist";
+import userLogin from "../../images/cover/UserLogin.png"
+import userLoginDark from "../../images/cover/UserLoginDark.png"
 import Breadcrumb from "../../components/Breadcrumbs/Breadcrumb";
+import DarkModeSwitcher from "../../components/Header/DarkModeSwitcher";
+import SigninBreadcrumbs from "../../components/Breadcrumbs/SigninBreadcrumbs";
 
 const SignIn: React.FC = () => {
+  const userRef = useRef<HTMLInputElement>(null);
+  const errRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
+  const [persist, setPersist] = usePersist();
   const [showPassword, setShowPassword] = useState(false);
+  const navigate = useNavigate();
+  const [errMsg, setErrMsg] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
-  const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const [login, { isLoading }] = useLoginMutation();
 
   useEffect(() => {
-    handleLinkedInCallback();
+    userRef.current?.focus();
   }, []);
 
-  useEffect(() => {
-    const rememberMeValue = localStorage.getItem('rememberMe');
-    const accessToken = localStorage.getItem('accessToken');
 
-    if (rememberMeValue === 'true' && accessToken) {
-      try {
-        const decodedToken: any = jwtDecode(accessToken);
-        const userRole = decodedToken.role;
 
-        if (userRole === 'admin') {
-          navigate('/chart');
-        } else {
-          navigate('/profile');
-        }
-      } catch (error) {
-        console.error('Error decoding token:', error);
-        navigate('/auth/signin')
-      }
-    }
-  }, [navigate]);
-
-  const handleLogin = async (event: React.MouseEvent<HTMLInputElement, MouseEvent>) => {
-    event.preventDefault();
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:3001/auth/login', { email, password });
-      const { accessToken, user } = response.data;
-
-      localStorage.setItem('user', JSON.stringify(user));
-      localStorage.setItem('accessToken', accessToken);
-
-      if (rememberMe) {
-        localStorage.setItem('rememberMe', 'true');
-      } else {
-        localStorage.removeItem('rememberMe');
-      }
-
-      const userRole = user.role;
-      const successMessageText = userRole === 'admin' ? 'Welcome back Admin' : 'Login successful!';
-
+      const { accessToken, username, role } = await login({ email, password }).unwrap();
+      dispatch(setCredentials({ accessToken, username, role }));
+      setEmail('');
+      setPassword('');
+      const successMessageText = role === 'admin' ? 'Welcome back Admin' : 'Login successful!';
       setSuccessMessage(successMessageText);
       setTimeout(() => {
         setSuccessMessage('');
-        navigate(userRole === 'admin' ? '/tables' : '/profile');
+        navigate(role === 'admin' ? '/tables' : '/ProfileTest');
       }, 3000);
-    } catch (error) {
-      console.error('Login failed', error);
-      setErrorMessage('Invalid login credentials. Please try again.');
-      setTimeout(() => {
-        setErrorMessage('');
-      }, 3000);
+    } catch (err) {
+      if (!err.status) {
+        setErrMsg('No Server Response');
+      } else if (err.status === 400) {
+        setErrMsg('Missing Username or Password');
+      } else if (err.status === 401) {
+        setErrMsg('Unauthorized');
+      } else {
+        setErrMsg(err.data?.message);
+      }
+      errRef.current?.focus();
     }
   };
+  const handleUserInput = (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value);
+  const handlePwdInput = (e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value);
+  const handlePersist = () => setPersist(prev => !prev);
+  const errClass = errMsg ? 'errmsg' : 'offscreen';
+  if (isLoading) return <span className="loading loading-dots loading-lg"></span>;
 
-
-
-  const initiateLinkedInLogin = async (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
+  const initiateLinkedInLogin = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
 
     try {
@@ -88,72 +76,39 @@ const SignIn: React.FC = () => {
       setErrorMessage('Failed to initiate LinkedIn login');
     }
   };
-  const handleLinkedInCallback = async () => {
-    const params = new URLSearchParams(window.location.search);
-    const code = params.get('code');
-
-    if (code) {
-      // Call your backend endpoint to handle the LinkedIn callback
-      try {
-        const response = await axios.post('http://localhost:3001/auth/linkedin/callback', { code });
-        const accessToken = response.data.accessToken;
-
-        // Do something with the access token (e.g., store it in local storage)
-        localStorage.setItem('linkedinAccessToken', accessToken);
-
-        // Handle successful LinkedIn login
-      } catch (error) {
-        console.error('LinkedIn login failed', error);
-        setErrorMessage('Failed to process LinkedIn callback');
-      }
-    }
-  };
-
-
-
-
-
   return (
     <DefaultLayoutLogin>
-      <Breadcrumb pageName="Sign In" />
-
+      <SigninBreadcrumbs pageName="Sign In" />
       <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark ">
-        <div className="flex flex-wrap items-center">
+
+        <div className="flex py-1">
           <div className="hidden w-full xl:block xl:w-1/2">
-            <div className="py-17.5 px-26 text-center">
-                <img className="hidden dark:block" src={Logo_PIDEV} alt="Logo" />
-                <img className="dark:hidden" src={Logo_PIDEV} alt="Logo" />
-                {/*<DarkModeSwitcher />*/}
-              <span className="mt-15 inline-block">
-                <svg
-                  width="350"
-                  height="350"
-                  viewBox="0 0 350 350"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                </svg>
-              </span>
+            <div className="py-5 px-26 text-center">
+                <img className="dark:hidden" src={userLogin} alt="Logo" />
+                <img className="hidden dark:block" src={userLoginDark} alt="Logo" />
             </div>
           </div>
 
           <div className="w-full border-stroke dark:border-strokedark xl:w-1/2 xl:border-l-2">
-            <div className="w-full p-4 sm:p-12.5 xl:p-17.5">
+            <div className="w-full p-1 sm:p-12.5 xl:p-10">
               <span className="mb-1.5 block font-medium text-center">Welcome</span>
-              <h2 className="mb-9 text-2xl font-bold text-black dark:text-white sm:text-title-xl2 text-center">
+              <h2 className="mb-2 text-2xl font-bold text-black dark:text-white sm:text-title-xl2 text-center">
                 Sign In
               </h2>
 
               <form>
                 <div className="mb-4">
-                  <label className="mb-2.5 block font-medium text-black dark:text-white">
+                  <label className="mb-2 block font-medium text-black dark:text-white">
                     Email
                   </label>
                   <div className="relative">
                     <input
                       type="email"
+                      id="email"
+                      ref={userRef}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
+                      required
                       className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-primary focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
 
@@ -187,6 +142,7 @@ const SignIn: React.FC = () => {
                       value={password}
                       placeholder="6+ Characters, 1 Capital letter"
                       onChange={(e) => setPassword(e.target.value)}
+                      required
                       className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-primary focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                     />
 
@@ -222,9 +178,15 @@ const SignIn: React.FC = () => {
                 <div className="flex items-center mb-5">
                   <input
                     type="checkbox"
-                    className="appearance-none w-9 focus:outline-none checked:bg-rederror h-5 bg-gray-300 rounded-full before:inline-block before:rounded-full before:bg-red before:h-4 before:w-4 checked:before:translate-x-full shadow-inner transition-all duration-300 before:ml-0.5"
-                    checked={rememberMe}
-                    onChange={() => setRememberMe(!rememberMe)}
+                    className="appearance-none w-9 focus:outline-none
+                     h-5 bg-gray-300 dark:bg-graydark
+                    rounded-full before:inline-block before:rounded-full
+                    before:bg-red-800 before:h-4 before:w-4
+                    checked:before:translate-x-full shadow-inner transition-all
+                    duration-300 before:ml-0.5 dark:before:bg-cyan-800
+                    dark:checked:bg-cyan-300"
+                    onChange={handlePersist}
+                    checked={persist}
                   />
                   <label className="text-black dark:text-white ml-2">Remember Me</label>
                 </div>
@@ -234,8 +196,11 @@ const SignIn: React.FC = () => {
                   <input
                     type="submit"
                     value="Sign In"
-                    onClick={(event) => handleLogin(event)}
-                    className="w-full cursor-pointer rounded-lg border border-red bg-red p-4 text-white transition hover:bg-opacity-90"
+                    onClick={(event) => handleSubmit(event)}
+                    className="w-full cursor-pointer rounded-lg border
+                    border-red-900 bg-red-800 p-4 text-white transition
+                    hover:bg-opacity-90 dark:bg-cyan-900
+               dark:hover:bg-cyan-700 dark:focus:ring-cyan-400 dark:border-cyan-900"
                   />
                 </div>
 
@@ -306,16 +271,16 @@ const SignIn: React.FC = () => {
                       </button>
 
                 </div>
-                <div className="mt-6 text-center">
+                <div className="mt-4 text-center">
                   <p>
                     Don’t have any account?{' '}
-                    <Link to="/auth/signup" className="text-primary">
+                    <Link to="/auth/signup" className=" text-red-900 dark:text-cyan-500">
                       Sign Up
                     </Link>
                   </p>
                 </div>
-                <div className="mt-6 text-center">
-                    <Link to="/auth/EmailVerif" className="text-primary">
+                <div className="mt-4 text-center">
+                    <Link to="/auth/EmailVerif" className="text-red-900 dark:text-cyan-500">
                       Forgot your password?
                     </Link>
                 </div>
@@ -327,9 +292,9 @@ const SignIn: React.FC = () => {
       {successMessage && (
         <div
           className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-50"
-          onClick={() => setSuccessMessage('')} // Dismiss success message on click
+          onClick={() => setSuccessMessage('')}
         >
-          <div className="bg-sucessgreen border border-grrentwo text-green-700 px-6 py-4 rounded-lg relative z-50"
+          <div className="bg-green-200 border border-green-500 text-green-700 px-6 py-4 rounded-lg relative z-50"
                role="alert">
             <strong className="font-bold">Success!</strong>
             <span className="block sm:inline"> {successMessage}</span>
@@ -342,7 +307,7 @@ const SignIn: React.FC = () => {
           className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-75 z-50"
           onClick={() => setErrorMessage('')}
         >
-          <div className="bg-rederror border border-red text-red-700 px-6 py-4 rounded-lg relative z-50"
+          <div className="bg-red-400 border border-red text-red-700 px-6 py-4 rounded-lg relative z-50"
                role="alert">
             <strong className="font-bold">Error!</strong>
             <span className="block sm:inline"> {errorMessage}</span>

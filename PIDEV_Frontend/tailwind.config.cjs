@@ -16,12 +16,6 @@ module.exports = {
     },
     extend: {
       colors: {
-        green:'#008000',
-        red:'#A72721',
-        rederror:'#FFCDD2',
-        sucessgreen:'#C8E6C9',
-        grrentwo:"#66BB6A",
-        esprit: '#C62828',
         current: 'currentColor',
         transparent: 'transparent',
         white: '#FFFFFF',
@@ -35,6 +29,10 @@ module.exports = {
         secondary: '#80CAEE',
         stroke: '#E2E8F0',
         gray: '#EFF4FB',
+        graydegrade:'#E4E5E6',
+        graydouble:'#bdc3c7',
+        blackgray:'#504F4F',
+        blacknav:'#2D2C2C',
         graydark: '#333A48',
         'gray-2': '#F7F9FC',
         'gray-3': '#FAFAFA',
@@ -259,5 +257,18 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    function({addUtilities}){
+    const newUtilities = {
+      '.no-scrollbar::-webkit-scrollbar':{
+        display: 'none'
+      },
+      '.no-scrollbar':{
+        '-ms-overflow-style':'none',
+        'scrollbar-width': 'none'
+      }
+    }
+      addUtilities(newUtilities)
+    }
+  ],
 }

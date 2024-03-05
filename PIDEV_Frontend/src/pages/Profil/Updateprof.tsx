@@ -5,12 +5,16 @@ import { validateFirstName, validateLastName,validateUserName,validateEmail,vali
 import Sidebarprofil from './Sidebar';
 import {useEffect, useState} from 'react';
 import DatePickerOne from '../../components/Forms/DatePicker/DatePickerOne';
-import { updateUserProfile } from '../api';
-import { useNavigate } from 'react-router-dom';
-import { Link } from 'react-router-dom';
-
+import {useDispatch, useSelector} from "react-redux";
+import {selectCurrentUsername} from "../../ApiSlices/authSlice";
+import {useGetUserInfoQuery} from "../../ApiSlices/userApiSlice";
+import {updateUserProfile} from "../api";
+import {Link, useNavigate} from "react-router-dom";
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
+  const [user, setUser] = useState<any>(null);
+
+
   const [successMessage, setSuccessMessage] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState<string>('');
   const navigate = useNavigate();
@@ -23,22 +27,26 @@ const UpdateProfile = () => {
       location:'',
       phonenumber:'',
     });
-
-   
+  const dispatch = useDispatch();
+  const currentUsername = useSelector(selectCurrentUsername);
+  const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
+  console.log('userInfo:', userInfo);
+  console.log('currentUsername:', currentUsername);
   useEffect(() => {
-    const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
 
-    console.log('User Information:', storedUser);
+    // const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+    // setUser(storedUser);
+    // console.log('User Information:', storedUser);
 
     // Pre-fill the form data
     setFormData({
-      firstName: storedUser.firstName || '',
-      lastName: storedUser.lastName || '',
-      username: storedUser.username || '',
-      birthDate: storedUser.birthDate || '',
-      email: storedUser.email || '',
-      location: storedUser.location || '',
-      phonenumber: storedUser.phonenumber || '',
+      firstName: userInfo.firstName || '',
+      lastName: userInfo.lastName || '',
+      username: userInfo.userName || '',
+      birthDate: userInfo.birthDate || '',
+      email: userInfo.email || '',
+      location: userInfo.location || '',
+      phonenumber: userInfo.phonenumber || '',
     });
   }, []);
 
@@ -94,13 +102,13 @@ const UpdateProfile = () => {
         location:formData.location,
         email:formData.email
       }));
-     
+
        setSuccessMessage('Profile updated successfully');
-      
+
        const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
     const updatedUser = { ...storedUser, ...formData };
        localStorage.setItem('user', JSON.stringify(updatedUser));
-   
+
        setTimeout(() => {
          navigate('/profile');
        }, 2000);
@@ -109,16 +117,16 @@ const UpdateProfile = () => {
       setErrorMessage('Error updating profile');
     }
   };
-    
+
     return ( 
         
          
         <>
         <DefaultLayout>
-  <div className="flex"> 
+  <div className="flex flex-col md:flex-row"> 
     <Sidebarprofil activeSection={activeSection} setActiveSection={setActiveSection} />
 
-    <div className="flex-1 ml-64 items-center justify-center "> 
+    <div className="flex-1 md:ml-64 items-center justify-center "> 
       <div className="gap-9 ">
         <div className={`rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center`}>
           <div className="border-b border-stroke py-4 px-6.5 dark:border-strokedark w-full text-center">
@@ -151,7 +159,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="FirstName"
                 name='firstName'
-                value={formData.firstName}
+                value={userInfo.firstName}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.firstName ? 'border-red-500' : '' 
@@ -169,7 +177,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="LastName"
                 name='lastName'
-                value={formData.lastName}
+                value={userInfo.lastName}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.lastName ? 'border-red-500' : '' 
@@ -184,7 +192,7 @@ const UpdateProfile = () => {
                 Birthday
               </label>
               <DatePickerOne
-                  value={formData.birthDate}
+                  value={userInfo.birthDate}
                   onChange={handleDateChange}/>
             </div>
             <div>
@@ -195,7 +203,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="UserName"
                 name='userName'
-                value={formData.username}
+                value={userInfo.username}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.userName ? 'border-red-500' : '' 
@@ -213,7 +221,7 @@ const UpdateProfile = () => {
                 type="text"
                 placeholder="Email"
                 name='email'
-                value={formData.email}
+                value={userInfo.email}
                 onChange={handleInputChange}
                 className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                   errors.email ? 'border-red-500' : '' 
@@ -234,7 +242,7 @@ const UpdateProfile = () => {
                           type="text"
                           placeholder="Location"
                           name='location'
-                          value={formData.location}
+                          value={userInfo.location}
                           onChange={handleInputChange}
                           className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                             errors.location ? 'border-red-500' : '' 
@@ -252,7 +260,7 @@ const UpdateProfile = () => {
                           type="text"
                           placeholder="Phone Number"
                           name='phonenumber'
-                          value={formData.phonenumber}
+                          value={userInfo.phonenumber}
                           onChange={handleInputChange}
                           className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
                             errors.phonenumber ? 'border-red-500' : '' 
@@ -266,7 +274,7 @@ const UpdateProfile = () => {
                     </>
                   )}
           </div>
-          
+
           <div className="flex justify-center gap-4.5 mb-5">
                       <Link to="/pages/settings/updatePassword">
                         <button className="flex justify-center rounded border border-stroke py-2 px-6 font-medium text-black hover:shadow-1 dark:border-strokedark dark:text-white">
@@ -276,7 +284,7 @@ const UpdateProfile = () => {
                       <Link to="/profile">
                     <button
                       className="flex justify-center rounded border border-stroke py-2 px-6 font-medium text-black hover:shadow-1 dark:border-strokedark dark:text-white"
-                      
+
                     >
                       Cancel
                     </button>
@@ -286,19 +294,19 @@ const UpdateProfile = () => {
                       type="submit"
                     >
                       Save
-                      
+
                     </button>
                   </div>
           </form>
 
-          
 
-            
+
+
         </div>
       </div>
     </div>
   </div>
- 
+
 </DefaultLayout>
         </>
         

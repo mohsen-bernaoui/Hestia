@@ -19,12 +19,18 @@ import UserDetails from './pages/UserDetails';
 import AddUser from './pages/Adduser';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
+import Welcome from './pages/Authentication/Welcome';
+import Login from './pages/Authentication/SignInTest';
+import ProfileTest from './pages/Profil/profileTest';
+import PersistLogin from "./pages/Authentication/PersistLogin";
+import Home from './pages/Home/Home';
 import EmailVerif from './pages/Authentication/Reset_Password/EmailVerif';
 import ResetPasswordPage from './pages/Authentication/Reset_Password/resetpassword';
 import UpdatePassword from './pages/UpdatePassword/UpdatePassword';
 import ChoiceOne from './pages/Authentication/Role/choiceOne';
 import SignUpCompany from './pages/Authentication/SignUpCompany';
 import SignUpTeacher from './pages/Authentication/SignUpTeacher';
+import Profiletest from './pages/Profil/profil';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -47,7 +53,7 @@ function App() {
           element={
             <>
               <PageTitle title="eCommerce Dashboard | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-              <SignIn />
+              <Home />
             </>
           }
         />
@@ -56,6 +62,30 @@ function App() {
           element={
             <>
               <Unauthorized />
+            </>
+          }
+        />
+        <Route
+          path="/welcome"
+          element={
+            <>
+              <Welcome />
+            </>
+          }
+        />
+        <Route
+          path="/login"
+          element={
+            <>
+              <Login />
+            </>
+          }
+        />
+        <Route
+          path="/ProfileTest"
+          element={
+            <>
+              <ProfileTest />
             </>
           }
         />
@@ -95,12 +125,50 @@ function App() {
             </>
           }
         />
+          <Route element={<PersistLogin/>}>
+              <Route
+                  path="/profile"
+                  element={
+                      <>
+                          <PageTitle title="Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+                          <Profile />
+                      </>
+                  }
+              />
+              <Route
+                  path="/profile/update"
+                  element={
+                      <>
+                          <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+                          <UpdateProfile />
+                      </>
+                  }
+              />
+          </Route>
         <Route
           path="/profiles/:username"
           element={
             <>
               <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
               <OtherProfile />
+            </>
+          }
+        />
+         <Route
+          path="/profiletest"
+          element={
+            <>
+              <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+             <Profiletest/>
+            </>
+          }
+        />
+         <Route
+          path="/profiletest"
+          element={
+            <>
+              <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+             <Profiletest/>
             </>
           }
         />
@@ -194,7 +262,7 @@ function App() {
             </>
           }
         />
-        
+
         <Route
           path="/auth/SignUpCompany"
           element={

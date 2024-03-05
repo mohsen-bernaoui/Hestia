@@ -25,11 +25,11 @@ const SearchBar = () => {
         placeholder="Search ..."
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="border border-gray-300 rounded-md p-2"
+        className="border border-gray-300 rounded-md p-2 w-full md:w-64"
       />
       <button
         onClick={handleSearch}
-        className="absolute  top-0 bottom-0 px-4 bg-primary text-white rounded-md "
+        className="absolute  top-0 bottom-0 right-0 px-4 bg-primary text-white rounded-md "
       >
         Search
       </button>
