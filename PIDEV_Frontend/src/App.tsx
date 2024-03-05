@@ -83,7 +83,7 @@ function App() {
           }
         />
         <Route
-          path="/profile"
+          path="/Profile"
           element={
             <>
               <PageTitle title="Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />

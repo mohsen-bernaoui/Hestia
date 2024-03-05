@@ -104,7 +104,7 @@ const ProfileCard = () => {
             <div className="relative z-30 ml-10 -mt-22 h-30 w-full max-w-30 rounded-full bg-white/20 p-1 backdrop-blur sm:h-44 sm:max-w-44 sm:p-3">
               <div className="relative drop-shadow-2">
                 {userInfo.image  ? (
-                  <img src={userInfo.image} alt="profile" />
+                  <img src={userInfo.image} alt="profile" className='w-50 h-40 rounded-full overflow-hidden object-cover'/>
                 ) : (
                   <img src={userSix} alt="profile" />
                 )}

@@ -18,7 +18,7 @@
     "noUnusedLocals": false,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "allowSyntheticDefaultImports": true
+
   },
   "include": ["src", "src/lib.d.ts","node_modules/jwt-decode" ],
   "references": [{ "path": "./tsconfig.node.json" }]
