@@ -9,7 +9,7 @@ import Chart from './pages/Chart';
 import ECommerce from './pages/Dashboard/ECommerce';
 import FormElements from './pages/Form/FormElements';
 import FormLayout from './pages/Form/FormLayout';
-import Profile from './pages/Profil/Profile';
+
 import Settings from './pages/Settings';
 import Tables from './pages/Tables';
 import Alerts from './pages/UiElements/Alerts';
@@ -20,7 +20,7 @@ import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
 import Welcome from './pages/Authentication/Welcome';
 import Login from './pages/Authentication/SignInTest';
-import ProfileTest from './pages/Profil/profileTest';
+
 import PersistLogin from "./pages/Authentication/PersistLogin";
 import Home from './pages/Home/Home';
 import EmailVerif from './pages/Authentication/Reset_Password/EmailVerif';
@@ -81,14 +81,6 @@ function App() {
           }
         />
         <Route
-          path="/ProfileTest"
-          element={
-            <>
-              <ProfileTest />
-            </>
-          }
-        />
-        <Route
           path="/calendar"
           element={
             <>
@@ -102,7 +94,7 @@ function App() {
           element={
             <>
               <PageTitle title="Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-              <Profile />
+              <Profiletest />
             </>
           }
         />
@@ -124,16 +116,8 @@ function App() {
             </>
           }
         />
-          <Route element={<PersistLogin/>}>
-              <Route
-                  path="/profile"
-                  element={
-                      <>
-                          <PageTitle title="Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-                          <Profile />
-                      </>
-                  }
-              />
+        
+           
               <Route
                   path="/profile/update"
                   element={
@@ -143,7 +127,7 @@ function App() {
                       </>
                   }
               />
-          </Route>
+       
         <Route
           path="/profiles/:username"
           element={
@@ -152,25 +136,7 @@ function App() {
               <OtherProfile />
             </>
           }
-        />
-         <Route
-          path="/profiletest"
-          element={
-            <>
-              <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-             <Profiletest/>
-            </>
-          }
-        />
-         <Route
-          path="/profiletest"
-          element={
-            <>
-              <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-             <Profiletest/>
-            </>
-          }
-        />
+        /> 
         <Route
           path="/forms/form-elements"
           element={
