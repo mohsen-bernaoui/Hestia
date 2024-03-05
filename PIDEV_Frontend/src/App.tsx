@@ -30,9 +30,12 @@ import ChoiceOne from './pages/Authentication/Role/choiceOne';
 import SignUpCompany from './pages/Authentication/SignUpCompany';
 import SignUpTeacher from './pages/Authentication/SignUpTeacher';
 import Profiletest from './pages/Profil/profil';
+import {useDispatch} from "react-redux";
+import {setCredentials} from "./ApiSlices/authSlice";
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
+    const dispatch = useDispatch();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -117,6 +120,12 @@ function App() {
         />
         <Route
           path="/profile/update"
+          loader={dispatch(setCredentials({
+              accessToken: "REMOVED",
+              username: "Farah1591",
+              role: "professional"
+
+          }))}
           element={
             <>
               <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
