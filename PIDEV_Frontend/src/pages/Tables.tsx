@@ -11,19 +11,6 @@ import {useNavigate} from "react-router-dom";
 const Tables = () => {
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const accessToken = localStorage.getItem('accessToken');
-
-        if (!accessToken) {
-            navigate('/auth/signin');
-        } else {
-            const decodedToken: any = jwtDecode(accessToken);
-
-            if (decodedToken.role !== 'admin') {
-                navigate('/Unauthorized ');
-            }
-        }
-    }, [navigate]);
   return (
     <DefaultLayoutAdmin>
       <Breadcrumb pageName="Tables" />
