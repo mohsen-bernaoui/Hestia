@@ -1,4 +1,4 @@
- // Import necessary components and hooks
+// Import necessary components and hooks
 
 import DefaultLayout from '../../../../../layout/DefaultLayout';
 import { Link } from 'react-router-dom';
@@ -49,11 +49,11 @@ const AccountSecurity = () => {
     ]);
 
     const handleSecurityQuestionChange = (index: number, event: React.ChangeEvent<HTMLInputElement>) => {
-    const { value } = event.target;
-    const updatedQuestions = [...securityQuestions];
-    updatedQuestions[index].answer = value;
-    setSecurityQuestions(updatedQuestions);
-};
+        const { value } = event.target;
+        const updatedQuestions = [...securityQuestions];
+        updatedQuestions[index].answer = value;
+        setSecurityQuestions(updatedQuestions);
+    };
 
     useEffect(() => {
         validatePassword(newPassword);
@@ -81,77 +81,77 @@ const AccountSecurity = () => {
             setError('New password and confirm password do not match.');
             return;
         }
-        
+
 
     };
 
-const handlePasswordFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    try {
-        // You may want to get the user ID from your context or props instead of localStorage
-        const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
-        const userId = storedUser._id;
-        const response = await UpdatePassword(userId, oldPassword, newPassword);
+    const handlePasswordFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        try {
+            // You may want to get the user ID from your context or props instead of localStorage
+            const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+            const userId = storedUser._id;
+            const response = await UpdatePassword(userId, oldPassword, newPassword);
 
-        if (response.status === 'Incorrect old password') {
-            setError(response.status);
-        } else {
-            setSuccessMessage(response.status);
-            setTimeout(() => {
-                navigate('/profile');
-            }, 3000);
+            if (response.status === 'Incorrect old password') {
+                setError(response.status);
+            } else {
+                setSuccessMessage(response.status);
+                setTimeout(() => {
+                    navigate('/profile');
+                }, 3000);
+            }
+        } catch (error) {
+            setError((error as Error).message || 'An error occurred while resetting password');
         }
-    } catch (error) {
-        setError((error as Error).message || 'An error occurred while resetting password');
-    }
-};
+    };
 
-const handleSecurityQuestionsSubmit = async () => {
-    try {
-        const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
-        const userId = storedUser._id;
+    const handleSecurityQuestionsSubmit = async () => {
+        try {
+            const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+            const userId = storedUser._id;
 
-        // Assuming securityQuestions is the state that holds the security questions and answers
-        const response = await updateSecurityQuestions(userId, securityQuestions);
+            // Assuming securityQuestions is the state that holds the security questions and answers
+            const response = await updateSecurityQuestions(userId, securityQuestions);
 
-        // Handle the response from the server
-        if (response.status === 'Success') {
-            setSuccessMessage(response.message);
-            setTimeout(() => {
-                navigate('/profile');
-            }, 3000);
-        } else {
-            setError(response.error || 'Failed to update security questions');
+            // Handle the response from the server
+            if (response.status === 'Success') {
+                setSuccessMessage(response.message);
+                setTimeout(() => {
+                    navigate('/profile');
+                }, 3000);
+            } else {
+                setError(response.error || 'Failed to update security questions');
+            }
+        } catch (error) {
+            console.error('Error updating security questions:', error);
+            // Handle error
         }
-    } catch (error) {
-        console.error('Error updating security questions:', error);
-        // Handle error
-    }
-};
+    };
 
-const handleEmailRecoverySubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    try {
-        // You may want to get the user ID from your context or props instead of localStorage
-        const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
-        const userId = storedUser._id;
+    const handleEmailRecoverySubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        try {
+            // You may want to get the user ID from your context or props instead of localStorage
+            const storedUser = JSON.parse(localStorage.getItem('user') || '{}');
+            const userId = storedUser._id;
 
-        // Call the recoverymail service to send recovery email
-        const response = await recoverymail(userId, recoveryEmail);
+            // Call the recoverymail service to send recovery email
+            const response = await recoverymail(userId, recoveryEmail);
 
-        // Handle the response
-        if (response.status === 'Success') {
-            setSuccessMessage(response.message);
-            setTimeout(() => {
-                navigate('/profile');
-            }, 3000);
-        } else {
-            setError(response.error || 'Failed to send recovery email');
+            // Handle the response
+            if (response.status === 'Success') {
+                setSuccessMessage(response.message);
+                setTimeout(() => {
+                    navigate('/profile');
+                }, 3000);
+            } else {
+                setError(response.error || 'Failed to send recovery email');
+            }
+        } catch (error) {
+            setError((error as Error).message || 'An error occurred while sending recovery email');
         }
-    } catch (error) {
-        setError((error as Error).message || 'An error occurred while sending recovery email');
-    }
-};
+    };
 
 
 
@@ -238,7 +238,7 @@ const handleEmailRecoverySubmit = async (e: React.FormEvent<HTMLFormElement>) =>
                                     >
                                         Submit
                                     </button>
-                                    <Link to="/pages/settings">
+                                    <Link to="/profile/update">
                                         <button className="mx-4 mb-5 inline-flex items-center justify-center rounded-md border border-black py-4 px-10 text-center font-medium text-black hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline">
                                             Cancel
                                         </button>
@@ -253,43 +253,43 @@ const handleEmailRecoverySubmit = async (e: React.FormEvent<HTMLFormElement>) =>
                 {/* Section for security questions */}
 
                 <div className="mb-5 container mx-auto p-10 rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center justify-center">
-    <div className="account-security__section">
-        <h2 className="flex items-center text-xl font-bold cursor-pointer mb-4 text-gray-800 hover:text-blue-600" onClick={toggleSecurityQuestions}>
-            Security Questions
-        </h2>
-        {showSecurityQuestions && (
-            <div className="security-questions">
-                {securityQuestions.map((item, index) => (
-                    <div key={index} className="mt-2 mb-4">
-                        <label className="block text-sm font-medium text-gray-700">{`Security Question ${index + 1}`}</label>
-                        <p className="text-sm text-gray-500 my-2">{item.question}</p>
-                        <input
-                            type="text"
-                            placeholder="Enter your answer"
-                            className="mt-1 p-2 block w-full border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
-                            value={item.answer}
-                            onChange={(e) => handleSecurityQuestionChange(index, e)}
-                        />
+                    <div className="account-security__section">
+                        <h2 className="flex items-center text-xl font-bold cursor-pointer mb-4 text-gray-800 hover:text-blue-600" onClick={toggleSecurityQuestions}>
+                            Security Questions
+                        </h2>
+                        {showSecurityQuestions && (
+                            <div className="security-questions">
+                                {securityQuestions.map((item, index) => (
+                                    <div key={index} className="mt-2 mb-4">
+                                        <label className="block text-sm font-medium text-gray-700">{`Security Question ${index + 1}`}</label>
+                                        <p className="text-sm text-gray-500 my-2">{item.question}</p>
+                                        <input
+                                            type="text"
+                                            placeholder="Enter your answer"
+                                            className="mt-1 p-2 block w-full border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+                                            value={item.answer}
+                                            onChange={(e) => handleSecurityQuestionChange(index, e)}
+                                        />
+                                    </div>
+                                ))}
+                                <div>
+                                    <button
+                                        type="submit"
+                                        onClick={handleSecurityQuestionsSubmit} // Call the handleSecurityQuestionsSubmit function on submit
+                                        className="mt-5 mb-5 inline-flex items-center justify-center rounded-md border border-primary py-4 px-10 text-center font-medium text-primary hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline"
+                                    >
+                                        Submit
+                                    </button>
+                                    <Link to="/profile/update">
+                                        <button className="mx-4 mb-5 inline-flex items-center justify-center rounded-md border border-black py-4 px-10 text-center font-medium text-black hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline">
+                                            Cancel
+                                        </button>
+                                    </Link>
+                                </div>
+                            </div>
+                        )}
                     </div>
-                ))}
-                <div>
-                    <button
-                        type="submit"
-                        onClick={handleSecurityQuestionsSubmit} // Call the handleSecurityQuestionsSubmit function on submit
-                        className="mt-5 mb-5 inline-flex items-center justify-center rounded-md border border-primary py-4 px-10 text-center font-medium text-primary hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline"
-                    >
-                        Submit
-                    </button>
-                    <Link to="/pages/settings">
-                        <button className="mx-4 mb-5 inline-flex items-center justify-center rounded-md border border-black py-4 px-10 text-center font-medium text-black hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline">
-                            Cancel
-                        </button>
-                    </Link>
                 </div>
-            </div>
-        )}
-    </div>
-</div>
 
 
                 {/* Section for email recovery */}
@@ -327,7 +327,7 @@ const handleEmailRecoverySubmit = async (e: React.FormEvent<HTMLFormElement>) =>
                                         >
                                             Submit
                                         </button>
-                                        <Link to="/pages/settings">
+                                        <Link to="/profile/update">
                                             <button className="mx-4 mb-5 inline-flex items-center justify-center rounded-md border border-black py-4 px-10 text-center font-medium text-black hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline">
                                                 Cancel
                                             </button>
