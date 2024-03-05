@@ -11,5 +11,6 @@ router.post('/register', userController.registerUser);
 
 router.put('/profile/update/:username',userController.updateprofile);
 router.get('/profiles/:username',verifyJWT ,userController.getinfouser);
+router.post('/upload-image',userController.uploadimage);
 
 module.exports = router;

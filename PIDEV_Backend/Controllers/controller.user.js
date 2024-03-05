@@ -6,7 +6,7 @@ const asyncHandler = require('express-async-handler')
 
 const registerUser = async (req, res) => {
     try {
-        const { firstName, lastName, birthDate, username, email, password, gender , location, phoneNumber, project,title,experience,education,role } = req.body;
+        const { firstName, lastName, birthDate, username, email, password, gender , image,location, phoneNumber, project,title,experience,education,role } = req.body;
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -21,6 +21,7 @@ const registerUser = async (req, res) => {
             location: '',
             phoneNumber: '',
             title:'',
+            image:'',
             experience:[],
             education:[],
             project:[],
@@ -78,9 +79,20 @@ const getinfouser = async(req,res) =>{
         res.status(500).json({ message: 'Internal Server Error' });
     }
 };
-
+////upload photo profile 
+const uploadimage= async (req,res)=>{
+    const { username, imageUrl } = req.body;
+    try{
+        await User.findOneAndUpdate({username},{image: imageUrl});
+        res.status(200).json({ message: 'Image URL saved successfully.' });
+    }catch (error) {
+        console.error('Error saving image URL:', error);
+        res.status(500).json({ error: 'Internal Server Error' });
+      }
+}
 module.exports = {
     registerUser,
     updateprofile,
     getinfouser,
+    uploadimage,
 };

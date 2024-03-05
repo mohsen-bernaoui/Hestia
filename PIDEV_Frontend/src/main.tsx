@@ -9,9 +9,10 @@ import App from './App';
 import { store } from './app/store'
 import { Provider } from 'react-redux'
 
-
+import { GoogleOAuthProvider } from '@react-oauth/google';
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>
+    <GoogleOAuthProvider clientId="522705329788-vg8pg8hd2cmbsobpr2daungv7sli0qbm.apps.googleusercontent.com">
     <Provider store={store}>
       <BrowserRouter>
           <Routes>
@@ -19,5 +20,6 @@ ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
           </Routes>
       </BrowserRouter>
     </Provider>
+    </GoogleOAuthProvider>
   </React.StrictMode>,
 );
