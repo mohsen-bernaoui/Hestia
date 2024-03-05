@@ -1,8 +1,8 @@
 import Breadcrumb from '../components/Breadcrumbs/Breadcrumb';
 import TableOne from '../components/Tables/TableOne';
-import TableThree from '../components/Tables/TableThree';
-import TableTwo from '../components/Tables/TableTwo';
-import DefaultLayout from '../layout/DefaultLayout';
+// import TableThree from '../components/Tables/TableThree';
+// import TableTwo from '../components/Tables/TableTwo';
+// import DefaultLayout from '../layout/DefaultLayout';
 import DefaultLayoutAdmin from "../layout/DefaultLayoutAdmin";
 import {useEffect} from "react";
 import {jwtDecode} from "jwt-decode";
@@ -30,8 +30,8 @@ const Tables = () => {
 
       <div className="flex flex-col gap-10">
         <TableOne />
-        <TableTwo />
-        <TableThree />
+        {/* <TableTwo />
+        <TableThree /> */}
       </div>
     </DefaultLayoutAdmin>
   );

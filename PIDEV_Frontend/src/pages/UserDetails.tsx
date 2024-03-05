@@ -1,5 +1,5 @@
 import Breadcrumb from '../components/Breadcrumbs/Breadcrumb';
-import DefaultLayout from '../layout/DefaultLayout';
+// import DefaultLayout from '../layout/DefaultLayout';
 import CoverOne from '../images/cover/cover-01.png';
 
 import { Link } from 'react-router-dom';
@@ -27,7 +27,9 @@ interface User{
     birthDate:string;
     status:string;
     image:string;
-    sexe:string;
+    gender:string;
+    phoneNumber:string;
+    
   }
 
 
@@ -36,7 +38,7 @@ const userDetails:React.FC = () => {
     const { id } = useParams<{ id: string }>();
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
-  const profileImage = user && user.image ? `http://127.0.0.1:5500/PIDEV_Backend/uploads/${user.image}` : (user && user.sexe === 'Femme' ? 'http://127.0.0.1:5500/PIDEV_Backend/uploads/unknownF.jpg' : 'http://127.0.0.1:5500/PIDEV_Backend/uploads/unknownH.jpg');
+  const profileImage = user && user.image ? `http://127.0.0.1:5500/PIDEV_Backend/uploads/${user.image}` : (user && user.gender === 'female' ? 'http://127.0.0.1:5500/PIDEV_Backend/uploads/unknownF.jpg' : 'http://127.0.0.1:5500/PIDEV_Backend/uploads/unknownH.jpg');
   const statusColor =user &&user.status =='online' ? 'bg-green-600' : 'bg-red-500';
 
   useEffect(() => {
@@ -77,7 +79,7 @@ const userDetails:React.FC = () => {
                 </div>
               <label
                 htmlFor="profile"
-                className={`absolute bottom-0 right-0 flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-full bg-primary text-white  sm:bottom-2 sm:right-2 ${statusColor}`}
+                className={`absolute bottom-0 right-0 flex h-8.5 w-8.5 cursor-pointer items-center justify-center rounded-full bg-success text-white  sm:bottom-2 sm:right-2 ${statusColor}`}
               >
                 <input
                   type="file"
@@ -95,7 +97,7 @@ const userDetails:React.FC = () => {
                   {user && user.username}
                 </h3>
                 <p className="font-medium">{user &&user.role}</p>
-                <div className="mx-auto mt-4.5 mb-5.5 grid max-w-94 grid-cols-3 rounded-md border border-stroke py-2.5 shadow-1 dark:border-strokedark dark:bg-[#37404F]">
+                {/* <div className="mx-auto mt-4.5 mb-5.5 grid max-w-94 grid-cols-3 rounded-md border border-stroke py-2.5 shadow-1 dark:border-strokedark dark:bg-[#37404F]">
                   <div className="flex flex-col items-center justify-center gap-1 border-r border-stroke px-4 dark:border-strokedark xsm:flex-row">
                     <span className="font-semibold text-black dark:text-white">
                       259
@@ -114,7 +116,7 @@ const userDetails:React.FC = () => {
                     </span>
                     <span className="text-sm">Following</span>
                   </div>
-                </div>
+                </div> */}
                 </div>
             
               
@@ -139,17 +141,18 @@ const userDetails:React.FC = () => {
                     </div>
                     <div className="flex flex-col">
                     <span className="text-sm text-gray-500 dark:text-gray-300">Mobile</span>
-                    <label className="text-lg font-semibold text-gray-800 dark:text-white">+1 (123) 456-7890</label>
+                    <label className="text-lg font-semibold text-gray-800 dark:text-white">{user && user.phoneNumber}</label>
                     </div>
                     <div className="flex flex-col">
                     <span className="text-sm text-gray-500 dark:text-gray-300">Email</span>
                     <label className="text-lg font-semibold text-gray-800 dark:text-white">{user && user.email}</label>
                     </div>
+                    {user && (
                     <div className="flex flex-col">
-                    <span className="text-sm text-gray-500 dark:text-gray-300">Location</span>
-                    <label className="text-lg font-semibold text-gray-800 dark:text-white">City, Country</label>
+                    <span className="text-sm text-gray-500 dark:text-gray-300">Birthdate</span>
+                    <label className="text-lg font-semibold text-gray-800 dark:text-white">{new Date( user.birthDate).toLocaleDateString('fr-FR')}</label>
                     </div>
-
+                    )}
                     <div className="flex flex-col">
                     <span className="text-lg font-semibold text-gray-800 dark:text-white">CV</span>
                     <div className=" space-x-3.5">

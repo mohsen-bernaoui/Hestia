@@ -8,6 +8,8 @@ const dashboardController = require('../Controllers/controller.dashboard')
 router.get('/users', dashboardController.affichageUsers);
 router.post('/adduser', dashboardController.ajoutUser);
 router.get('/user/:id', dashboardController.getuserById);
+router.delete('/users/:id',dashboardController.deleteUserById);
+router.put('/users/:id',dashboardController.updateUserRoleById);
 
 module.exports = router;
 

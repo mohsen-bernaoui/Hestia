@@ -52,11 +52,6 @@ const userSchema = new mongoose.Schema({
         enum:['online','offline'],
         default:'offline',
     },
-    sexe: {
-        type: String,
-        enum: ['Homme', 'Femme'],
-        default: 'Homme',
-    },
     location:{
         type:String,
     },

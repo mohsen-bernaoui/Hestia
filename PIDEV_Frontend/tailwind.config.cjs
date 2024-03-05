@@ -55,6 +55,10 @@ module.exports = {
         success: '#219653',
         danger: '#D34053',
         warning: '#FFA70B',
+        greenadd:'#15803d',
+        greenaddhover:'#16a34a',
+        greenadd700:'#166534',
+        sidebarcolor:'#17202A',
       },
       fontSize: {
         'title-xxl': ['44px', '55px'],
