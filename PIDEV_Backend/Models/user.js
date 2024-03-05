@@ -37,7 +37,6 @@ const userSchema = new mongoose.Schema({
     role: {
         type: String,
         enum: ['admin', 'jobSeeker', 'professional', 'teacher','company'],
-        default:"company",
     },
     image:{
         type:String,
@@ -80,6 +79,12 @@ const userSchema = new mongoose.Schema({
     },
     title:{
         type:String,
+    },
+    CompanyLink: {
+        type: String
+    },
+    Country: {
+        type: String
     },
     experience:[Experience.schema],
     education:[Education.schema],

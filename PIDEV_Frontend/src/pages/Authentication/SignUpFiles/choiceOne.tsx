@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
 const ChoiceOne: React.FC = () => {
-    const [button1Color, setButton1Color] = useState("#3f51b5");
-    const [button2Color, setButton2Color] = useState("#3f51b5");
+    const [button1Color, setButton1Color] = useState("#C62828");
+    const [button2Color, setButton2Color] = useState("#C62828");
 
     return (
         <>
@@ -23,10 +23,10 @@ const ChoiceOne: React.FC = () => {
                         height: "300px",
                         transition: "background-color 0.3s"
                     }}
-                    onMouseEnter={() => setButton1Color("#303f9f")}
-                    onMouseLeave={() => setButton1Color("#3f51b5")}
+                    onMouseEnter={() => setButton1Color("#FF0000")}
+                    onMouseLeave={() => setButton1Color("#C62828")}
                 >
-                    <Link to="/auth/SignUpCompany" style={{ textDecoration: "none", color: "inherit" }}>Company</Link>
+                    <Link to="/auth/signUp/Company" style={{ textDecoration: "none", color: "inherit" }}>Company</Link>
                 </button>
                 <button
                     style={{
@@ -42,10 +42,10 @@ const ChoiceOne: React.FC = () => {
                         height: "300px",
                         transition: "background-color 0.3s"
                     }}
-                    onMouseEnter={() => setButton2Color("#303f9f")}
-                    onMouseLeave={() => setButton2Color("#3f51b5")}
+                    onMouseEnter={() => setButton2Color("#FF0000")}
+                    onMouseLeave={() => setButton2Color("#C62828")}
                 >
-                    <Link to="/auth/SignUp" style={{ textDecoration: "none", color: "inherit" }}>University</Link>
+                    <Link to="/auth/signup/university" style={{ textDecoration: "none", color: "inherit" }}>University</Link>
                 </button>
             </div>
             <p style={{ marginTop: "20px", fontSize: "1.5rem", fontStyle: "italic" }}>Thank you for trusting us with your future.</p>
@@ -56,3 +56,4 @@ const ChoiceOne: React.FC = () => {
 };
 
 export default ChoiceOne;
+

@@ -21,9 +21,10 @@ import Unauthorized from './pages/ErrorPages/unauthorized';
 import EmailVerif from './pages/Authentication/Reset_Password/EmailVerif';
 import ResetPasswordPage from './pages/Authentication/Reset_Password/resetpassword';
 import UpdatePassword from './pages/UpdatePassword/UpdatePassword';
-import ChoiceOne from './pages/Authentication/Role/choiceOne';
+import ChoiceOne from './pages/Authentication/SignUpFiles/choiceOne';
 import SignUpCompany from './pages/Authentication/SignUpCompany';
 import SignUpTeacher from './pages/Authentication/SignUpTeacher';
+import SignUpStudent from './pages/Authentication/SignUpStudent';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -176,7 +177,7 @@ function App() {
           }
         />
         <Route
-          path="/auth/signup"
+          path="/auth/signup/Teacher"
           element={
             <>
               <PageTitle title="Signup | TailAdmin - Tailwind CSS Admin Dashboard Template" />
@@ -184,9 +185,18 @@ function App() {
             </>
           }
         />
+         <Route
+          path="/auth/signup/Student"
+          element={
+            <>
+              <PageTitle title="Signup | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <SignUpStudent />
+            </>
+          }
+        />
         
         <Route
-          path="/auth/SignUpCompany"
+          path="/auth/signUp/Company"
           element={
             <>
               <PageTitle title="Signup | TailAdmin - Tailwind CSS Admin Dashboard Template" />
@@ -195,7 +205,7 @@ function App() {
           }
         />
         <Route
-          path="/auth/choice"
+          path="/auth/signUp"
           element={
             <>
               <PageTitle title="Choose | TailAdmin - Tailwind CSS Admin Dashboard Template" />
