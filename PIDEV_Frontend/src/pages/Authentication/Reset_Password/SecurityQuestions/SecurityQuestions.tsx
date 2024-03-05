@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Breadcrumb from '../../../../components/Breadcrumbs/Breadcrumb';
 import { verifySecurityAnswers } from '../../../api/index'; // Update the import statement with the correct service function
-
+import Footer from '../../../../components/Footer';
 const SecurityQuestions: React.FC = () => {
     const [email, setEmail] = useState('');
     const [error, setError] = useState('');
@@ -56,7 +56,8 @@ const SecurityQuestions: React.FC = () => {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center h-screen bg-gray-100 dark:bg-dark dark:text-gray-300">
+        <div>
+        <div className="flex flex-col items-center justify-center mt-10 mb-20 bg-gray-100 dark:bg-dark dark:text-gray-300">
             <Breadcrumb pageName="Reset your Password" />
             <div className="container mx-auto p-10 rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center justify-center">
                 <h2 className="text-2xl font-bold mb-4">Security Questions</h2>
@@ -107,6 +108,8 @@ const SecurityQuestions: React.FC = () => {
                     </div>
                 </form>
             </div>
+            </div>
+            <Footer />
         </div>
     );
 };
