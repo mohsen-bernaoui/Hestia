@@ -5,5 +5,7 @@ node_modules/
 PIDEV_Backend/node_modules/
 PIDEV_Backend/logs/
 PIDEV_Backend/.env/
+PIDEV_Backend/package-lock.json/
 # Ignore node_modules in PIDEV_Frontend
 PIDEV_Frontend/node_modules/
+PIDEV_Frontend/package-lock.json/
