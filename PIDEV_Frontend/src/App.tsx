@@ -19,7 +19,6 @@ import UserDetails from './pages/UserDetails';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
 import Welcome from './pages/Authentication/Welcome';
-import Login from './pages/Authentication/SignInTest';
 import ProfileTest from './pages/Profil/profileTest';
 import PersistLogin from "./pages/Authentication/PersistLogin";
 import Home from './pages/Home/Home';
