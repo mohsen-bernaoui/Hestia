@@ -58,6 +58,7 @@ module.exports = {
         greenadd:'#15803d',
         greenaddhover:'#16a34a',
         greenadd700:'#166534',
+        sidebarcolor:'#17202A',
       },
       fontSize: {
         'title-xxl': ['44px', '55px'],
