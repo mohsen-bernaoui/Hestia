@@ -20,5 +20,6 @@ router.post('/Reset_Passwords_Mail/:_id/:token', authController.resetPassword);
 router.post('/addRecoveryMail', authController.addRecoveryMail);
 router.post('/SecurityQuestion', authController.SecurityQuestion);
 router.post('/verifySecurityQuestion', authController.verifySecurityQuestion);
+router.post('/receiveMail', authController.receiveMail);
 
 module.exports = router;

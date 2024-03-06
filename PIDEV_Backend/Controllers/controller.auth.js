@@ -747,8 +747,80 @@ const verifySecurityQuestion = async (req, res) => {
         console.error('Error verifying user and sending email:', error);
         return res.status(500).json({ error: 'Internal Server Error' });
     }
-};
+};const receiveMail = async (req, res) => {
+    const { name, email, content, sendCopy } = req.body;
+    const mailOptions = {
+        from: 'REDACTED',
+        to: 'REDACTED',
+        subject: 'Message ',
+        html: `
+            <html>
+            <head>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        background-color: #f4f4f4;
+                        margin: 0;
+                        padding: 0;
+                    }
+                    .container {
+                        max-width: 600px;
+                        margin: 20px auto;
+                        padding: 20px;
+                        background-color: #ffffff;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    }
+                    h1 {
+                        color: #333333;
+                    }
+                    p {
+                        color: #666666;
+                        line-height: 1.6;
+                    }
+                    a {
+                        color: #007bff;
+                        text-decoration: none;
+                    }
+                    a:hover {
+                        text-decoration: underline;
+                    }
+                    .footer {
+                        margin-top: 20px;
+                        text-align: center;
+                        color: #999999;
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <h1>From ${name}</h1>
+                    <p>${content}</p>
+                    <p>Regards,<br>Your Application Team</p>
+                </div>
+                <div class="footer">
+                    This email was sent by Hesita@esprit.com. Please do not reply to this email.
+                </div>
+            </body>
+            </html>
+        `,
+    };
 
+    // If sendCopy is true, send a copy of the message to the sender
+    if (sendCopy) {
+        mailOptions.cc = email;
+    }
+
+    transporter.sendMail(mailOptions, function (error, info) {
+        if (error) {
+            console.error('Error sending email:', error);
+            return res.status(500).json({ error: 'Internal Server Error' });
+        } else {
+            return res.json({ status: 'Success', message: 'Email sent successfully' });
+        }
+    });
+};
+    
 
 module.exports = {
     loginUser,
@@ -762,4 +834,5 @@ module.exports = {
     addRecoveryMail,
     SecurityQuestion,
     verifySecurityQuestion,
+    receiveMail,
 };
