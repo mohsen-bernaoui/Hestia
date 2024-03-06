@@ -6,7 +6,7 @@ import { getUserProfile } from '../../pages/api';
 
 const SearchBar = () => {
   const [searchQuery, setSearchQuery] = useState('');
-  const navigate =  useNavigate();
+  const navigate = useNavigate();
 
   const handleSearch = async () => {
     try {
@@ -19,21 +19,23 @@ const SearchBar = () => {
   };
 
   return (
-    <div className="relative">
+    <div className="relative flex items-center space-x-4">
       <input
         type="text"
-        placeholder="Search ..."
+        placeholder="Search..."
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
-        className="border border-gray-300 rounded-md p-2 w-full md:w-64"
+        className="px-4 py-2 rounded-full border-2 border-gray-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent w-full md:w-64 shadow-sm hover:shadow-md transition-all duration-200"
       />
       <button
         onClick={handleSearch}
-        className="absolute  top-0 bottom-0 right-0 px-4 bg-primary text-white rounded-md "
+        className="rounded-full px-6 py-2 bg-red-500 text-white font-medium focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-all duration-200 hover:bg-red-600"
       >
         Search
       </button>
     </div>
+
+
   );
 };
 

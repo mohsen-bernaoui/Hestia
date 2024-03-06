@@ -128,8 +128,8 @@ const UpdateProfile = () => {
 
     <div className="flex-1 md:ml-64 items-center justify-center "> 
       <div className="gap-9 ">
-        <div className={`rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center`}>
-          <div className="border-b border-stroke py-4 px-6.5 dark:border-strokedark w-full text-center">
+        <div className={`rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center `}>
+          <div className="border-b border-stroke py-4 px-6.5 dark:border-strokedark w-full text-center ">
             <h3 className="font-medium text-black dark:text-white">
             {activeSection === 'personal' ? 'Personal Information' : 'Other Information'}
             </h3>
@@ -161,7 +161,7 @@ const UpdateProfile = () => {
                 name='firstName'
                 value={userInfo.firstName}
                 onChange={handleInputChange}
-                className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
+                className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-red-500 ${
                   errors.firstName ? 'border-red-500' : '' 
                 }`}
               />
@@ -179,7 +179,7 @@ const UpdateProfile = () => {
                 name='lastName'
                 value={userInfo.lastName}
                 onChange={handleInputChange}
-                className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
+                className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-red-500 ${
                   errors.lastName ? 'border-red-500' : '' 
                 }`}
               />
@@ -205,7 +205,7 @@ const UpdateProfile = () => {
                 name='userName'
                 value={userInfo.username}
                 onChange={handleInputChange}
-                className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
+                className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-red-500 ${
                   errors.userName ? 'border-red-500' : '' 
                 }`}
               />
@@ -223,7 +223,7 @@ const UpdateProfile = () => {
                 name='email'
                 value={userInfo.email}
                 onChange={handleInputChange}
-                className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
+                className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-red-500 ${
                   errors.email ? 'border-red-500' : '' 
                 }`}
               />
@@ -244,7 +244,7 @@ const UpdateProfile = () => {
                           name='location'
                           value={userInfo.location}
                           onChange={handleInputChange}
-                          className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
+                          className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-red-500 ${
                             errors.location ? 'border-red-500' : '' 
                           }`}
                         />
@@ -262,7 +262,7 @@ const UpdateProfile = () => {
                           name='phonenumber'
                           value={userInfo.phonenumber}
                           onChange={handleInputChange}
-                          className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary ${
+                          className={`w-full rounded-lg border-[1.5px] border-stroke bg-transparent py-3 px-5 text-black outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-red-500 ${
                             errors.phonenumber ? 'border-red-500' : '' 
                           }`}
                         />
@@ -290,7 +290,10 @@ const UpdateProfile = () => {
                     </button>
                     </Link>
                     <button
-                      className="flex justify-center rounded bg-primary py-2 px-6 font-medium text-gray hover:bg-opacity-90"
+                      className=" flex  justify-center rounded-md border  py-2 px-6  text-center font-medium  hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline cursor-pointer 
+                    border-red-900 bg-red-800 p-4 text-white transition
+                     dark:bg-red-500
+               dark:hover:bg-red-400 dark:focus:ring-red-300 dark:border-red-900"
                       type="submit"
                     >
                       Save

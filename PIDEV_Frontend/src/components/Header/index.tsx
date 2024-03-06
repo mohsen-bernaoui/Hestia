@@ -58,6 +58,7 @@ const Header = (props: {
 
           <Link className="block flex-shrink-0 lg:hidden" to="/">
             <img src={LogoIcon} alt="Logo" />
+            
           </Link>
         </div>
 

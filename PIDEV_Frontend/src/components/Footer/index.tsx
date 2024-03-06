@@ -12,7 +12,7 @@ const Footer = () => {
                 <div className="grid grid-cols-3 gap-8 px-4 py-6 lg:py-8 md:grid-cols-3">
                     <div>
                         <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Company</h2>
-                        <ul className="text-gray-500 dark:text-gray-400 font-medium">
+                        <ul className="text-red-900 dark:text-red-500 font-medium">
                             <li className="mb-4">
                                 <a href="#" className="hover:underline" onClick={() => setShowAbout(true)}>About</a>
                             </li>
@@ -29,7 +29,7 @@ const Footer = () => {
                     </div>
                     <div>
                         <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Help center</h2>
-                        <ul className="text-gray-500 dark:text-gray-400 font-medium">
+                        <ul className="text-red-900 dark:text-red-500 font-medium">
                             <li className="mb-4">
                                 <a href="#" className="hover:underline">Discord Server</a>
                             </li>
@@ -46,7 +46,7 @@ const Footer = () => {
                     </div>
                     <div>
                         <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Legal</h2>
-                        <ul className="text-gray-500 dark:text-gray-400 font-medium">
+                        <ul className="text-red-900 dark:text-red-500 font-medium">
                             <li className="mb-4">
                                 <a href="#" className="hover:underline" onClick={() => setShowPrivacyPolicy(true)}>Privacy Policy</a>
                             </li>
@@ -71,7 +71,7 @@ const Footer = () => {
                             </div>
                             <div className="bg-gray-100 px-6 py-4 flex justify-end">
                                 <button
-                                    className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors duration-300"
+                                    className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors duration-300"
                                     onClick={() => setShowAbout(false)}
                                 >
                                     Close
@@ -91,7 +91,7 @@ const Footer = () => {
                             </div>
                             <div className="bg-gray-100 px-6 py-4 flex justify-end">
                                 <button
-                                    className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors duration-300"
+                                    className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors duration-300"
                                     onClick={() => setShowPrivacyPolicy(false)}
                                 >
                                     Close
@@ -111,7 +111,7 @@ const Footer = () => {
                             </div>
                             <div className="bg-gray-100 px-6 py-4 flex justify-end">
                                 <button
-                                    className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors duration-300"
+                                    className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors duration-300"
                                     onClick={() => setShowLicensing(false)}
                                 >
                                     Close
@@ -131,7 +131,7 @@ const Footer = () => {
                             </div>
                             <div className="bg-gray-100 px-6 py-4 flex justify-end">
                                 <button
-                                    className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 transition-colors duration-300"
+                                    className="bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition-colors duration-300"
                                     onClick={() => setShowTerms(false)}
                                 >
                                     Close

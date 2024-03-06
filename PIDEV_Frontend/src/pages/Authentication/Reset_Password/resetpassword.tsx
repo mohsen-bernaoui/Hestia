@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
 import Breadcrumb from '../../../components/Breadcrumbs/Breadcrumb';
 import { resetPassword } from '../../api/index';
-
+import Footer from '../../../components/Footer';
 const ResetPasswordPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -48,7 +48,8 @@ const ResetPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen bg-gray-100 dark:bg-dark dark:text-gray-300 ">
+    <div>
+    <div className="flex flex-col items-center justify-center mb-20 mt-20 bg-gray-100 dark:bg-dark dark:text-gray-300 ">
       <Breadcrumb pageName="Reset your Password" path="/auth/reset-password" />
       <div className="container mx-auto p-10 rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center justify-center">
         <h2 className="text-2xl font-bold mb-4">Reset Password</h2>
@@ -99,6 +100,9 @@ const ResetPasswordPage: React.FC = () => {
           </Link>
         </form>
       </div>
+      
+    </div>
+    <Footer />
     </div>
   );
 };
