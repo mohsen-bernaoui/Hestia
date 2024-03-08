@@ -57,11 +57,11 @@ const loginUser = async (req, res, next) => {
 
 const generateAccessToken = (user) => {
     const accessTokenPayload = { username: user.username, role: user.role };
-    return jwt.sign(accessTokenPayload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '10s' });
+    return jwt.sign(accessTokenPayload, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '15m' });
 };
 const generateRefreshToken = (user) => {
     const accessTokenPayload = { username: user.username };
-    return jwt.sign(accessTokenPayload, process.env.REFRESH_TOKEN_SECRET, { expiresIn: '60m' });
+    return jwt.sign(accessTokenPayload, process.env.REFRESH_TOKEN_SECRET, { expiresIn: '7d' });
 };
 
 const refresh = (req, res) => {

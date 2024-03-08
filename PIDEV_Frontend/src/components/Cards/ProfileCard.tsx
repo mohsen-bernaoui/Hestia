@@ -51,6 +51,8 @@ const ProfileCard = () => {
          }
         };
     const dispatch = useDispatch();
+    const currentToken =useSelector(selectCurrentToken);
+    console.log("token:", currentToken);
     const currentUsername = useSelector(selectCurrentUsername);
     const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
     return (  
