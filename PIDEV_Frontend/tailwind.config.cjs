@@ -16,6 +16,7 @@ module.exports = {
     },
     extend: {
       colors: {
+        esprit: '#C62828',
         current: 'currentColor',
         transparent: 'transparent',
         white: '#FFFFFF',

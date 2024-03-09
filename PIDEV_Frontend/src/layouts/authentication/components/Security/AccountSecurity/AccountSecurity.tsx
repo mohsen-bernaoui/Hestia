@@ -170,7 +170,7 @@ const AccountSecurity = () => {
                 <div className="mb-5 container mx-auto p-10 rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center justify-center">
                     {/* Section for updating password */}
                     <div className="account-security__section">
-                        <h2 className="text-xl font-bold cursor-pointer mb-4 text-gray-800 hover:text-blue-600" onClick={togglePasswordForm}>
+                        <h2 className="text-xl font-bold cursor-pointer mb-4 text-red-900 dark:text-red-900 dark:hover:text-white hover:text-black" onClick={togglePasswordForm}>
                             Update Password
                         </h2>
 
@@ -226,7 +226,7 @@ const AccountSecurity = () => {
                                     />
                                 </div>
                                 <div className="mb-5">
-                                    <label htmlFor="ConfirmPasswordChange" className="block text-gray-700 mb-5">
+                                    <label htmlFor="ConfirmPasswordChange" className="block text-red-900 dark:text-cyan-500 mb-5">
                                         Are you sure you want to change your password?
                                     </label>
                                     <SwitcherTwo checked={isSwitchOn} onChange={() => setIsSwitchOn(!isSwitchOn)} />
@@ -234,7 +234,10 @@ const AccountSecurity = () => {
                                 <div>
                                     <button
                                         type="submit"
-                                        className="mt-5 mb-5 inline-flex items-center justify-center rounded-md border border-primary py-4 px-10 text-center font-medium text-primary hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline"
+                                        className="mb-5 inline-flex items-center justify-center rounded-md border  py-4 px-10 text-center font-medium  hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline cursor-pointer 
+                    border-red-900 bg-red-800 p-4 text-white transition
+                     dark:bg-cyan-900
+               dark:hover:bg-cyan-700 dark:focus:ring-cyan-400 dark:border-cyan-900"
                                     >
                                         Submit
                                     </button>
@@ -254,7 +257,7 @@ const AccountSecurity = () => {
 
                 <div className="mb-5 container mx-auto p-10 rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center justify-center">
                     <div className="account-security__section">
-                        <h2 className="flex items-center text-xl font-bold cursor-pointer mb-4 text-gray-800 hover:text-blue-600" onClick={toggleSecurityQuestions}>
+                        <h2 className="text-xl font-bold cursor-pointer mb-4 text-red-900 dark:text-red-900 dark:hover:text-white hover:text-black" onClick={toggleSecurityQuestions}>
                             Security Questions
                         </h2>
                         {showSecurityQuestions && (
@@ -262,7 +265,7 @@ const AccountSecurity = () => {
                                 {securityQuestions.map((item, index) => (
                                     <div key={index} className="mt-2 mb-4">
                                         <label className="block text-sm font-medium text-gray-700">{`Security Question ${index + 1}`}</label>
-                                        <p className="text-sm text-gray-500 my-2">{item.question}</p>
+                                        <p className="text-sm text-red-900 dark:text-cyan-500 my-2">{item.question}</p>
                                         <input
                                             type="text"
                                             placeholder="Enter your answer"
@@ -276,7 +279,10 @@ const AccountSecurity = () => {
                                     <button
                                         type="submit"
                                         onClick={handleSecurityQuestionsSubmit} // Call the handleSecurityQuestionsSubmit function on submit
-                                        className="mt-5 mb-5 inline-flex items-center justify-center rounded-md border border-primary py-4 px-10 text-center font-medium text-primary hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline"
+                                        className="mb-5 inline-flex items-center justify-center rounded-md border  py-4 px-10 text-center font-medium  hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline cursor-pointer 
+                    border-red-900 bg-red-800 p-4 text-white transition
+                     dark:bg-cyan-900
+               dark:hover:bg-cyan-700 dark:focus:ring-cyan-400 dark:border-cyan-900"
                                     >
                                         Submit
                                     </button>
@@ -295,7 +301,7 @@ const AccountSecurity = () => {
                 {/* Section for email recovery */}
                 <div className="mb-5 container mx-auto p-10 rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark flex flex-col items-center justify-center">
                     <div className="account-security__section">
-                        <h2 className="text-xl font-bold cursor-pointer mb-4 text-gray-800 hover:text-blue-600" onClick={toggleEmailRecovery}>
+                        <h2 className="text-xl font-bold cursor-pointer mb-4 text-red-900 dark:text-red-900 dark:hover:text-white hover:text-black" onClick={toggleEmailRecovery}>
                             Email Recovery
                         </h2>
                         {showEmailRecovery && (
@@ -315,7 +321,7 @@ const AccountSecurity = () => {
                                         />
                                     </div>
                                     <div className="mb-5">
-                                        <label htmlFor="ConfirmRecoveryMail" className="block text-gray-700 mb-5">
+                                        <label htmlFor="ConfirmRecoveryMail" className="block text-red-900 dark:text-cyan-500 mb-5">
                                             Please confirm by turning on the switch to proceed.
                                         </label>
                                         <SwitcherTwo checked={isSwitchOn} onChange={() => setIsSwitchOn(!isSwitchOn)} />
@@ -323,7 +329,10 @@ const AccountSecurity = () => {
                                     <div>
                                         <button
                                             type="submit"
-                                            className="mt-5 mb-5 inline-flex items-center justify-center rounded-md border border-primary py-4 px-10 text-center font-medium text-primary hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline"
+                                            className="mb-5 inline-flex items-center justify-center rounded-md border  py-4 px-10 text-center font-medium  hover:bg-opacity-90 lg:px-8 xl:px-10 focus:outline-none focus:shadow-outline cursor-pointer 
+                    border-red-900 bg-red-800 p-4 text-white transition
+                     dark:bg-cyan-900
+               dark:hover:bg-cyan-700 dark:focus:ring-cyan-400 dark:border-cyan-900"
                                         >
                                             Submit
                                         </button>

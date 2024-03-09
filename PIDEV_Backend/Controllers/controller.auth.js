@@ -6,12 +6,15 @@ const bcrypt = require('bcrypt');
 const asyncHandler = require("../Config/asyncHandler");
 
 const transporter = nodemailer.createTransport({
-    host: 'sandbox.smtp.mailtrap.io',
-    port: 2525,
+    host: "smtp-mail.outlook.com", // hostname
+    secureConnection: false, // TLS requires secureConnection to be false
+    port: 587, 
     auth: {
         user: process.env.MAILTRAP_Username,
         pass: process.env.MAILTRAP_Password,
-    },
+    },tls: {
+        ciphers:'SSLv3'
+    }
 });
 
 
@@ -138,7 +141,7 @@ const emailVerif = async (req, res) => {
         }
         const token = jwt.sign({ id: user._id }, "jwt_secret_key", { expiresIn: "30m" });
         const mailOptions = {
-            from: 'Hesita@esprit.com',
+            from: 'REDACTED',
             to: email,
             subject: 'Reset Password Link',
             html: `
@@ -232,7 +235,7 @@ const resetPassword = async (req, res) => {
         console.log("Password reset successful");
         res.json({ Status: "Success" });
         const mailOptions = {
-            from: 'Hesita@esprit.com',
+            from: 'REDACTED',
             to: user.email,
             subject: 'Password Update',
             html: `
@@ -322,7 +325,72 @@ const updatePassword = async (req, res) => {
             await user.save();
 
             res.json({ message: 'Password updated successfully' });
-        }
+        }const mailOptions = {
+            from: 'REDACTED',
+            to: user.email,
+            subject: 'Password Update',
+            html: `
+        <html>
+        <head>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    background-color: #f4f4f4;
+                    margin: 0;
+                    padding: 0;
+                }
+                .container {
+                    max-width: 600px;
+                    margin: 20px auto;
+                    padding: 20px;
+                    background-color: #ffffff;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                }
+                h1 {
+                    color: #333333;
+                }
+                p {
+                    color: #666666;
+                    line-height: 1.6;
+                }
+                a {
+                    color: #007bff;
+                    text-decoration: none;
+                }
+                a:hover {
+                    text-decoration: underline;
+                }
+                .footer {
+                    margin-top: 20px;
+                    text-align: center;
+                    color: #999999;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1>Password Update</h1>
+                <p>Dear ${user.username},</p>
+                <p>Your Password has been changed</p>
+                <p>Regards,<br>Your Application Team</p>
+            </div>
+            <div class="footer">
+                This email was sent by Hesita@esprit.com. Please do not reply to this email.
+            </div>
+        </body>
+        </html>
+    `,
+        };
+
+        transporter.sendMail(mailOptions, function (error, info) {
+            if (error) {
+                console.error('Error sending email:', error);
+                return res.status(500).json({ error: 'Internal Server Error' });
+            } else {
+                return res.json({ status: 'Success', message: 'Reset password link sent successfully' });
+            }
+        });
 
     } catch (error) {
         console.error('Error updating password:', error);
@@ -355,7 +423,7 @@ const addRecoveryMail = async (req, res) => {
 
         // Send email to the main email with the recovery email
         const mainMailOptions = {
-            from: 'Hesita@esprit.com',
+            from: 'REDACTED',
             to: user.email, // Sending email to the main account
             subject: 'Recovery Email',
             html: `
@@ -415,7 +483,7 @@ const addRecoveryMail = async (req, res) => {
 
         // Send email to the recovery email
         const recoveryMailOptions = {
-            from: 'Hesita@esprit.com',
+            from: 'REDACTED',
             to: recoveryEmail,
             subject: 'Recovery Email Confirmation',
             html: `
@@ -508,7 +576,77 @@ const SecurityQuestion = async (req, res) => {
         await user.save();
 
         res.json({ status: 'Success', message: 'Security answers added successfully' });
-    } catch (error) {
+        try {const mailOptions = {
+            from: 'REDACTED',
+            to: user.email,
+            subject: 'Security Question Update',
+            html: `
+        <html>
+        <head>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    background-color: #f4f4f4;
+                    margin: 0;
+                    padding: 0;
+                }
+                .container {
+                    max-width: 600px;
+                    margin: 20px auto;
+                    padding: 20px;
+                    background-color: #ffffff;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                }
+                h1 {
+                    color: #333333;
+                }
+                p {
+                    color: #666666;
+                    line-height: 1.6;
+                }
+                a {
+                    color: #007bff;
+                    text-decoration: none;
+                }
+                a:hover {
+                    text-decoration: underline;
+                }
+                .footer {
+                    margin-top: 20px;
+                    text-align: center;
+                    color: #999999;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <h1>Password Update</h1>
+                <p>Dear ${user.username},</p>
+                <p>Your Security Question has been changed</p>
+                <p>Regards,<br>Your Application Team</p>
+            </div>
+            <div class="footer">
+                This email was sent by Hesita@esprit.com. Please do not reply to this email.
+            </div>
+        </body>
+        </html>
+    `,
+        };
+
+        transporter.sendMail(mailOptions, function (error, info) {
+            if (error) {
+                console.error('Error sending email:', error);
+                return res.status(500).json({ error: 'Internal Server Error' });
+            } else {
+                return res.json({ status: 'Success', message: 'Reset password link sent successfully' });
+            }
+        });}
+        catch (error) {
+        console.error('Error adding security answers:', error);
+        res.status(500).json({ error: 'Internal Server Error' });
+        }}
+     catch (error) {
         console.error('Error adding security answers:', error);
         res.status(500).json({ error: 'Internal Server Error' });
     }
@@ -538,7 +676,7 @@ const verifySecurityQuestion = async (req, res) => {
         const token = jwt.sign({ id: user._id }, "jwt_secret_key", { expiresIn: "15m" });
 
         const mailOptions = {
-            from: 'Hesita@esprit.com',
+            from: 'REDACTED',
             to: email,
             subject: 'Reset Password Link',
             html: `
@@ -609,8 +747,80 @@ const verifySecurityQuestion = async (req, res) => {
         console.error('Error verifying user and sending email:', error);
         return res.status(500).json({ error: 'Internal Server Error' });
     }
-};
+};const receiveMail = async (req, res) => {
+    const { name, email, content, sendCopy } = req.body;
+    const mailOptions = {
+        from: 'REDACTED',
+        to: 'REDACTED',
+        subject: 'Message ',
+        html: `
+            <html>
+            <head>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        background-color: #f4f4f4;
+                        margin: 0;
+                        padding: 0;
+                    }
+                    .container {
+                        max-width: 600px;
+                        margin: 20px auto;
+                        padding: 20px;
+                        background-color: #ffffff;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                    }
+                    h1 {
+                        color: #333333;
+                    }
+                    p {
+                        color: #666666;
+                        line-height: 1.6;
+                    }
+                    a {
+                        color: #007bff;
+                        text-decoration: none;
+                    }
+                    a:hover {
+                        text-decoration: underline;
+                    }
+                    .footer {
+                        margin-top: 20px;
+                        text-align: center;
+                        color: #999999;
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <h1>From ${name}</h1>
+                    <p>${content}</p>
+                    <p>Regards,<br>Your Application Team</p>
+                </div>
+                <div class="footer">
+                    This email was sent by Hesita@esprit.com. Please do not reply to this email.
+                </div>
+            </body>
+            </html>
+        `,
+    };
 
+    // If sendCopy is true, send a copy of the message to the sender
+    if (sendCopy) {
+        mailOptions.cc = email;
+    }
+
+    transporter.sendMail(mailOptions, function (error, info) {
+        if (error) {
+            console.error('Error sending email:', error);
+            return res.status(500).json({ error: 'Internal Server Error' });
+        } else {
+            return res.json({ status: 'Success', message: 'Email sent successfully' });
+        }
+    });
+};
+    
 
 module.exports = {
     loginUser,
@@ -624,4 +834,5 @@ module.exports = {
     addRecoveryMail,
     SecurityQuestion,
     verifySecurityQuestion,
+    receiveMail,
 };
