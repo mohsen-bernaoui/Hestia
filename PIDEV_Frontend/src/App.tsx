@@ -33,6 +33,9 @@ import SignUpTeacher from './pages/Authentication/SignUpTeacher';
 import Profiletest from './pages/Profil/profil';
 import SecurityQuestions from './pages/Authentication/Reset_Password/SecurityQuestions/SecurityQuestions';
 import SignUpStudent from './pages/Authentication/SignUpStudent';
+import Offers from './Offers/Offers';
+
+import AboutUs from './AboutUs/AboutUs';
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -373,6 +376,24 @@ function App() {
             <>
               <PageTitle title="Security Questions | TailAdmin - Tailwind CSS Admin Dashboard Template" />
               <SecurityQuestions />
+            </>
+          }
+        />
+        <Route
+          path='Profile/offer'
+          element={
+            <>
+              <PageTitle title="Offers | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <Offers />
+            </>
+          }
+        />
+        <Route
+          path='AboutUs'
+          element={
+            <>
+              <PageTitle title="AboutUs | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <AboutUs />
             </>
           }
         />
