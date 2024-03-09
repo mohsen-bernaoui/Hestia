@@ -10,6 +10,10 @@ router.post('/adduser', dashboardController.ajoutUser);
 router.get('/user/:id', dashboardController.getuserById);
 router.delete('/users/:id',dashboardController.deleteUserById);
 router.put('/users/:id',dashboardController.updateUserRoleById);
+router.get('/count',dashboardController.countUsers);
+router.get('/export-excel',dashboardController.exportExcel);
+router.get('/export-pdf',dashboardController.exportPDF);
+
 
 module.exports = router;
 

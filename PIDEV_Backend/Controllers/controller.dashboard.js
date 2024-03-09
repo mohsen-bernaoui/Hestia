@@ -3,6 +3,12 @@ const User =require('../Models/user');
 const bcrypt = require('bcrypt');
 
 
+//exportation DATA
+const ExcelJS = require('exceljs');
+const PDFDocument = require('pdfkit');
+
+
+
 
 
 
@@ -104,10 +110,85 @@ const updateUserRoleById = async(req,res)=>{
     }
 };
 
+//count all users
+const countUsers =async(req,res)=>{
+    try{
+        const count =await User.countDocuments();
+        res.status(200).json({count});
+    }catch(error){
+        console.error(error);
+        res.status(500).json({error:'Internal Server Error'});
+    }
+};
+
+//exportation data EXCEL 
+const exportExcel = async (req, res) => {
+    try {
+        const users = await User.find();
+        const workbook = new ExcelJS.Workbook();
+        const worksheet = workbook.addWorksheet('Users');
+        worksheet.columns = [
+            { header: 'First Name', key: 'firstName', width: 20 },
+            { header: 'Last Name', key: 'lastName', width: 20 },
+            { header: 'BirthDate', key: 'birthDate', width: 20 },
+            { header: 'UserName', key: 'username', width: 20 },
+            { header: 'Email', key: 'email', width: 20 },
+            { header: 'Role', key: 'role', width: 20 },
+            { header: 'Image', key: 'image', width: 20 },
+            { header: 'Gender', key: 'gender', width: 20 },
+            { header: 'ProfileStatus', key: 'ProfileStatus', width: 20 },
+
+            
+        ];
+        users.forEach(user => {
+            worksheet.addRow(user.toJSON());
+        });
+        res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        res.setHeader('Content-Disposition', 'attachment; filename=users.xlsx');
+        await workbook.xlsx.write(res);
+        res.end();
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Internal Server Error' });
+    }
+};
+
+//exportation data to pdf
+const exportPDF =  async (req, res) => {
+    try {
+        const users = await User.find();
+        const pdf = new PDFDocument();
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', 'attachment; filename=users.pdf');
+        pdf.pipe(res);
+        users.forEach(user => {
+            pdf.text(`First Name: ${user.firstName}`);
+            pdf.text(`Last Name: ${user.lastName}`);
+            pdf.text(`BirthDate: ${user.birthDate}`);
+            pdf.text(`User Name: ${user.username}`);
+            pdf.text(`Email: ${user.email}`);
+            pdf.text(`Role: ${user.role}`);
+            pdf.text(`Image: ${user.image}`);
+            pdf.text(`Gender: ${user.gender}`);
+            pdf.text(`Profile Status: ${user.ProfileStatus}`);
+
+            pdf.moveDown();
+        });
+        pdf.end();
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Internal Server Error' });
+    }
+};
+
+
 module.exports ={
     affichageUsers,
     ajoutUser,
     getuserById,
     deleteUserById,
     updateUserRoleById,
+    countUsers,
+    exportExcel,
+    exportPDF,
 };

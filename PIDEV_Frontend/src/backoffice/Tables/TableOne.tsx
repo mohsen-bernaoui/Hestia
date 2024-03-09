@@ -1,12 +1,13 @@
 //affichages users 
-import { useEffect,useState } from "react";
+import React ,{ useEffect,useState } from "react";
 import { getUsers } from "../api";
 
 import { Link } from "react-router-dom";
-import { deleteUsersById } from "../api";
+
 import { updateUsersRoleById } from "../api";
 import { FaWhatsapp } from "react-icons/fa";
-
+import Pagination from "../pagination/pagination";
+import { exportExcel, exportPDF } from '../api';
 
 
 
@@ -23,16 +24,25 @@ interface User{
 }
 
 const TableOne = () => {
-
+  
   const [users,setUsers]=useState<User[]>([]);
   const [searchTerm,setSearchTerm]= useState("");
+  
+  const [editingUserId,setEditingUserId]=useState<string | null>(null);
+  const [newUserRole,setNewUserRole]= useState<string>('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const usersPerPage = 4 ;
+  
   const filteredUsers=users.filter((user)=>
     Object.values(user).some((value)=>
     typeof value =='string' && value.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
-  const [editingUserId,setEditingUserId]=useState<string | null>(null);
-  const [newUserRole,setNewUserRole]= useState<string>('');
+  const indexOfLastUser = currentPage * usersPerPage;
+  const indexOfFirstUser = indexOfLastUser - usersPerPage;
+  const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
+
+
 
   useEffect(()=>{
     const fetchData=async()=>{
@@ -45,20 +55,7 @@ const TableOne = () => {
     };
     fetchData();
   },[]);
-  //delete 
-  const handleDelete =async(userId:string)=>{
-    if(window.confirm('Etes-vous sur de vouloir supprimer cet utilisateur?')){
-      try{
-        await deleteUsersById(userId);
-        alert('Utilisateur supprimé avec succes ');
-        const updatedUsers=users.filter(user=>user._id!==userId);
-        setUsers(updatedUsers);
-      }catch (error){
-        console.error('Failed to delete user:',error);
-        alert('Echec de la suppression de l\'utlisateur');
-      }
-    }
-  };
+  
   const handleUpdateRole = (userId: string, role: string) => {
     setEditingUserId(userId);
     setNewUserRole(role);
@@ -81,6 +78,18 @@ const TableOne = () => {
       alert('Echec de la mise à jour du rôle de l\'utilisateur');
     }
   };
+
+  //exportation data 
+    const [showModal, setShowModal] = useState(false);
+
+    const handleExport = (format:any) => {
+      setShowModal(false);
+      if (format === 'pdf') {
+        exportPDF();
+      } else {
+        exportExcel();
+      }
+    };
   
   
   
@@ -101,15 +110,57 @@ const TableOne = () => {
     />
      </div>
      {/* button ajout */}
-     <Link to="/tables/AddUser">
-     <button className="bg-greenadd hover:bg-greenaddhover text-white font-bold py-2 px-4 border-b-4 border-greenadd700 hover:border-greenadd rounded">
-        + Add
-    </button>
-     </Link>
-    
+     <div className="flex justify-between">
+      <Link to="/tables/AddUser">
+        <button type="button" className="text-white bg-gradient-to-r from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">+ Add</button>
+      </Link>
+      {/* export button */}
+      <button className="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-green-400 to-blue-600 group-hover:from-green-400 group-hover:to-blue-600 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800"
+      onClick={() => setShowModal(true)}
+      >
+        <span className="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-opacity-0 flex items-center">
+          <svg className="w-6 h-6 text-gray-800 dark:text-white mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 18">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 1v11m0 0 4-4m-4 4L4 8m11 4v3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-3"/>
+          </svg>
+          Download
+        </span>
+      </button>
+
+      {showModal && (
+        <div className="fixed inset-0 flex items-center justify-center">
+          <div className="bg-white dark:bg-gray-900 p-4 rounded-lg shadow-lg">
+            <h2 className="text-lg font-semibold mb-4">Choose export format:</h2>
+            <div className="flex gap-4">
+              <button
+                className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                onClick={() => handleExport('pdf')}
+              >
+                PDF
+              </button>
+              <button
+                className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                onClick={() => handleExport('excel')}
+              >
+                Excel
+              </button>
+              <button
+                className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                onClick={() => setShowModal(false)}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+    </div>
 
 
 
+     
+
+     
       <div className="flex flex-col">
         <div className="grid grid-cols-3 rounded-sm bg-gray-2 dark:bg-meta-4 sm:grid-cols-5">
           <div className="p-2.5 xl:p-5">
@@ -139,7 +190,8 @@ const TableOne = () => {
           </div>
         </div>
 
-        {filteredUsers.map((user, key) => (
+      
+        {currentUsers.map((user, key) => (
           <div
             className={`grid grid-cols-3 sm:grid-cols-5 ${
               key === users.length - 1
@@ -162,6 +214,8 @@ const TableOne = () => {
                 {user.username}
               </p>
             </div>
+     
+
 
             <div className="flex items-center justify-center p-2.5 xl:p-5">
               <p className="text-black dark:text-white">{user.email}</p>
@@ -247,35 +301,20 @@ const TableOne = () => {
                       >
                     <i className="fas fa-pencil-alt text-orange-600"></i>
               </button>
-              <button onClick={()=>handleDelete(user._id)} className="hover:text-primary">
-                <svg
-                  className="fill-current"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 18 18"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  color="red"
-                >
-                  <path
-                    d="M13.7535 2.47502H11.5879V1.9969C11.5879 1.15315 10.9129 0.478149 10.0691 0.478149H7.90352C7.05977 0.478149 6.38477 1.15315 6.38477 1.9969V2.47502H4.21914C3.40352 2.47502 2.72852 3.15002 2.72852 3.96565V4.8094C2.72852 5.42815 3.09414 5.9344 3.62852 6.1594L4.07852 15.4688C4.13477 16.6219 5.09102 17.5219 6.24414 17.5219H11.7004C12.8535 17.5219 13.8098 16.6219 13.866 15.4688L14.3441 6.13127C14.8785 5.90627 15.2441 5.3719 15.2441 4.78127V3.93752C15.2441 3.15002 14.5691 2.47502 13.7535 2.47502ZM7.67852 1.9969C7.67852 1.85627 7.79102 1.74377 7.93164 1.74377H10.0973C10.2379 1.74377 10.3504 1.85627 10.3504 1.9969V2.47502H7.70664V1.9969H7.67852ZM4.02227 3.96565C4.02227 3.85315 4.10664 3.74065 4.24727 3.74065H13.7535C13.866 3.74065 13.9785 3.82502 13.9785 3.96565V4.8094C13.9785 4.9219 13.8941 5.0344 13.7535 5.0344H4.24727C4.13477 5.0344 4.02227 4.95002 4.02227 4.8094V3.96565ZM11.7285 16.2563H6.27227C5.79414 16.2563 5.40039 15.8906 5.37227 15.3844L4.95039 6.2719H13.0785L12.6566 15.3844C12.6004 15.8625 12.2066 16.2563 11.7285 16.2563Z"
-                    fill=""
-                  />
-                  <path
-                    d="M9.00039 9.11255C8.66289 9.11255 8.35352 9.3938 8.35352 9.75942V13.3313C8.35352 13.6688 8.63477 13.9782 9.00039 13.9782C9.33789 13.9782 9.64727 13.6969 9.64727 13.3313V9.75942C9.64727 9.3938 9.33789 9.11255 9.00039 9.11255Z"
-                    fill=""
-                  />
-                  <path
-                    d="M11.2502 9.67504C10.8846 9.64692 10.6033 9.90004 10.5752 10.2657L10.4064 12.7407C10.3783 13.0782 10.6314 13.3875 10.9971 13.4157C11.0252 13.4157 11.0252 13.4157 11.0533 13.4157C11.3908 13.4157 11.6721 13.1625 11.6721 12.825L11.8408 10.35C11.8408 9.98442 11.5877 9.70317 11.2502 9.67504Z"
-                    fill=""
-                  />
-                  <path
-                    d="M6.72245 9.67504C6.38495 9.70317 6.1037 10.0125 6.13182 10.35L6.3287 12.825C6.35683 13.1625 6.63808 13.4157 6.94745 13.4157C6.97558 13.4157 6.97558 13.4157 7.0037 13.4157C7.3412 13.3875 7.62245 13.0782 7.59433 12.7407L7.39745 10.2657C7.39745 9.90004 7.08808 9.64692 6.72245 9.67504Z"
-                    fill=""
-                  />
-                </svg>
-              </button>
 
+              <button className="hover:text-primary">
+              <svg
+                    className="fill-current text-danger"
+                    viewBox="0 0 960 1000"
+                    fill="none"
+                    height="18"
+                    width="18"
+                    
+                  >
+                    <path d="M480 20c133.333 0 246.667 46.667 340 140s140 206.667 140 340c0 132-46.667 245-140 339S613.333 980 480 980c-132 0-245-47-339-141S0 632 0 500c0-133.333 47-246.667 141-340S348 20 480 20M116 500c0 88 27.333 164.667 82 230l514-514c-66.667-54.667-144-82-232-82-101.333 0-187.333 35.667-258 107S116 398.667 116 500m364 364c101.333 0 187.667-35.667 259-107s107-157 107-257c0-86.667-27.333-164-82-232L250 782c65.333 54.667 142 82 230 82" />
+                  </svg>
+              </button>
+             
                       
                    
 
@@ -287,8 +326,22 @@ const TableOne = () => {
           </div>
         ))}
       </div>
+
+      <Pagination
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+        totalUsers={filteredUsers.length}
+      />
+      
     </div>
+
+    
+    
   );
+  
 };
+
+
+
 
 export default TableOne;

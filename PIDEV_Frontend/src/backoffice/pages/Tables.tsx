@@ -1,9 +1,9 @@
-import Breadcrumb from '../components/Breadcrumbs/Breadcrumb';
-import TableOne from '../components/Tables/TableOne';
+import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
+import TableOne from '../Tables/TableOne';
 // import TableThree from '../components/Tables/TableThree';
 // import TableTwo from '../components/Tables/TableTwo';
 // import DefaultLayout from '../layout/DefaultLayout';
-import DefaultLayoutAdmin from "../layout/DefaultLayoutAdmin";
+import DefaultLayoutAdmin from "../layaout/DefaultLayoutAdmin";
 import {useEffect} from "react";
 import {jwtDecode} from "jwt-decode";
 import {useNavigate} from "react-router-dom";

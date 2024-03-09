@@ -6,7 +6,7 @@ import ChartTwo from '../components/Charts/ChartTwo';
 import DefaultLayout from '../layout/DefaultLayout';
 import { jwtDecode } from 'jwt-decode';
 import { useNavigate } from 'react-router-dom';
-import DefaultLayoutAdmin from '../layout/DefaultLayoutAdmin';
+import DefaultLayoutAdmin from '../backoffice/layaout/DefaultLayoutAdmin';
 
 const Chart: React.FC = () => {
   const navigate = useNavigate();

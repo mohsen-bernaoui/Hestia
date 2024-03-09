@@ -1,7 +1,7 @@
-import Breadcrumb from '../components/Breadcrumbs/Breadcrumb';
-import DefaultLayoutAdmin from '../layout/DefaultLayoutAdmin';
+import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
+import DefaultLayoutAdmin from '../layaout/DefaultLayoutAdmin';
 import React, { useState,useEffect } from 'react';
-import { ajoutUser } from '../components/api';
+import { ajoutUser } from '../api';
 import { Link } from 'react-router-dom';
 
 

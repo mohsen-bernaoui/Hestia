@@ -1,3 +1,6 @@
+import axios from 'axios';
+
+
 // affichage users
 export const getUsers =async()=>{
     try{
@@ -90,6 +93,38 @@ export const ajoutUser =async(userData:any)=>{
     }catch(error){
       throw new Error('Failed to add user');
     }
+};
+
+//exportation data 
+//excel
+export const exportExcel = () => {
+  axios.get('http://localhost:3001/dashboard/export-excel', { responseType: 'blob' })
+      .then(response => {
+          const url = window.URL.createObjectURL(new Blob([response.data]));
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', 'users.xlsx');
+          document.body.appendChild(link);
+          link.click();
+      })
+      .catch(error => {
+          console.error(error);
+      });
+};
+//pdf
+export const exportPDF = () => {
+  axios.get('http://localhost:3001/dashboard/export-pdf', { responseType: 'blob' })
+      .then(response => {
+          const url = window.URL.createObjectURL(new Blob([response.data]));
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', 'users.pdf');
+          document.body.appendChild(link);
+          link.click();
+      })
+      .catch(error => {
+          console.error(error);
+      });
 };
 
 
