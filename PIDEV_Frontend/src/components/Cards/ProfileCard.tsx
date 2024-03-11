@@ -4,7 +4,7 @@ import { ChangeEvent } from 'react';
 import userSix from '../../images/user/user-06.png';
 import { Link } from 'react-router-dom';
 import {useDispatch, useSelector} from 'react-redux';
-import { selectCurrentToken, selectCurrentUsername } from '../../ApiSlices/authSlice';
+import { selectCurrentToken, selectCurrentUsername, selectCurrentUser } from '../../ApiSlices/authSlice';
 import {useGetUserInfoQuery} from "../../ApiSlices/userApiSlice";
 const ProfileCard = () => {
     const [user, setUser] = useState<any>(null);
@@ -17,7 +17,7 @@ const ProfileCard = () => {
         const data = new  FormData();
          data.append('file',selectedFile);
          data.append('upload_preset','hestia');
-         data.append('username',userInfo.username);
+         data.append('username',currentUsername);
       
          try{
           const response=await fetch (
@@ -30,14 +30,14 @@ const ProfileCard = () => {
           if(response.ok){
             const result=await response.json();
             setSelectedImage(result.secure_url);
-            localStorage.setItem(`userImage_${userInfo.username}`, result.secure_url);
+            localStorage.setItem(`userImage_${currentUsername}`, result.secure_url);
             await fetch('http://localhost:3001/user/upload-image', {
               method: 'POST',
               headers: {
                   'Content-Type': 'application/json',
               },
               body: JSON.stringify({
-                  username: userInfo.username,
+                  username: currentUsername,
                   imageUrl: result.secure_url,
               }),
           });
@@ -53,8 +53,9 @@ const ProfileCard = () => {
     const dispatch = useDispatch();
     const currentToken =useSelector(selectCurrentToken);
     console.log("token:", currentToken);
+    const currentUser=useSelector(selectCurrentUser);
     const currentUsername = useSelector(selectCurrentUsername);
-    const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
+    //const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
     return (  
       <>
         <div className="relative overflow-hidden rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark">
@@ -105,8 +106,8 @@ const ProfileCard = () => {
           <div className="px-4 pb-6 text-center lg:pb-8 xl:pb-11.5">
             <div className="relative z-30 ml-10 -mt-22 h-30 w-full max-w-30 rounded-full bg-white/20 p-1 backdrop-blur sm:h-44 sm:max-w-44 sm:p-3">
               <div className="relative drop-shadow-2">
-                {userInfo.image  ? (
-                  <img src={userInfo.image} alt="profile" className='w-50 h-40 rounded-full overflow-hidden object-cover'/>
+                {currentUser?.image  ? (
+                  <img src={currentUser?.image} alt="profile" className='w-50 h-40 rounded-full overflow-hidden object-cover'/>
                 ) : (
                   <img src={userSix} alt="profile" />
                 )}
@@ -149,7 +150,7 @@ const ProfileCard = () => {
             <div className="mt-1 mr-150  ">
               <h3 className="mb-1.5 text-2xl font-semibold text-black dark:text-white">
                 {/* Display user's full name */}
-                {userInfo && `${userInfo.firstName} ${userInfo.lastName}`}
+                {currentUser && `${currentUser?.firstName} ${currentUser?.lastName}`}
               </h3>
               <Link to="/profile/update" className="float-right -mt-7 text-gray-500 hover:text-gray-700 cursor-pointer">
                 <i className="fas fa-pencil-alt mr-50 text-gray-500"></i>

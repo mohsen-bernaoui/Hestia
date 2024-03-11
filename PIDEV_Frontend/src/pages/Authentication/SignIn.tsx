@@ -37,15 +37,15 @@ const SignIn: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const { accessToken, username, role } = await login({ email, password }).unwrap();
-      dispatch(setCredentials({ accessToken, username, role }));
+      const { accessToken, currentUser } = await login({ email, password }).unwrap();
+      dispatch(setCredentials({ accessToken, currentUser }));
       setEmail('');
       setPassword('');
-      const successMessageText = role === 'admin' ? 'Welcome back Admin' : 'Login successful!';
+      const successMessageText = currentUser.role === 'admin' ? 'Welcome back Admin' : 'Login successful!';
       setSuccessMessage(successMessageText);
       setTimeout(() => {
         setSuccessMessage('');
-        navigate(role === 'admin' ? '/tables' : '/Profile');
+        navigate(currentUser.role === 'admin' ? '/tables' : '/Profile');
       }, 3000);
     } catch (err) {
       if (!err.status) {

@@ -34,8 +34,7 @@ const baseQueryWithReauth = async (args, api, extraOptions) => {
 
       api.dispatch(setCredentials({
         accessToken: refreshResult.data.accessToken,
-        username: refreshResult.data.username,
-        role: refreshResult.data.role,}))
+        currentUser: refreshResult.data.currentUser,}))
 
       // retry original query with new access token
       result = await baseQuery(args, api, extraOptions)

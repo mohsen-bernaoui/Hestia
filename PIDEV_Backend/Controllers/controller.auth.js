@@ -30,15 +30,13 @@ const loginUser = async (req, res, next) => {
                 return res.status(401).json({ error: 'Invalid email or password' });
             }
 
-            // Clear login attempts upon successful login
-            user.loginAttempts = [];
-            await user.save();
+
 
             req.login(user, { session: false }, async (error) => {
                 if (error) {
                     return res.status(500).json({ error: 'Internal Server Error' });
                 }
-
+                const { password: hashedPassword, ...currentUser } = user._doc;
                 const accessToken = generateAccessToken(user);
                 const refreshToken = generateRefreshToken(user);
                 res.cookie('jwt', refreshToken, {
@@ -47,7 +45,7 @@ const loginUser = async (req, res, next) => {
                     sameSite: 'none',
                     maxAge: 60 * 60 * 1000
                 })
-                return res.json({ accessToken, username: user.username, role: user.role });
+                return res.json({ accessToken, currentUser});
             });
         } catch (error) {
             return res.status(500).json({ error: 'Internal Server Error' });
@@ -90,10 +88,10 @@ const refresh = (req, res) => {
 
             if (!user) return res.status(401).json({ message: 'Unauthorized' })
             console.error('Refresh token expired:2');
-
+            const { password: hashedPassword, ...currentUser } = user._doc;
             const accessToken = generateAccessToken(user);
 
-            res.json({ accessToken, username: user.username, role: user.role })
+            res.json({ accessToken, currentUser })
         })
     )
 }

@@ -34,8 +34,8 @@ export const authApiSlice = apiSlice.injectEndpoints({
         try {
           const { data } = await queryFulfilled
           console.log(data)
-          const { accessToken, username, role } = data
-          dispatch(setCredentials({ accessToken, username, role }))
+          const { accessToken, currentUser } = data
+          dispatch(setCredentials({ accessToken, currentUser }))
         } catch (err) {
           console.log(err)
         }
