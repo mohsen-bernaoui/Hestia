@@ -1,6 +1,6 @@
 import  { useState, ReactNode } from 'react';
 import * as React from 'react';
-import Sidebar from "../components/sidebarAdmin";
+import Sidebar from "../sidebarAdmin";
 
 
 const DefaultLayoutAdmin: React.FC<{ children: ReactNode }> = ({ children }) => {

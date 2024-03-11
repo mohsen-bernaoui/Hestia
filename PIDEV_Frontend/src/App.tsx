@@ -11,12 +11,12 @@ import FormElements from './pages/Form/FormElements';
 import FormLayout from './pages/Form/FormLayout';
 
 import Settings from './pages/Settings';
-import Tables from './pages/Tables';
+import Tables from './backoffice/pages/Tables';
 import Alerts from './pages/UiElements/Alerts';
 import Buttons from './pages/UiElements/Buttons';
 import UpdateProfile from './pages/Profil/Updateprof';
-import UserDetails from './pages/UserDetails';
-import AddUser from './pages/Adduser';
+import UserDetails from './backoffice/pages/UserDetails';
+import AddUser from './backoffice/pages/Adduser';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
 import Welcome from './pages/Authentication/Welcome';

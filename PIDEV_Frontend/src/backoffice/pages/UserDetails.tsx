@@ -1,6 +1,6 @@
-import Breadcrumb from '../components/Breadcrumbs/Breadcrumb';
+import Breadcrumb from '../../components/Breadcrumbs/Breadcrumb';
 // import DefaultLayout from '../layout/DefaultLayout';
-import CoverOne from '../images/cover/cover-01.png';
+import CoverOne from '../../images/cover/cover-01.png';
 
 import { Link } from 'react-router-dom';
 
@@ -9,7 +9,7 @@ import React, { useEffect,useState } from 'react';
 // import { getUserById } from '../components/api';
 import { useParams } from 'react-router-dom';
 import axios from 'axios';
-import DefaultLayoutAdmin from "../layout/DefaultLayoutAdmin";
+import DefaultLayoutAdmin from "../layaout/DefaultLayoutAdmin";
 
 
 
