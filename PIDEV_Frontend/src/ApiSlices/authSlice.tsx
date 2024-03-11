@@ -25,6 +25,7 @@ const authSlice = createSlice({
       state.username = currentUser.username;
       state.role = currentUser.role;
       console.log("user: " + currentUser);
+      console.log("token: " + accessToken);
     },
     logOut: (state) => {
       state.token = null;

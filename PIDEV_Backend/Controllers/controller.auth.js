@@ -99,7 +99,7 @@ const refresh = (req, res) => {
 const logout = (req, res) => {
     const cookies = req.cookies
     if (!cookies?.jwt) return res.sendStatus(204)
-    res.clearCookie('jwt', { httpOnly: true, sameSite: 'None', secure: false })
+    res.clearCookie('jwt', { httpOnly: true, sameSite: 'none', secure: true })
     res.json({ message: 'Cookie cleared' })
 }
 

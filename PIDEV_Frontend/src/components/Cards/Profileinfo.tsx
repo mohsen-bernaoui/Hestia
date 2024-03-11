@@ -1,12 +1,13 @@
 import { userInfo } from 'os';
 import { useState } from 'react';
 import {useDispatch, useSelector} from 'react-redux';
-import { selectCurrentToken, selectCurrentUsername } from '../../ApiSlices/authSlice';
+import {selectCurrentToken, selectCurrentUser, selectCurrentUsername} from '../../ApiSlices/authSlice';
 import {useGetUserInfoQuery} from "../../ApiSlices/userApiSlice";
 const ProfileInfo = () => {
   const dispatch = useDispatch();
   const currentUsername = useSelector(selectCurrentUsername);
-  const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
+  //const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
+  const currentUser=useSelector(selectCurrentUser);
     const [user, setUser] = useState<any>(null);
     const educations = [
         {
@@ -61,19 +62,19 @@ const ProfileInfo = () => {
                 <div className="flex flex-col gap-5.5 p-6.5">
                   <div className="flex flex-col">
                     <span className="text-sm text-white dark:text-black">Full Name</span>
-                    <label className="text-lg font-semibold text-black dark:text-white">{userInfo && `${userInfo.firstName} ${userInfo.lastName}`}</label>
+                    <label className="text-lg font-semibold text-black dark:text-white">{currentUser && `${currentUser.firstName} ${currentUser.lastName}`}</label>
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm text-white dark:text-black">Mobile</span>
-                    <label className="text-lg font-semibold text-black dark:text-white">{userInfo && `${userInfo.phoneNumber}`}</label>
+                    <label className="text-lg font-semibold text-black dark:text-white">{currentUser && `${currentUser.phoneNumber}`}</label>
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm text-white dark:text-black">Email</span>
-                    <label className="text-lg font-semibold text-black dark:text-white"> {userInfo && `${userInfo.email}`} </label>
+                    <label className="text-lg font-semibold text-black dark:text-white"> {currentUser && `${currentUser.email}`} </label>
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm text-white dark:text-black">Location</span>
-                    <label className="text-lg font-semibold text-black dark:text-white">{userInfo && `${userInfo.location}`}</label>
+                    <label className="text-lg font-semibold text-black dark:text-white">{currentUser && `${currentUser.location}`}</label>
                   </div>
                 </div>
               </div>

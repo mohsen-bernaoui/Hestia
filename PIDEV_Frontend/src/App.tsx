@@ -33,9 +33,15 @@ import SignUpTeacher from './pages/Authentication/SignUpTeacher';
 import Profiletest from './pages/Profil/profil';
 import SecurityQuestions from './pages/Authentication/Reset_Password/SecurityQuestions/SecurityQuestions';
 import SignUpStudent from './pages/Authentication/SignUpStudent';
+import {useSelector} from "react-redux";
+import {selectCurrentUsername} from "./ApiSlices/authSlice";
+import {useGetUserInfoQuery} from "./ApiSlices/userApiSlice";
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
+
+    const currentUsername = useSelector(selectCurrentUsername);
+    const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
 
   useEffect(() => {
     window.scrollTo(0, 0);
