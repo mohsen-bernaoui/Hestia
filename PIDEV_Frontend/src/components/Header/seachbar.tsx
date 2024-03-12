@@ -1,7 +1,6 @@
-
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getUsers } from "../api";
+import { getUsers } from "../../pages/api";
 import { getUserProfile } from '../../pages/api';
 
 interface User {

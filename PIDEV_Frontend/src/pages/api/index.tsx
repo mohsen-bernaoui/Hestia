@@ -17,6 +17,22 @@ export const getUserProfile = async (username: string) => {
       throw new Error('Error fetching user profile');
     }
   };
+export const getUsers =async()=>{
+    try{
+        const response =await fetch('http://localhost:3001/dashboard/users',{
+            method:'GET',
+
+        });
+        if(!response.ok){
+            throw new Error('Failed to fetch users');
+        }
+
+        const data =await response.json();
+        return data;
+    }catch(error){
+        throw new Error('Failed to fetch users');
+    }
+};
   export const updateUserProfile = async (username: string, updatedData: any) => {
     try {
       const response = await fetch(`${BASE_URL}/user/profile/update/${username}`, {

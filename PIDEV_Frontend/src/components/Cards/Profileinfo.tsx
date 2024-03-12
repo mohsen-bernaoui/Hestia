@@ -1,4 +1,3 @@
-import { userInfo } from 'os';
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import {selectCurrentToken, selectCurrentUser, selectCurrentUsername} from '../../ApiSlices/authSlice';
@@ -44,8 +43,8 @@ const ProfileInfo = ({ index }: { index: number }) => {
   const handleSaveModal: React.MouseEventHandler<HTMLButtonElement> = async (e) => {
     e.preventDefault();
     try {
-      const username = userInfo.username;
-      const result = await addUserEducation(username, educationData);
+
+      const result = await addUserEducation(currentUsername, educationData);
       console.log('Education added successfully:', result);
       setEducationData({
         school: '',
@@ -257,7 +256,7 @@ const ProfileInfo = ({ index }: { index: number }) => {
 
 
             <ul className="grid gap-4">
-              {userInfo.education && userInfo.education.length > 0 && userInfo.education.map((edu: any, index: number) => (
+              {currentUser.education && currentUser.education.length > 0 && currentUser.education.map((edu: any, index: number) => (
                 <li key={index} className=" relative p-4 border border-gray-200 dark:bg-white dark:text-black rounded-md w-full md:w-100 transition-transform transform hover:scale-105 cursor-pointer">
                     <div className="relative inline-block ">
                   <button id="dropdownMenuIconButton"

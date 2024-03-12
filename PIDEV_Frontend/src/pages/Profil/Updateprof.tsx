@@ -9,9 +9,11 @@ import { getUserProfile } from '../../pages/api';
 import { updateUserProfile } from "../api";
 import { Link, useNavigate } from "react-router-dom";
 import { useParams } from 'react-router-dom';
+import {useSelector} from "react-redux";
+import {selectCurrentUsername} from "../../ApiSlices/authSlice";
 const UpdateProfile = () => {
   const [activeSection, setActiveSection] = useState('personal');
-
+  const currentUsername = useSelector(selectCurrentUsername);
   const [userProfile, setUserProfile] = useState(null);
 
   const [successMessage, setSuccessMessage] = useState<string>('');
@@ -34,8 +36,8 @@ const UpdateProfile = () => {
 
     const fetchUserProfile = async () => {
       try {
-        if (username) {
-          const data = await getUserProfile(username);
+        if (currentUsername) {
+          const data = await getUserProfile(currentUsername);
           setUserProfile(data);
 
           setFormData({
@@ -56,7 +58,7 @@ const UpdateProfile = () => {
       }
     };
     fetchUserProfile();
-  }, [username]);
+  }, [currentUsername]);
 
   const [errors, setErrors] = useState({
     firstName: '',
@@ -100,8 +102,8 @@ const UpdateProfile = () => {
     e.preventDefault();
 
     try {
-      if (username) {
-        const result = await updateUserProfile(username, formData);
+      if (currentUsername) {
+        const result = await updateUserProfile(currentUsername, formData);
         console.log('Profile updated successfully:', result);
         setFormData(prevFormData => ({
           ...prevFormData,

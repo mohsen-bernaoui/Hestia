@@ -54,6 +54,7 @@ function App() {
     setTimeout(() => setLoading(false), 1000);
   }, []);
 
+
   return loading ? (
     <Loader />
   ) : (
@@ -112,7 +113,7 @@ function App() {
           }
         />
         <Route
-          path="/profile/update/:username"
+          path="/profile/update"
           element={
             <>
               <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
