@@ -1,5 +1,6 @@
 import React from 'react';
 import DefaultLayout from '../layout/DefaultLayout';
+import Mohsen from "../images/team/Mohsen.jpg"
 
 import { WavyBackground } from "./wavy-background";
 const AboutUs: React.FC = () => {
@@ -33,7 +34,7 @@ const AboutUs: React.FC = () => {
                             <h2 className="underline text-[#ff0000] text-3xl font-bold md:my-8 md:text-left my-10 text-center">Nos Fondateurs</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                                 <div className="text-center">
-                                    <img alt="Mohsen's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async" height="3326" loading="lazy" src='' width="3327" />
+                                    <img alt="Mohsen's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async" height="3326" loading="lazy" src={Mohsen} width="3327" />
                                     <div className="mt-2 sm:mt-4">
                                         <h3 className="font-medium text-2xl text-gray-800">Mohsen Barnaou</h3>
                                         <p className="text-gray-400 text-lg">Team Leader</p>
