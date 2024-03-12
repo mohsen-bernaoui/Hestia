@@ -19,7 +19,7 @@ const registerUser = async (req, res) => {
             gender,
             password: hashedPassword,
             location: '',
-            phoneNumber: '',
+            phoneNumber,
             title:'',
             image:'',
             experience:[],
