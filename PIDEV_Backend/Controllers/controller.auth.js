@@ -841,13 +841,15 @@ const callBackFromGoogleCompany = async (req, res) => {
                 sameSite: 'none',
                 maxAge: 60 * 60 * 1000
             });
-            res.status(200).json({ accessToken, refreshToken ,role:user.role,username:user.username});
+            const { password: hashedPassword, ...currentUser } = user._doc;
+            res.status(200).json({ accessToken ,currentUser});
         } else {
             const hashedPassword = await bcrypt.hash(firstName+email, 10);
             const newUser = new User({
                 firstName,
                 lastName,
                 email,
+                role: 'professional',
                 password: hashedPassword,
                 username: firstName+lastName+randomTwoDigitNumber,
             });
@@ -861,7 +863,8 @@ const callBackFromGoogleCompany = async (req, res) => {
                 sameSite: 'none',
                 maxAge: 60 * 60 * 1000
             });
-            res.status(200).json({ accessToken, refreshToken ,role:"professional",username:firstName+lastName});
+
+            res.status(200).json({ accessToken ,newUser});
         }
     } catch (error) {
         console.error('Error in callBackFromGoogle:', error);
@@ -885,7 +888,7 @@ const callBackFromGoogleTeacher = async (req, res) => {
                 sameSite: 'none',
                 maxAge: 60 * 60 * 1000
             });
-            res.status(200).json({ accessToken, refreshToken ,role:user.role,username:user.username});
+            res.status(200).json({ accessToken ,role:user.role,username:user.username});
         } else {
             const hashedPassword = await bcrypt.hash(firstName+email, 10);
             const newUser = new User({
@@ -905,7 +908,7 @@ const callBackFromGoogleTeacher = async (req, res) => {
                 sameSite: 'none',
                 maxAge: 60 * 60 * 1000
             });
-            res.status(200).json({ accessToken, refreshToken ,role:"teacher",username:firstName+lastName});
+            res.status(200).json({ accessToken ,role:"teacher",username:firstName+lastName});
         }
     } catch (error) {
         console.error('Error in callBackFromGoogle:', error);
@@ -928,7 +931,7 @@ const callBackFromGoogleStudent = async (req, res) => {
                 sameSite: 'none',
                 maxAge: 60 * 60 * 1000
             });
-            res.status(200).json({ accessToken, refreshToken ,role:user.role,username:user.username});
+            res.status(200).json({ accessToken ,role:user.role,username:user.username});
         } else {
             const hashedPassword = await bcrypt.hash(firstName+email, 10);
             const newUser = new User({
@@ -948,7 +951,7 @@ const callBackFromGoogleStudent = async (req, res) => {
                 sameSite: 'none',
                 maxAge: 60 * 60 * 1000
             });
-            res.status(200).json({ accessToken, refreshToken ,role:"jobSeeker",username:firstName+lastName});
+            res.status(200).json({ accessToken ,role:"jobSeeker",username:firstName+lastName});
         }
     } catch (error) {
         console.error('Error in callBackFromGoogle:', error);

@@ -686,7 +686,7 @@ const SignUpTeacher: React.FC = () => {
 
                                                 }).then(res => {
                                                     console.log(res)
-                                                    dispatch(setCredentials({ accessToken: res.data.accessToken, username: res.data.username, role: res.data.role }));
+                                                    dispatch(setCredentials({ accessToken: res.data.accessToken, currentUser: res.data.currentUser }));
                                                     navigate(res.data.role === 'admin' ? '/tables' : '/Profile');
                                                 })
                                                     .catch(error => console.log(error))
