@@ -1,6 +1,11 @@
 import React from 'react';
 import DefaultLayout from '../layout/DefaultLayout';
 import Mohsen from "../images/team/Mohsen.jpg"
+import Baha from "../images/team/BahaEddine.jpg"
+import Sarra from "../images/team/Sarrah.jpg"
+import Farah from "../images/team/Farah.jpg"
+import Omayma from "../images/team/Oumaima.jpg"
+
 
 import { WavyBackground } from "./wavy-background";
 const AboutUs: React.FC = () => {
@@ -34,7 +39,7 @@ const AboutUs: React.FC = () => {
                             <h2 className="underline text-[#ff0000] text-3xl font-bold md:my-8 md:text-left my-10 text-center">Nos Fondateurs</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
                                 <div className="text-center">
-                                    <img alt="Mohsen's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async" height="3326" loading="lazy" src={Mohsen} width="3327" />
+                                    <img alt="Mohsen's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async"  loading="lazy" src={Mohsen} style={{ height: '250px', width: '200px' }} />
                                     <div className="mt-2 sm:mt-4">
                                         <h3 className="font-medium text-2xl text-gray-800">Mohsen Barnaou</h3>
                                         <p className="text-gray-400 text-lg">Team Leader</p>
@@ -42,7 +47,7 @@ const AboutUs: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="text-center">
-                                    <img alt="Khalil's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async" height="477" loading="lazy" src="" width="477" />
+                                    <img alt="Khalil's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async"  loading="lazy" src={Baha} style={{ height: '250px', width: '200px' }}  />
                                     <div className="mt-2 sm:mt-4">
                                         <h3 className="font-medium text-2xl text-gray-800">Baha Eddine Dridi</h3>
                                         <p className="text-gray-400 text-lg">Scrum Master</p>
@@ -50,7 +55,7 @@ const AboutUs: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="text-center">
-                                    <img alt="Farah's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async" height="3326" loading="lazy" src='../' width="3327" />
+                                    <img alt="Farah's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async"  loading="lazy" src={Farah} style={{ height: '250px', width: '200px' }}  />
                                     <div className="mt-2 sm:mt-4">
                                         <h3 className="font-medium text-2xl text-gray-800">Farah Zekri</h3>
                                         <p className="text-gray-400 text-lg">Full-Stack Developer</p>
@@ -58,7 +63,7 @@ const AboutUs: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="text-center">
-                                    <img alt="Sarra's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async" height="3326" loading="lazy" src='../' width="3327" />
+                                    <img alt="Sarra's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async"  loading="lazy" src={Sarra} style={{ height: '250px', width: '200px' }}  />
                                     <div className="mt-2 sm:mt-4">
                                         <h3 className="font-medium text-2xl text-gray-800">Sarra Touhami</h3>
                                         <p className="text-gray-400 text-lg">Product Owner</p>
@@ -66,7 +71,7 @@ const AboutUs: React.FC = () => {
                                     </div>
                                 </div>
                                 <div className="text-center">
-                                    <img alt="Oumaima's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async" height="3326" loading="lazy" src='../' width="3327" />
+                                    <img alt="Oumaima's headshot" className="mx-auto border-4 border-red-500 h-32 md:h-60 md:w-60 rounded-full w-32" decoding="async"  loading="lazy" src={Omayma} style={{ height: '250px', width: '200px' }}  />
                                     <div className="mt-2 sm:mt-4">
                                         <h3 className="font-medium text-2xl text-gray-800">Oumaima Fersi</h3>
                                         <p className="text-gray-400 text-lg">Full-Stack Developer</p>
