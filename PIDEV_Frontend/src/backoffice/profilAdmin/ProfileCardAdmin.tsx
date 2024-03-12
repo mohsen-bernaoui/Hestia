@@ -6,6 +6,8 @@ import { Link } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { fetchAdminByUsername } from '../api/index';
+import {useSelector} from "react-redux";
+import {selectCurrentUser} from "../../ApiSlices/authSlice";
 
 
 interface UserProfile {
@@ -24,24 +26,24 @@ const ProfileCardAdmin =() => {
   const { username } = useParams<{ username: string }>();
   const [adminProfile, setAdminProfile] = useState<UserProfile | null>(null);
 
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        if (username) { // Vérifiez si username est défini
-          const profile = await fetchAdminByUsername(username);
-          setAdminProfile(profile);
-        } else {
-          console.error('Username is undefined');
-        }
-      } catch (error) {
-        console.error('Error fetching admin profile:', error);
-      }
-    };
-  
-    fetchProfile();
-  }, [username]);
- 
-  
+  // useEffect(() => {
+  //   const fetchProfile = async () => {
+  //     try {
+  //       if (username) { // Vérifiez si username est défini
+  //         const profile = await fetchAdminByUsername(username);
+  //         setAdminProfile(profile);
+  //       } else {
+  //         console.error('Username is undefined');
+  //       }
+  //     } catch (error) {
+  //       console.error('Error fetching admin profile:', error);
+  //     }
+  //   };
+  //
+  //   fetchProfile();
+  // }, [username]);
+
+  const currentUser=useSelector(selectCurrentUser);
 /////////////////////////////////////////////////
     const [user, setUser] = useState<any>(null);
     const [selectedImage, setSelectedImage] = useState<string | null>(null)
@@ -183,14 +185,14 @@ const ProfileCardAdmin =() => {
             <div className="mt-1 mr-180 ">
               <h3 className="mb-1.5 text-2xl font-semibold text-black dark:text-white">
                 {/* Display user's full name */}
-                {adminProfile && `${adminProfile.firstName} ${adminProfile.lastName}`}
+                {currentUser && `${currentUser.firstName} ${currentUser.lastName}`}
               </h3>
-              <Link to={adminProfile ? `/Dashboard/ProfileAdmin/${adminProfile.username}/update` : '#'} className="float-right mt-2 text-gray-500 hover:text-gray-700 cursor-pointer">
+              <Link to={currentUser ? `/Dashboard/ProfileAdmin/${currentUser.username}/update` : '#'} className="float-right mt-2 text-gray-500 hover:text-gray-700 cursor-pointer">
                 <i className="fas fa-pencil-alt mr-1 text-gray-500"></i>
               </Link>
 
 
-              <p className="font-medium">{adminProfile && adminProfile.role}</p>
+              <p className="font-medium">{currentUser && currentUser.role}</p>
               <div className="flex justify-center mt-4">
                 <button
 

@@ -3,6 +3,8 @@ import { NavLink, useLocation } from 'react-router-dom';
 import SidebarLinkGroup from './SidebarLinkGroup';
 import Logo from '../../images/logo/Logo_PIDEV.png';
 import { useParams } from 'react-router-dom';
+import {useSelector} from "react-redux";
+import {selectCurrentUsername} from "../../ApiSlices/authSlice";
 
 
 interface SidebarProps {
@@ -23,6 +25,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
     storedSidebarExpanded === null ? false : storedSidebarExpanded === 'true'
   );
 
+  const currentUsername = useSelector(selectCurrentUsername);
   // close on click outside
   useEffect(() => {
     const clickHandler = ({ target }: MouseEvent) => {
@@ -204,7 +207,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
               {/* <!-- Menu Item Profile --> */}
               <li>
                 <NavLink
-                  to={`/Dashboard/ProfileAdmin/${username}`}
+                  to={`/Dashboard/ProfileAdmin/${currentUsername}`}
                   className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${
                     pathname.includes('profile') && 'bg-graydark dark:bg-meta-4'
                   }`}

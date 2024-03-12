@@ -6,7 +6,6 @@ import PageTitle from './components/PageTitle';
 import SignIn from './pages/Authentication/SignIn';
 import Calendar from './pages/Calendar';
 import Chart from './pages/Chart';
-import ECommerce from './pages/Dashboard/ECommerce';
 import FormElements from './pages/Form/FormElements';
 import FormLayout from './pages/Form/FormLayout';
 
@@ -25,8 +24,6 @@ import AddUser from './backoffice/pages/Adduser';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
 import Welcome from './pages/Authentication/Welcome';
-
-import PersistLogin from "./pages/Authentication/PersistLogin";
 import Home from './pages/Home/Home';
 import EmailVerif from './pages/Authentication/Reset_Password/EmailVerif';
 import ResetPasswordPage from './pages/Authentication/Reset_Password/resetpassword';
@@ -38,13 +35,10 @@ import SignUpTeacher from './pages/Authentication/SignUpTeacher';
 import Profiletest from './pages/Profil/profil';
 import SecurityQuestions from './pages/Authentication/Reset_Password/SecurityQuestions/SecurityQuestions';
 import SignUpStudent from './pages/Authentication/SignUpStudent';
-<<<<<<< HEAD
 import {useSelector} from "react-redux";
 import {selectCurrentUsername} from "./ApiSlices/authSlice";
 import {useGetUserInfoQuery} from "./ApiSlices/userApiSlice";
-=======
 
->>>>>>> dashbord
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();

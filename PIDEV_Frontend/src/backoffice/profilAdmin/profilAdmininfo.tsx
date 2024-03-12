@@ -2,6 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { fetchAdminByUsername } from '../api/index';
+import {useSelector} from "react-redux";
+import {selectCurrentUser} from "../../ApiSlices/authSlice";
 
 
 interface UserProfile {
@@ -23,24 +25,24 @@ const profilAdmininfo = () => {
   const { username } = useParams<{ username: string }>();
   const [adminProfile, setAdminProfile] = useState<UserProfile | null>(null);
 
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        if (username) { // Vérifiez si username est défini
-          const profile = await fetchAdminByUsername(username);
-          setAdminProfile(profile);
-        } else {
-          console.error('Username is undefined');
-        }
-      } catch (error) {
-        console.error('Error fetching admin profile:', error);
-      }
-    };
-  
-    fetchProfile();
-  }, [username]);
- 
+  // useEffect(() => {
+  //   const fetchProfile = async () => {
+  //     try {
+  //       if (username) { // Vérifiez si username est défini
+  //         const profile = await fetchAdminByUsername(username);
+  //         setAdminProfile(profile);
+  //       } else {
+  //         console.error('Username is undefined');
+  //       }
+  //     } catch (error) {
+  //       console.error('Error fetching admin profile:', error);
+  //     }
+  //   };
+  //
+  //   fetchProfile();
+  // }, [username]);
 
+  const currentUser=useSelector(selectCurrentUser);
 
   //////////////////////////////////////////////////////////////////////////////////////////
     const [user, setUser] = useState<any>(null);
@@ -97,19 +99,19 @@ const profilAdmininfo = () => {
                 <div className="flex flex-col gap-5.5 p-6.5">
                   <div className="flex flex-col">
                     <span className="text-sm text-white dark:text-black">Full Name</span>
-                    <label className="text-lg font-semibold text-black dark:text-white">{adminProfile && `${adminProfile.firstName} ${adminProfile.lastName}`}</label>
+                    <label className="text-lg font-semibold text-black dark:text-white">{currentUser && `${currentUser.firstName} ${currentUser.lastName}`}</label>
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm text-white dark:text-black">Mobile</span>
-                    <label className="text-lg font-semibold text-black dark:text-white">{adminProfile && `${adminProfile.phoneNumber}`}</label>
+                    <label className="text-lg font-semibold text-black dark:text-white">{currentUser && `${currentUser.phoneNumber}`}</label>
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm text-white dark:text-black">Email</span>
-                    <label className="text-lg font-semibold text-black dark:text-white"> {adminProfile && `${adminProfile.email}`} </label>
+                    <label className="text-lg font-semibold text-black dark:text-white"> {currentUser && `${currentUser.email}`} </label>
                   </div>
                   <div className="flex flex-col">
                     <span className="text-sm text-white dark:text-black">Location</span>
-                    <label className="text-lg font-semibold text-black dark:text-white">{adminProfile && `${adminProfile.location}`}</label>
+                    <label className="text-lg font-semibold text-black dark:text-white">{currentUser && `${currentUser.location}`}</label>
                   </div>
                 </div>
               </div>
