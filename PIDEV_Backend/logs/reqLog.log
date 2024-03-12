@@ -7518,3 +7518,15 @@
 20240312	23:16:10	822ce6a4-b8ba-45f7-871d-328a922dd768	GET	/user/profiles/null	http://localhost:5173
 20240312	23:16:10	439a8b83-d70f-4c06-b4a2-cf11d7ecf189	GET	/auth/refresh	http://localhost:5173
 20240312	23:16:10	5683bca2-9692-4b35-aa4f-775f6cc537ac	GET	/dashboard/users	http://localhost:5173
+20240312	23:38:43	f57a8b44-de36-4d1b-aa2d-8dcebf050278	GET	/user/profiles/null	http://localhost:5173
+20240312	23:38:43	92e7d173-94f0-4bec-ac04-ad5d964466f7	GET	/auth/refresh	http://localhost:5173
+20240312	23:39:49	a751874e-a5ba-4c4a-ae48-dbb1ed3df638	GET	/user/profiles/null	http://localhost:5173
+20240312	23:39:49	fd3f1455-60db-42b2-b892-4989e1f3ecc7	GET	/auth/refresh	http://localhost:5173
+20240312	23:41:36	5a5694e2-164b-4489-8300-e715c742862c	OPTIONS	/user/register	http://localhost:5173
+20240312	23:41:36	96462ac7-33db-4f34-92aa-8b1cf3380253	POST	/user/register	http://localhost:5173
+20240312	23:42:21	e425ffd1-84e9-48b3-99ad-9e0a73062fc1	OPTIONS	/user/register	http://localhost:5173
+20240312	23:42:21	dfd7a665-1b23-4fbb-92fb-c41a564aeb28	POST	/user/register	http://localhost:5173
+20240312	23:45:29	b21b2558-aa79-4d6b-b8d6-5e3b872ea363	OPTIONS	/user/register	http://localhost:5173
+20240312	23:45:29	f36f630b-f34f-4933-9773-8071b5fe3f9f	POST	/user/register	http://localhost:5173
+20240312	23:45:32	3cc23dbb-cead-4411-9974-508323f42045	GET	/user/profiles/null	http://localhost:5173
+20240312	23:45:32	ca5df087-6160-4265-b3c3-a2001d96eac1	GET	/auth/refresh	http://localhost:5173

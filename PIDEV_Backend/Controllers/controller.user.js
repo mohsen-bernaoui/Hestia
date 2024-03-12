@@ -22,7 +22,7 @@ const registerUser = async (req, res) => {
             phoneNumber,
             title:'',
             image:'',
-            accountVisibility:'',
+            accountVisibility:'public',
             coverimage:'',
             experience:[],
             education:[],
