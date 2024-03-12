@@ -6,7 +6,7 @@ const asyncHandler = require('express-async-handler')
 
 const registerUser = async (req, res) => {
     try {
-        const { firstName, lastName, birthDate, username, email, password, gender , location, phoneNumber, project,title,experience,education,role,CompanyLink,Country } = req.body;
+        const { firstName, lastName, birthDate, username, email, password, gender , location, phoneNumber,accountVisibility, project,title,experience,education,role,CompanyLink,Country } = req.body;
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
@@ -22,6 +22,8 @@ const registerUser = async (req, res) => {
             phoneNumber: '',
             title:'',
             image:'',
+            accountVisibility:'',
+            coverimage:'',
             experience:[],
             education:[],
             project:[],
@@ -44,7 +46,7 @@ const registerUser = async (req, res) => {
 const updateprofile = async(req,res) =>{
     try{
       
-        const{firstName,lastName,birthDate,username,email,location,phoneNumber}=req.body;
+        const{firstName,lastName,birthDate,username,email,location,phoneNumber,title,accountVisibility}=req.body;
         const userToUpdate = await User.findOne({ username: req.params.username });
         if (!userToUpdate) {
             return res.status(404).json({ error: 'User not found' });
@@ -56,7 +58,8 @@ const updateprofile = async(req,res) =>{
         userToUpdate.email=email;
         userToUpdate.location=location;
         userToUpdate.phoneNumber=phoneNumber;
-        
+        userToUpdate.accountVisibility=accountVisibility;
+        userToUpdate.title=title;
         await userToUpdate.save();
         res.json({message: 'Profile updated successfully',userToUpdate});
     }catch(error){
@@ -92,9 +95,23 @@ const uploadimage= async (req,res)=>{
         res.status(500).json({ error: 'Internal Server Error' });
       }
 }
+// modifier coverphot
+const uploadcoverimage= async (req,res)=>{
+    const { username, coverimageUrl } = req.body;
+    try{
+        await User.findOneAndUpdate({username},{coverimage: coverimageUrl});
+        res.status(200).json({ message: 'Image URL saved successfully.' });
+    }catch (error) {
+        console.error('Error saving image URL:', error);
+        res.status(500).json({ error: 'Internal Server Error' });
+      }
+}
+//ajouter education 
+
 module.exports = {
     registerUser,
     updateprofile,
     getinfouser,
     uploadimage,
+    uploadcoverimage,
 };

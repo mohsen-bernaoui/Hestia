@@ -3,7 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import LogoutButton from "../Buttons/LogoutButton";
 import UserOne from '../../images/user/user-01.png';
 import { useSendLogoutMutation } from "../../ApiSlices/authApiSlice";
-
+import { useDispatch, useSelector } from 'react-redux';
+import { selectCurrentToken, selectCurrentUsername } from '../../ApiSlices/authSlice';
+import { useGetUserInfoQuery } from "../../ApiSlices/userApiSlice";
+import DarkModeSwitcher from './DarkModeSwitcher';
 const DropdownUser = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showLogoutConfirmation, setShowLogoutConfirmation] = useState(false);
@@ -13,13 +16,16 @@ const DropdownUser = () => {
   const navigate = useNavigate();
 
 
-
+  const dispatch = useDispatch();
+  const currentUsername = useSelector(selectCurrentUsername);
+  const { data: userInfo = {} } = useGetUserInfoQuery(currentUsername);
 
 
 
 
 
   const handleLogout = () => {
+
     setShowLogoutConfirmation(true);
   };
 
@@ -65,13 +71,20 @@ const DropdownUser = () => {
       >
         <span className="hidden text-right lg:block">
           <span className="block text-sm font-medium text-black dark:text-white">
-            Thomas Anree
+            {userInfo && `${userInfo.firstName} ${userInfo.lastName}`}
           </span>
           <span className="block text-xs">UX Designer</span>
         </span>
 
         <span className="h-12 w-12 rounded-full">
-          <img src={UserOne} alt="User" />
+
+          {userInfo.image ? (
+            <img src={userInfo.image} alt="profile" className='w-12 h-12 rounded-full overflow-hidden object-cover'/>
+          ) : (
+            <img src={UserOne} alt="profile" />
+          )
+          }
+
         </span>
 
         <svg
@@ -100,6 +113,9 @@ const DropdownUser = () => {
           }`}
       >
         <ul className="flex flex-col gap-5 border-b border-stroke px-6 py-7.5 dark:border-strokedark">
+        <li>
+          <DarkModeSwitcher /> Dark Mode
+          </li>
           <li>
             <Link
               to="/profile"
@@ -171,10 +187,11 @@ const DropdownUser = () => {
               Account Settings
             </Link>
           </li>
+         
         </ul>
-        
+
         <ul className="flex flex-col gap-5 border-b border-stroke px-6 py-7.5 dark:border-strokedark">
-          <li  className="flex items-center gap-3.5 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base">
+          <li className="flex items-center gap-3.5 text-sm font-medium duration-300 ease-in-out hover:text-primary lg:text-base">
             <svg
               className="fill-current"
               width="22"

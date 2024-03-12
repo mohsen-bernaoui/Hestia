@@ -31,8 +31,8 @@ const loginUser = async (req, res, next) => {
             }
 
             // Clear login attempts upon successful login
-            user.loginAttempts = [];
-            await user.save();
+           // user.loginAttempts = [];
+           // await user.save();
 
             req.login(user, { session: false }, async (error) => {
                 if (error) {

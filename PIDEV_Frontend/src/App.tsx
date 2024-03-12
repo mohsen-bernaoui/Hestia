@@ -103,7 +103,7 @@ function App() {
           }
         />
         <Route
-          path="/profile/update"
+          path="/profile/update/:username"
           element={
             <>
               <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
@@ -111,20 +111,8 @@ function App() {
             </>
           }
         />
-        
-           
-              <Route
-                  path="/profile/update"
-                  element={
-                      <>
-                          <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-                          <UpdateProfile />
-                      </>
-                  }
-              />
-       
         <Route
-          path="/profiles/:username"
+          path="/Otherprofiles/:username"
           element={
             <>
               <PageTitle title="Update Profile | TailAdmin - Tailwind CSS Admin Dashboard Template" />
