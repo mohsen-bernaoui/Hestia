@@ -35,6 +35,9 @@ import SignUpTeacher from './pages/Authentication/SignUpTeacher';
 import Profiletest from './pages/Profil/profil';
 import SecurityQuestions from './pages/Authentication/Reset_Password/SecurityQuestions/SecurityQuestions';
 import SignUpStudent from './pages/Authentication/SignUpStudent';
+import Offers from './Offers/Offers';
+
+import AboutUs from './AboutUs/AboutUs';
 import {useSelector} from "react-redux";
 import {selectCurrentUsername} from "./ApiSlices/authSlice";
 import {useGetUserInfoQuery} from "./ApiSlices/userApiSlice";
@@ -420,7 +423,24 @@ function App() {
             </>
           }
         />
-        
+        <Route
+          path='Profile/offer'
+          element={
+            <>
+              <PageTitle title="Offers | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <Offers />
+            </>
+          }
+        />
+        <Route
+          path='AboutUs'
+          element={
+            <>
+              <PageTitle title="AboutUs | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <AboutUs />
+            </>
+          }
+        />
       </Routes>
       
       
