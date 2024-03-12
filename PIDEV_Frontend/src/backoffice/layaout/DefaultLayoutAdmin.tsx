@@ -1,6 +1,7 @@
 import  { useState, ReactNode } from 'react';
 import * as React from 'react';
 import Sidebar from "../sidebarAdmin";
+import Header from './navbar/index';
 
 
 const DefaultLayoutAdmin: React.FC<{ children: ReactNode }> = ({ children }) => {
@@ -10,6 +11,7 @@ const DefaultLayoutAdmin: React.FC<{ children: ReactNode }> = ({ children }) => 
         <div className="dark:bg-boxdark-2 dark:text-bodydark" >
             {/* <!-- ===== Page Wrapper Start ===== --> */}
             <div className="flex h-screen overflow-hidden">
+            
                 {/* <!-- ===== Sidebar Start ===== --> */}
                 <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
                 {/* <!-- ===== Sidebar End ===== --> */}
@@ -17,7 +19,7 @@ const DefaultLayoutAdmin: React.FC<{ children: ReactNode }> = ({ children }) => 
                 {/* <!-- ===== Content Area Start ===== --> */}
                 <div className="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden">
                     {/* <!-- ===== Header Start ===== --> */}
-
+                    <Header sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
                     {/* <!-- ===== Header End ===== --> */}
 
                     {/* <!-- ===== Main Content Start ===== --> */}

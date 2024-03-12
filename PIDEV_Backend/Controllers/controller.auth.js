@@ -30,9 +30,9 @@ const loginUser = async (req, res, next) => {
                 return res.status(401).json({ error: 'Invalid email or password' });
             }
 
-            // Clear login attempts upon successful login
-            user.loginAttempts = [];
-            await user.save();
+            // // Clear login attempts upon successful login
+            // user.loginAttempts = [];
+            // await user.save();
 
             req.login(user, { session: false }, async (error) => {
                 if (error) {

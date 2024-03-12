@@ -127,4 +127,97 @@ export const exportPDF = () => {
       });
 };
 
+//desactiver le compte 
+export const deactivateAccount = async (userId: string, newStatus: string) => {
+  try {
+    const response = await axios.put(`http://localhost:3001/dashboard/users/${userId}/change-status`, { newStatus });
+    console.log(response.data); // Afficher la réponse de l'API backend
+  } catch (error) {
+    console.error('Erreur lors de la désactivation du compte :', error);
+    throw error; // Re-lancer l'erreur pour que la fonction appelante puisse la gérer
+  }
+};
+
+//get profilAdmin 
+export const fetchAdminByUsername = async (username: string) => {
+  try {
+    const response = await fetch(`http://localhost:3001/dashboard/ProfilAdmin/${username}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    if (!response.ok) {
+      throw new Error('Admin not found');
+    }
+    const data = await response.json();
+    return data.user;
+  } catch (error) {
+    console.error('Error fetching admin:', error);
+    throw error;
+  }
+};
+
+
+//update profil Admin 
+export const updateByUsernameAdmin = async (username, updatedAdminData) => {
+  try {
+    const response = await fetch(`http://localhost:3001/dashboard/ProfilAdmin/${username}/update`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(updatedAdminData)
+    });
+    return await response.json();
+  } catch (error) {
+    console.error(error);
+    return { error: 'Internal server error' };
+  }
+};
+
+
+///////////////////////////////////////////////////////////////////////////////
+//statistiques
+//total_users
+export const fetchUserData = async () => {
+  try {
+    const response = await fetch('http://localhost:3001/stats/count', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    const data = await response.json();
+    return data.count;
+  } catch (error) {
+    console.error('Error:', error);
+    return null;
+  }
+};
+//total_users by role
+export const fetchUserRoleStats = async () => {
+  try {
+    const response = await fetch('http://localhost:3001/stats/user-role', {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
+    if (!response.ok) {
+      throw new Error('Network response was not ok');
+    }
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Error:', error);
+    return null;
+  }
+};
+
+
+
 
