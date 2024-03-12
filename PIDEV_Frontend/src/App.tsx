@@ -16,6 +16,11 @@ import Alerts from './pages/UiElements/Alerts';
 import Buttons from './pages/UiElements/Buttons';
 import UpdateProfile from './pages/Profil/Updateprof';
 import UserDetails from './backoffice/pages/UserDetails';
+import ProfileAdmin from './backoffice/pages/ProfileAdmin';
+import StatisticPage from './backoffice/pages/statisticPage';
+import SettingsAdmin from './backoffice/pages/settingsAdmin';
+import UpdateProfileAdmin from './backoffice/pages/updateProfAdmin';
+import AccountSecurityAdmin from './backoffice/pages/AccountSecurityAdmin';
 import AddUser from './backoffice/pages/Adduser';
 import OtherProfile from './pages/Profil/viewotheruser';
 import Unauthorized from './pages/ErrorPages/unauthorized';
@@ -33,9 +38,13 @@ import SignUpTeacher from './pages/Authentication/SignUpTeacher';
 import Profiletest from './pages/Profil/profil';
 import SecurityQuestions from './pages/Authentication/Reset_Password/SecurityQuestions/SecurityQuestions';
 import SignUpStudent from './pages/Authentication/SignUpStudent';
+<<<<<<< HEAD
 import {useSelector} from "react-redux";
 import {selectCurrentUsername} from "./ApiSlices/authSlice";
 import {useGetUserInfoQuery} from "./ApiSlices/userApiSlice";
+=======
+
+>>>>>>> dashbord
 function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const { pathname } = useLocation();
@@ -165,6 +174,52 @@ function App() {
             </>
           }
         />
+         <Route
+          path="/Dashboard/ProfileAdmin/:username"
+          element={
+            <>
+              <PageTitle title="Tables | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <ProfileAdmin />
+            </>
+          }
+        />
+        <Route
+          path="/Dashboard/Statistic"
+          element={
+            <>
+              <PageTitle title="Tables | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <StatisticPage />
+            </>
+          }
+        />
+        <Route
+          path="/Dashboard/settings"
+          element={
+            <>
+              <PageTitle title="Tables | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <SettingsAdmin />
+            </>
+          }
+        />
+        <Route
+          path="/Dashboard/ProfileAdmin/:username/update"
+          element={
+            <>
+              <PageTitle title="Tables | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <UpdateProfileAdmin />
+            </>
+          }
+        />
+        <Route
+          path="/Dashboard/ProfileAdmin/account-security"
+          element={
+            <>
+              <PageTitle title="Tables | TailAdmin - Tailwind CSS Admin Dashboard Template" />
+              <AccountSecurityAdmin />
+            </>
+          }
+        />
+       
         <Route
           path="/tables/AddUser"
           element={
@@ -382,7 +437,10 @@ function App() {
             </>
           }
         />
+        
       </Routes>
+      
+      
     </>
   );
 }

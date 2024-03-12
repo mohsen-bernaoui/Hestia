@@ -14,6 +14,7 @@ const {contains} = require("validator");
 const connectDB = require('./Config/db');
 const dashboardRoute=require('./Routes/dashboard')
 const passport = require('passport')
+const statisticsRoute=require('./Routes/statistiques')
 
 const app = express();
 app.use(cookieParser());
@@ -37,6 +38,7 @@ app.use('/user', userRoutes);
 app.use('/dashboard',dashboardRoute);
 app.use('/google' , googleRoutes);
 app.use('/oAuth' , oAuthRoutes);
+app.use('/stats' , statisticsRoute);
 
 
 

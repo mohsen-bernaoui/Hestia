@@ -46,11 +46,6 @@ const userSchema = new mongoose.Schema({
         type:String,
         required:false,
     },
-    status:{
-        type:String,
-        enum:['online','offline'],
-        default:'offline',
-    },
     image:{
         type:String,
         required:false,
@@ -73,7 +68,7 @@ const userSchema = new mongoose.Schema({
     },
     ProfileStatus:{
         type:String,
-        enum:['active','deactivated','pending','banned','deleted'],
+        enum:['active','deactivated','pending','banned'],
         default:'active',
     },
      loginAttempts: {

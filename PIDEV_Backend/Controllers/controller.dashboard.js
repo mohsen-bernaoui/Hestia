@@ -92,7 +92,7 @@ const deleteUserById = async (req,res)=>{
 //update user by Id 
 const updateUserRoleById = async(req,res)=>{
     try{
-        const userId=req.params.id;
+        const userId=req.params.id;;
         const{role}=req.body;
 
         if(!role || !['jobSeeker','professional','teacher'].includes(role)){
@@ -110,16 +110,7 @@ const updateUserRoleById = async(req,res)=>{
     }
 };
 
-//count all users
-const countUsers =async(req,res)=>{
-    try{
-        const count =await User.countDocuments();
-        res.status(200).json({count});
-    }catch(error){
-        console.error(error);
-        res.status(500).json({error:'Internal Server Error'});
-    }
-};
+
 
 //exportation data EXCEL 
 const exportExcel = async (req, res) => {
@@ -181,6 +172,86 @@ const exportPDF =  async (req, res) => {
     }
 };
 
+//desactivation du compte 
+const desactiveProfilById =async (req, res) => {
+    const userId = req.params.id;
+    const { newStatus } = req.body;
+  
+    try {
+      // Vérifiez si l'utilisateur existe
+      const user = await User.findById(userId);
+      if (!user) {
+        return res.status(404).json({ message: 'Utilisateur non trouvé' });
+      }
+  
+      // Vérifiez les conditions pour changer le ProfileStatus
+      if (user.ProfileStatus === 'active' && (newStatus === 'deactivated' || newStatus === 'banned')) {
+        user.ProfileStatus = newStatus;
+      } else if (user.ProfileStatus === 'deactivated' && (newStatus === 'active' || newStatus === 'banned')) {
+        user.ProfileStatus = newStatus;
+      } else {
+        return res.status(400).json({ message: 'Impossible de changer le ProfileStatus' });
+      }
+  
+      // Sauvegardez les modifications dans la base de données
+      await user.save({ runValidators: false });
+      return res.status(200).json({ message: 'ProfileStatus modifié avec succès', user });
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({ message: 'Erreur serveur' });
+    }
+  };
+
+//count all users
+const countUsers =async(req,res)=>{
+    try{
+        const count =await User.countDocuments();
+        res.status(200).json({count});
+    }catch(error){
+        console.error(error);
+        res.status(500).json({error:'Internal Server Error'});
+    }
+};
+//get profilAdmin 
+const getUserByUsernameAdmin = async (req, res) => {
+    try {
+      const { username } = req.params;
+      const user = await User.findOne({ username, role: 'admin' });
+  
+      if (!user) {
+        return res.status(404).json({ error: 'Admin not found' });
+      }
+  
+      res.status(200).json({ user });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: 'Internal Server Error' });
+    }
+  };
+  //update profil Admin 
+ const updateByusernameAdmin= async (req, res) => {
+    try {
+      const username = req.params.username;
+      const updatedAdmin = req.body; // Nouvelles informations de l'admin à mettre à jour
+  
+      // Mettre à jour l'admin dans la base de données
+      const result = await User.findOneAndUpdate({ username: username }, updatedAdmin, { new: true });
+  
+      if (!result) {
+        return res.status(404).json({ message: "Admin not found" });
+      }
+  
+      return res.status(200).json(result);
+    } catch (err) {
+      console.error(err);
+      return res.status(500).json({ message: "Internal server error" });
+    }
+  };
+  
+
+
+  
+
 
 module.exports ={
     affichageUsers,
@@ -188,7 +259,12 @@ module.exports ={
     getuserById,
     deleteUserById,
     updateUserRoleById,
-    countUsers,
     exportExcel,
     exportPDF,
+    desactiveProfilById,
+    countUsers,
+    getUserByUsernameAdmin,
+    updateByusernameAdmin,
+
+    
 };

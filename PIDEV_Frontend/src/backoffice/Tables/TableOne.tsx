@@ -8,6 +8,13 @@ import { updateUsersRoleById } from "../api";
 import { FaWhatsapp } from "react-icons/fa";
 import Pagination from "../pagination/pagination";
 import { exportExcel, exportPDF } from '../api';
+import { deactivateAccount } from "../api";
+//modal
+import { Button, Dialog, DialogHeader, DialogBody, DialogFooter } from "@material-tailwind/react";
+
+
+
+
 
 
 
@@ -17,10 +24,11 @@ interface User{
   email:string;
   role:string;
   birthDate:string;
-  status:string;
+ 
   image:string;
   gender:string;
   phoneNumber:string;
+  ProfileStatus:string;
 }
 
 const TableOne = () => {
@@ -60,6 +68,7 @@ const TableOne = () => {
     setEditingUserId(userId);
     setNewUserRole(role);
   };
+
   
   //fonction pour mettre a jour le role d'un utilisateur
   const updateUserRole = async () => {
@@ -90,10 +99,55 @@ const TableOne = () => {
         exportExcel();
       }
     };
-  
-  
-  
 
+    //desactivated user
+    const [editingUserId2,setEditingUserId2]=useState<string | null>(null);
+    const [newStatus, setNewStatus] = useState<string>('');
+    const [editingUserInfo, setEditingUserInfo] = useState<{ userId: string | null, type: string | null }>({ userId: null, type: null });
+
+    const [showModal2, setShowModal2] = useState(false);
+  
+      const openModal2 = (userId: string) => {
+        setEditingUserId2(userId);
+        setShowModal2(true);
+      };
+
+      const closeModal2 = () => {
+        setEditingUserId2(null);
+        setShowModal2(false);
+      };
+          
+    const handleDeactivateAccount = (userId: string, ProfilStatus: string) => {
+      setEditingUserId2(userId);
+      setNewStatus(ProfilStatus);
+    };
+    
+    
+    
+    
+    const handleUpdateStatus = async (userId: string, status: string) => {
+      try {
+        console.log("Editing user info type:", editingUserInfo.type);
+        setEditingUserInfo({ userId, type: 'status' });
+        setNewStatus(status);
+    
+        await deactivateAccount(userId, status); // Attendre la fin de la désactivation du compte
+        // Mettre à jour localement l'utilisateur dans la liste
+          setUsers((prevUsers) =>
+          prevUsers.map((user) => (user._id === userId ? { ...user, ProfileStatus: status } : user))
+        );
+       
+        // Vous pouvez ajouter ici le code pour afficher un message de succès ou mettre à jour l'interface utilisateur
+    
+      } catch (error) {
+        console.error('Erreur lors de la désactivation du compte :', error);
+        // Vous pouvez ajouter ici le code pour afficher un message d'erreur à l'utilisateur
+      }
+    };
+    
+
+    
+  
   return (
     <div className="rounded-sm border border-stroke bg-white px-5 pt-6 pb-2.5 shadow-default dark:border-strokedark dark:bg-boxdark sm:px-7.5 xl:pb-1">
       <h4 className="mb-6 text-xl font-semibold text-black dark:text-white">
@@ -106,7 +160,7 @@ const TableOne = () => {
       value={searchTerm}
       onChange={(e)=>setSearchTerm(e.target.value)}
       placeholder="Search users..."
-      className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-blue-500 focus:border-blue-500 w-full"
+      className="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring focus:ring-red-800 focus:border-red-800 w-full"
     />
      </div>
      {/* button ajout */}
@@ -118,7 +172,7 @@ const TableOne = () => {
       <button className="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-green-400 to-blue-600 group-hover:from-green-400 group-hover:to-blue-600 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800"
       onClick={() => setShowModal(true)}
       >
-        <span className="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-opacity-0 flex items-center">
+        <span className="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-strokedark rounded-md group-hover:bg-opacity-0 flex items-center">
           <svg className="w-6 h-6 text-gray-800 dark:text-white mr-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 18">
             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 1v11m0 0 4-4m-4 4L4 8m11 4v3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-3"/>
           </svg>
@@ -251,7 +305,7 @@ const TableOne = () => {
 
 
 
-            {editingUserId === user._id ? (
+            {editingUserId === user._id  ? (
               <div className="hidden items-center justify-center p-2.5 sm:flex xl:p-5">
               <div className="flex items-center space-x-3.5">
                 <button
@@ -295,6 +349,7 @@ const TableOne = () => {
                         />
                       </svg>
               </button>
+              
               </Link>
               <button className="hover:text-primary"
                        onClick={() => handleUpdateRole(user._id, user.role)}
@@ -302,30 +357,129 @@ const TableOne = () => {
                     <i className="fas fa-pencil-alt text-orange-600"></i>
               </button>
 
-              <button className="hover:text-primary">
-              <svg
-                    className="fill-current text-danger"
+
+
+      { editingUserId2 === user._id && showModal2 ? (
+              <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-gray-800 bg-opacity-50">
+                <div className="bg-white p-4 rounded-lg">
+                  <h1 className="text-xl font-semibold mb-4 dark:text-black">Change user status</h1>
+                  <button
+                    className="text-gray-900 bg-gradient-to-r from-lime-200 via-lime-400 to-lime-500 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-lime-300 dark:focus:ring-lime-800 shadow-lg shadow-lime-500/50 dark:shadow-lg dark:shadow-lime-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
+                    onClick={() => {
+                      handleUpdateStatus(user._id, 'active');
+                      closeModal2();
+                    }}
+                  >
+                    Active
+                  </button>
+                 
+                  <button
+                    className="text-gray-900 bg-gradient-to-r from-yellow-200 via-yellow-200 to-yellow-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-red-100 dark:focus:ring-red-400 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
+                    onClick={() => {
+                      handleUpdateStatus(user._id, 'deactivated');
+                      closeModal2();
+                    }}
+                  >
+                    Deactivate
+                  </button>
+                  <button
+                    className="text-white bg-gradient-to-r from-red-400 via-red-500 to-red-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-red-300 dark:focus:ring-red-800 shadow-lg shadow-red-500/50 dark:shadow-lg dark:shadow-red-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
+                    onClick={() => {
+                      handleUpdateStatus(user._id, 'banned');
+                      closeModal2();
+                    }}
+                  >
+                    Banned
+                    
+                  </button>
+                  <button 
+                    className="text-gray-900 bg-white border border-gray-300 focus:outline-none hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 font-medium rounded-full text-sm px-5 py-2.5 me-2 mb-2 dark:bg-gray-800 dark:text-black dark:border-black dark:hover:bg-gray-700 dark:hover:border-esprit dark:focus:ring-gray-700"
+                    onClick={closeModal2}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center space-x-3.5">
+                {user.ProfileStatus === 'active' && (
+                <button
+                  className="hover:text-primary"
+                  onClick={() => {
+                    openModal2(user._id)
+                    handleDeactivateAccount(user._id,user.ProfileStatus)
+                  }}
+                >
+                  <svg
+                  className="fill-current text-success"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  height="18"
+                  width="18"
+                  
+                >
+                  <path
+                    fillRule="evenodd"
+                    d="M9.585.52a2.678 2.678 0 00-3.17 0l-.928.68a1.178 1.178 0 01-.518.215L3.83 1.59a2.678 2.678 0 00-2.24 2.24l-.175 1.14a1.178 1.178 0 01-.215.518l-.68.928a2.678 2.678 0 000 3.17l.68.928c.113.153.186.33.215.518l.175 1.138a2.678 2.678 0 002.24 2.24l1.138.175c.187.029.365.102.518.215l.928.68a2.678 2.678 0 003.17 0l.928-.68a1.17 1.17 0 01.518-.215l1.138-.175a2.678 2.678 0 002.241-2.241l.175-1.138c.029-.187.102-.365.215-.518l.68-.928a2.678 2.678 0 000-3.17l-.68-.928a1.179 1.179 0 01-.215-.518L14.41 3.83a2.678 2.678 0 00-2.24-2.24l-1.138-.175a1.179 1.179 0 01-.518-.215L9.585.52zM7.303 1.728c.415-.305.98-.305 1.394 0l.928.68c.348.256.752.423 1.18.489l1.136.174c.51.078.909.478.987.987l.174 1.137c.066.427.233.831.489 1.18l.68.927c.305.415.305.98 0 1.394l-.68.928a2.678 2.678 0 00-.489 1.18l-.174 1.136a1.178 1.178 0 01-.987.987l-1.137.174a2.678 2.678 0 00-1.18.489l-.927.68c-.415.305-.98.305-1.394 0l-.928-.68a2.678 2.678 0 00-1.18-.489l-1.136-.174a1.178 1.178 0 01-.987-.987l-.174-1.137a2.678 2.678 0 00-.489-1.18l-.68-.927a1.178 1.178 0 010-1.394l.68-.928c.256-.348.423-.752.489-1.18l.174-1.136c.078-.51.478-.909.987-.987l1.137-.174a2.678 2.678 0 001.18-.489l.927-.68zM11.28 6.78a.75.75 0 00-1.06-1.06L7 8.94 5.78 7.72a.75.75 0 00-1.06 1.06l1.75 1.75a.75.75 0 001.06 0l3.75-3.75z"
+                  />
+                </svg>
+                </button>
+                  )}
+                  {user.ProfileStatus === 'deactivated' && (
+                     <button
+                     className="hover:text-primary"
+                     onClick={() => {
+                       openModal2(user._id)
+                       handleDeactivateAccount(user._id,user.ProfileStatus)
+                     }}
+                   >
+                  <svg
+                  className="fill-current text-warning "
+                  viewBox="0 0 1024 1024"
+                  fill="currentColor"
+                  height="18"
+                  width="18"
+                 
+                >
+                  <path d="M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z" />
+                  <path d="M464 688a48 48 0 1096 0 48 48 0 10-96 0zm24-112h48c4.4 0 8-3.6 8-8V296c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8z" />
+                </svg>
+                </button>
+                  )}
+                  {user.ProfileStatus !== 'active' && user.ProfileStatus !== 'deactivated' && (
+                   
+                    <svg
+                    className="fill-current text-black dark:text-white"
                     viewBox="0 0 960 1000"
                     fill="none"
                     height="18"
                     width="18"
-                    
                   >
                     <path d="M480 20c133.333 0 246.667 46.667 340 140s140 206.667 140 340c0 132-46.667 245-140 339S613.333 980 480 980c-132 0-245-47-339-141S0 632 0 500c0-133.333 47-246.667 141-340S348 20 480 20M116 500c0 88 27.333 164.667 82 230l514-514c-66.667-54.667-144-82-232-82-101.333 0-187.333 35.667-258 107S116 398.667 116 500m364 364c101.333 0 187.667-35.667 259-107s107-157 107-257c0-86.667-27.333-164-82-232L250 782c65.333 54.667 142 82 230 82" />
+                    {/* Icône pour le statut désactivé */}
                   </svg>
-              </button>
-             
-                      
-                   
+                     
+                  
+                )}
+              </div>
+            )} 
 
 
+      
+                        
+                    </div>
+                        </p>
+                        
                 </div>
-                    </p>
-            </div>
-             )}
+                )}
+                
+              </div>
+              
+            ))}
+             
+
           </div>
-        ))}
-      </div>
+          
 
       <Pagination
         currentPage={currentPage}

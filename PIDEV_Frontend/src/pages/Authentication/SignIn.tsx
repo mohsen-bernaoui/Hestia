@@ -45,7 +45,7 @@ const SignIn: React.FC = () => {
       setSuccessMessage(successMessageText);
       setTimeout(() => {
         setSuccessMessage('');
-        navigate(currentUser.role === 'admin' ? '/tables' : '/Profile');
+        navigate(role === 'admin' ? `/Dashboard/ProfileAdmin/${username}` : '/Profile');
       }, 3000);
     } catch (err) {
       if (!err.status) {
