@@ -3,7 +3,7 @@ const BASE_URL = 'http://localhost:3001';
 
 export const getUserProfile = async (username: string) => {
     try {
-      const response = await fetch(`${BASE_URL}/user/profiles/${username}`);
+      const response = await fetch(`${BASE_URL}/user/Otherprofiles/${username}`);
       
       if (response.ok) {
         const data = await response.json();
@@ -222,3 +222,72 @@ export const verifySecurityAnswers = async  (email: string, securityAnswers: { a
     throw new Error('Error verifying security answers');
 }
 }
+/////////////////////////////////////////Education///////////////////////////////
+export const addUserEducation = async (username:any, educationData:any) => {
+  try {
+    const response = await fetch(`${BASE_URL}/user/neweducation/${username}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(educationData),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      return data;
+    } else {
+      console.error('Error adding user education:', response.statusText);
+      throw new Error('Error adding user education');
+    }
+  } catch (error) {
+    console.error('Error adding user education:', error);
+    throw new Error('Error adding user education');
+  }
+};
+//////////////////////////////////////experience
+export const addUserExperience = async (username:any, experienceData:any) => {
+  try {
+    const response = await fetch(`${BASE_URL}/user/newexperience/${username}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(experienceData),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      return data;
+    } else {
+      console.error('Error adding user experience:', response.statusText);
+      throw new Error('Error adding user experience');
+    }
+  } catch (error) {
+    console.error('Error adding user experience:', error);
+    throw new Error('Error adding userexperience');
+  }
+};
+////////////////////////////////project 
+export const addUserproject = async (username:any, projectData:any) => {
+  try {
+    const response = await fetch(`${BASE_URL}/user/newproject/${username}`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(projectData),
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      return data;
+    } else {
+      console.error('Error adding user project:', response.statusText);
+      throw new Error('Error adding user project');
+    }
+  } catch (error) {
+    console.error('Error adding user project:', error);
+    throw new Error('Error adding user project');
+  }
+};

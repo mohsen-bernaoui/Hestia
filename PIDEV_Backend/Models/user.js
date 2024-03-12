@@ -46,7 +46,18 @@ const userSchema = new mongoose.Schema({
         type:String,
         required:false,
     },
-    image:{
+    status:{
+        type:String,
+        enum:['online','offline'],
+        default:'offline',
+    },
+    sexe: {
+        type: String,
+        enum: ['Homme', 'Femme'],
+        default: 'Homme',
+    },
+   
+    coverimage:{
         type:String,
         required:false,
     },
@@ -64,7 +75,7 @@ const userSchema = new mongoose.Schema({
     gender:{
         type:String,
         enum: ['female', 'male','other'],
-        required: true,
+        required: false,
     },
     ProfileStatus:{
         type:String,
@@ -95,6 +106,11 @@ const userSchema = new mongoose.Schema({
     },
     Country: {
         type: String
+    },
+    accountVisibility: {
+        type: String,
+        enum: ['public', 'private'],
+        default: 'public',
     },
     experience:[Experience.schema],
     education:[Education.schema],

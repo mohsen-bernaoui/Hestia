@@ -5,10 +5,15 @@ import DropdownUser from './DropdownUser';
 import LogoIcon from '../../images/logo/logo-icon.svg';
 import DarkModeSwitcher from './DarkModeSwitcher';
 import SearchBar from './seachbar';
+import Logo_PIDEV from '../../images/logo/Logo_PIDEV.png';
+import { useState, useEffect } from 'react';
+
 const Header = (props: {
   sidebarOpen: string | boolean | undefined;
   setSidebarOpen: (arg0: boolean) => void;
 }) => {
+
+
   return (
     <header className="sticky top-0 z-999 flex w-full bg-white drop-shadow-1 dark:bg-boxdark dark:drop-shadow-none">
       <div className="flex flex-grow items-center justify-between px-4 py-4 shadow-2 md:px-6 2xl:px-11">
@@ -58,17 +63,37 @@ const Header = (props: {
 
           <Link className="block flex-shrink-0 lg:hidden" to="/">
             <img src={LogoIcon} alt="Logo" />
-            
+
           </Link>
         </div>
-
-        <SearchBar/>
+        <img src={Logo_PIDEV} className='w-20 h-10' />
+        <SearchBar />
 
         <div className="flex items-center gap-3 2xsm:gap-7">
-          <ul className="flex items-center gap-2 2xsm:gap-4">
+          <ul className="flex items-center gap-3 2xsm:gap-4">
             {/* <!-- Dark Mode Toggler --> */}
-            <DarkModeSwitcher />
+
             {/* <!-- Dark Mode Toggler --> */}
+            <li className="relative">
+              <Link
+                to="/home"  // Assurez-vous d'ajuster le chemin vers votre page d'accueil
+                className="relative flex h-8.5 w-8.5 items-center justify-center rounded-full border-[0.5px] border-stroke bg-gray hover:text-primary dark:border-strokedark dark:bg-meta-4 dark:text-white"
+              >
+                <svg
+                  className="fill-current duration-300 ease-in-out"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 18 18"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9 1.54297L1 9.54297L2.41421 10.9572L9 4.37148L15.5858 10.9572L17 9.54297L9 1.54297ZM3 11.5429V16.5429C3 16.768 3.10536 16.9796 3.29289 17.2071C3.48043 17.4346 3.73886 17.5429 4 17.5429H5V12.5429C5 12.2365 5.17555 11.9426 5.46447 11.7573L9 8.77148L12.5355 11.7573C12.8245 11.9426 13 12.2365 13 12.5429V17.5429H14C14.2611 17.5429 14.5196 17.4346 14.7071 17.2071C14.8946 16.9796 15 16.768 15 16.5429V11.5429L9 5.14297L3 11.5429Z"
+                    fill=""
+                  />
+                </svg>
+              </Link>
+            </li>
 
             {/* <!-- Notification Menu Area --> */}
             <DropdownNotification />
@@ -77,11 +102,12 @@ const Header = (props: {
             {/* <!-- Chat Notification Area --> */}
             <DropdownMessage />
             {/* <!-- Chat Notification Area --> */}
-          </ul>
 
-          {/* <!-- User Area --> */}
-          <DropdownUser />
-          {/* <!-- User Area --> */}
+
+            {/* <!-- User Area --> */}
+            <DropdownUser />
+            {/* <!-- User Area --> */}
+          </ul>
         </div>
       </div>
     </header>
