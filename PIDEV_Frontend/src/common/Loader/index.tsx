@@ -1,8 +1,11 @@
 const Loader = () => {
   return (
-    <div className="flex h-screen items-center justify-center bg-white">
-      <div className="h-16 w-16 animate-spin rounded-full border-4 border-solid border-primary border-t-transparent"></div>
-    </div>
+    <div className="flex justify-center items-center h-screen">
+    <div className="animate-spin ease-linear rounded-full w-10 h-10 border-t-2 border-b-2 border-esprit"></div>
+    <div className="animate-spin ease-linear rounded-full w-10 h-10 border-t-2 border-b-2 border-black ml-3"></div>
+    <div className="animate-spin ease-linear rounded-full w-10 h-10 border-t-2 border-b-2 border-espritGray ml-3"></div>
+  </div>
+  
   );
 };
 

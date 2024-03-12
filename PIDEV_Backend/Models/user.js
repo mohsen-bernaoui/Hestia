@@ -17,7 +17,7 @@ const userSchema = new mongoose.Schema({
     },
     birthDate : {
         type: Date,
-        required: true,
+        required: false,
     },
     username: {
         type: String,
@@ -32,7 +32,7 @@ const userSchema = new mongoose.Schema({
     },
     securityAnswers: [{
         type: String,
-        required: true,
+        required: false,
     }],
     password: {
         type: String,
@@ -54,7 +54,6 @@ const userSchema = new mongoose.Schema({
     sexe: {
         type: String,
         enum: ['Homme', 'Femme'],
-        default: 'Homme',
     },
    
     coverimage:{

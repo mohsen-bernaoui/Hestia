@@ -284,7 +284,7 @@ const SignIn: React.FC = () => {
                 <div className="mt-4 text-center">
                   <p>
                     Don’t have any account?{' '}
-                    <Link to="/auth/signup" className=" text-red-900 dark:text-cyan-500">
+                    <Link to="/" className=" text-red-900 dark:text-cyan-500">
                       Sign Up
                     </Link>
                   </p>

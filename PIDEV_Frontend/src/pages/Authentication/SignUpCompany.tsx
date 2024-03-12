@@ -1,10 +1,17 @@
 import React, { ChangeEvent, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import EspritCareer from '../../images/logo/siteLogo.png'
 import DefaultLayoutLogin from '../../layout/DefaultLayoutLogin';
 import { registerUser } from '../api';
-import { countries } from '../Authentication/SignUpFiles/countries';
-import Select from 'react-select';
+import PhoneNumberValidation from './SignUpFiles/PhoneNumber';
+import ReCAPTCHA from "react-google-recaptcha";
+import { GoogleLogin } from '@react-oauth/google';
+import { jwtDecode } from 'jwt-decode';
+import { setCredentials } from '../../ApiSlices/authSlice';
+import { useDispatch } from 'react-redux';
+import axios from 'axios';
+
+
 
 const SignUpCompany: React.FC = () => {
 
@@ -16,11 +23,28 @@ const SignUpCompany: React.FC = () => {
   const [gender, setgender] = useState('')
   const [password, setPassword] = useState('')
   const [RetypePass, setRetypePass] = useState('')
+  const [phoneNumber, setphoneNumber] = useState('')
+  const [phoneNumberValid, setPhoneNumberValid] = useState(true);
   const [error, setError] = useState(false)
   const [showPassword, setShowPassword] = useState(false);
   const [showRetypePass, setShowRetypePass] = useState(false);
-  const [CompanyLink, setCompanyLink] = useState('')
+  const [CompanyLink, setCompanyLink] = useState('');
+  
 
+  ///////////////////////////////////// phonenumber ////////////////////////////////////////////////////////////
+
+  const handlePhoneNumberChange = (value: string, isValid: boolean) => {
+    setphoneNumber(value);
+    setPhoneNumberValid(isValid);
+  };
+  //////////GOOGLE////////////
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const BASE_URL = 'http://localhost:3001';
+
+
+
+  //Eye view password
   const toggleRetypePassVisibility = () => {
     setShowRetypePass(!showRetypePass);
   };
@@ -32,10 +56,22 @@ const SignUpCompany: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (firstName.length === 0 || lastName.length === 0 || userName.length === 0 || email.length === 0 || password.length === 0 || RetypePass.length === 0 ||
-      birthDate.length === 0 || gender.length === 0 || CompanyLink.length === 0) {
+      birthDate.length === 0 || gender.length === 0 || CompanyLink.length === 0 || phoneNumber.length === 0 || !phoneNumberValid) {
       setError(true);
       return;
     }
+    //Terms & Conditions
+    if (!isChecked) { // Vérifier si ReCAPTCHA n'est pas cochée
+      setTermError(true); // Définir l'état de l'erreur de ReCAPTCHA
+      return;
+    }
+
+    //Recaptcha
+    if (!recaptchaChecked) { // Vérifier si ReCAPTCHA n'est pas cochée
+      setRecaptchaError(true); // Définir l'état de l'erreur de ReCAPTCHA
+      return;
+    }
+
     // Création de l'objet userData avec les données du formulaire
     const userData = {
       firstName: firstName,
@@ -46,7 +82,8 @@ const SignUpCompany: React.FC = () => {
       password: password,
       gender: gender,
       CompanyLink: CompanyLink,
-      role: 'professional', // Ajout du rôle "teacher"
+      phoneNumber: phoneNumber,
+      role: 'professional',
 
     };
 
@@ -68,6 +105,7 @@ const SignUpCompany: React.FC = () => {
   };
 
 
+  //Division des 2 formulaires
   const [showFirstForm, setShowFirstForm] = useState(true);
   const [showSecondForm, setShowSecondForm] = useState(false);
 
@@ -82,13 +120,32 @@ const SignUpCompany: React.FC = () => {
   };
 
 
+  //Re-Captcha
+  const [recaptchaError, setRecaptchaError] = useState(false);
+  const [recaptchaChecked, setRecaptchaChecked] = useState<boolean>(false);
+  const onChangeRE = (value: any) => {
+    setRecaptchaChecked(value);
+    setRecaptchaError(false); // Réinitialiser l'état de l'erreur de ReCAPTCHA lorsqu'elle est cochée
+  };
+
+  //Terms & Conditions
+
+  const [isChecked, setIsChecked] = useState(false);
+  const [TermError, setTermError] = useState(false);
+
+  const handleCheckboxChange = () => {
+    setIsChecked(prevState => !prevState);
+    setTermError(false);
+  };
+
+
   return (
     <DefaultLayoutLogin>
-      <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark h-[800px] w-200">
+      <div className="rounded-sm border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark h-200 w-200">
         <div className="flex flex-wrap items-center">
-          <div className="hidden w-full xl:block xl:w-1/2 mb-50 ">
+          <div className="hidden w-full xl:block xl:w-1/2  ">
             <div className=" py-17.5 px-26 text-center">
-              <Link className="mb-5.5 h-80 w-80" to="/">
+              <Link className="mb-5.5 h-80 w-80" to={''} >
                 <img className="hidden dark:block" src={EspritCareer} alt="Logo" />
                 <img className="dark:hidden" src={EspritCareer} alt="Logo" />
               </Link>
@@ -123,15 +180,11 @@ const SignUpCompany: React.FC = () => {
                         />
 
                         {error && firstName.length <= 0 ? (
-                          <label className="text-red">First Name can't be Empty</label>
+                          <label className="text-esprit">First Name can't be Empty</label>
                         ) : (
-                          firstName.length > 0 && /\s/.test(firstName) ? (
-                            <label className="text-red">You can't have space in your First Name</label>
-                          ) : (
-                            !/^[a-zA-Z]+$/.test(firstName) && firstName.length > 0 ? (
-                              <label className="text-red">Your First Name should have only letters</label>
-                            ) : null
-                          )
+                          firstName.length > 0 && !/^[a-zA-Z\s]+$/.test(firstName) ? (
+                            <label className="text-esprit">Your First Name should have only letters</label>
+                          ) : null
                         )}
 
                         <span className="absolute right-4 top-4">
@@ -174,16 +227,14 @@ const SignUpCompany: React.FC = () => {
                         />
 
                         {error && lastName.length <= 0 ? (
-                          <label className="text-red">Last Name can't be Empty</label>
+                          <label className="text-esprit">Last Name can't be Empty</label>
                         ) : (
-                          lastName.length > 0 && /\s/.test(lastName) ? (
-                            <label className="text-red">You can't have space in your Last Name</label>
-                          ) : (
-                            !/^[a-zA-Z]+$/.test(lastName) && lastName.length > 0 ? (
-                              <label className="text-red">Your Last Name should have only letters</label>
-                            ) : null
-                          )
-                        )}
+
+                          !/^[a-zA-Z\s]+$/.test(lastName) && lastName.length > 0 ? (
+                            <label className="text-esprit">Your Last Name should have only letters</label>
+                          ) : null
+                        )
+                        }
 
                         <span className="absolute right-4 top-4">
                           <svg
@@ -225,7 +276,7 @@ const SignUpCompany: React.FC = () => {
                           <option value="other">Other</option>
                         </select>
                         {error && gender.length <= 0 ?
-                          <label className='text-red'>gender can't be Empty</label> : ""
+                          <label className='text-esprit'>gender can't be Empty</label> : ""
                         }
 
                         <span className="absolute right-4 top-4">
@@ -256,7 +307,7 @@ const SignUpCompany: React.FC = () => {
                         />
 
                         {error && userName.length <= 0 && (
-                          <label className="text-red">Company Name can't be Empty</label>
+                          <label className="text-esprit">Company Name can't be Empty</label>
                         )}
 
                         <span className="absolute right-4 top-4">
@@ -298,62 +349,25 @@ const SignUpCompany: React.FC = () => {
                         />
 
                         {error && CompanyLink.length <= 0 ? (
-                          <label className="text-red">Company Page Link can't be Empty</label>
+                          <label className="text-esprit">Company Page Link can't be Empty</label>
                         ) : (
-                          CompanyLink.length > 0 && !CompanyLink.startsWith("http://localhost:") ? (
-                            <label className="text-red">Company Page Link must start with 'http://localhost:'</label>
+                          CompanyLink.length > 0 && !CompanyLink.startsWith("http://") && !CompanyLink.startsWith("https://") ? (
+                            <label className="text-esprit">Company Page Link must start with 'http://' or 'https://'</label>
                           ) : null
                         )}
 
                       </div>
                     </div>
-                  </div>
-                  <button onClick={handleShowSecondForm} className='ml-[500px] relative inline-flex items-center justify-start py-3 pl-[50px] pr-12 overflow-hidden font-semibold shadow text-esprit transition-all duration-150 ease-in-out rounded hover:pl-10 hover:pr-6 bg-gray-50 dark:bg-gray-700 dark:text-white dark:hover:text-gray-200 dark:shadow-none group pl-[500px]'>
-                    <span className="absolute bottom-0 left-0 w-full h-1 transition-all duration-150 ease-in-out bg-esprit group-hover:h-full"></span>
-                    <span className="absolute right-0 pr-4 duration-200 ease-out group-hover:translate-x-12">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" className="w-5 h-5 text-green-400">
-                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
-                      </svg>
-                    </span>
-                    <span className="absolute left-0 pl-2.5 -translate-x-12 group-hover:translate-x-0 ease-out duration-200">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" className="w-5 h-5 text-green-400">
-                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
-                      </svg>
-                    </span>
-                    <span className="relative w-full text-left transition-colors duration-200 ease-in-out group-hover:text-white dark:group-hover:text-gray-200">Next</span>
-                  </button>
-
-                </form>
-              )}
-
-              {/* /////////////////////////////////////////////////////////////////////    Formulaire 2    //////////////////////////////////////////////////////////////////////// */}
-
-
-              {showSecondForm && (
-                <form className='form2' onSubmit={handleShowSecondForm}>
-                  <div className="grid grid-cols-2 gap-0 ">
-
-
-
                     {/* ******************************************************************************************************************************** */}
 
-                    <div className="mb-4 mr-4 ml-4">
-                      <label className="mb-2.5 block font-medium text-black dark:text-white">
-                        Country
-                      </label>
 
-                      <Select
-                        options={countries.map((country) => ({
-                          value: country.label,
-                          label: (
-                            <div style={{ display: 'flex', alignItems: 'center' }}>
-                              {country.flag && <img src={country.flag} alt={country.label} style={{ width: '20px', marginRight: '10px' }} />}
-                              <div>{country.label}</div>
-                            </div>
-                          ),
-                        }))}
-                      />
+                    <div className='mt-3 mr-4 ml-4'>
+                      <PhoneNumberValidation onChange={handlePhoneNumberChange} />
+                      {error && phoneNumber.length <= 0 ?
+                          <label className='text-esprit'>Phone Number can't be Empty</label> : ""
+                        }
                     </div>
+
 
                     {/* ****************************************************************************************************************** */}
 
@@ -369,7 +383,7 @@ const SignUpCompany: React.FC = () => {
                           className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                         />
                         {error && birthDate.length <= 0 ?
-                          <label className='text-red'>Date of Creation can't be Empty</label> : ""
+                          <label className='text-esprit'>Date of Creation can't be Empty</label> : ""
                         }
 
                         <span className="absolute right-4 top-4">
@@ -385,7 +399,6 @@ const SignUpCompany: React.FC = () => {
                         </span>
                       </div>
                     </div>
-
                     {/* ******************************************************************************************************************************* */}
 
                     <div className="mb-4 mr-4 ml-4">
@@ -401,10 +414,10 @@ const SignUpCompany: React.FC = () => {
                         />
 
                         {error && email.length <= 0 ? (
-                          <label className='text-red'>Email can't be Empty</label>
+                          <label className='text-esprit'>Email can't be Empty</label>
                         ) : (
                           email.length > 0 && !/^\S+@\S+\.\S+$/.test(email) ? (
-                            <label className='text-red'>Email is invalid</label>
+                            <label className='text-esprit'>Email is invalid</label>
                           ) : null
                         )}
 
@@ -428,6 +441,34 @@ const SignUpCompany: React.FC = () => {
                         </span>
                       </div>
                     </div>
+                    {/* ******************************************************************************************************************************** */}
+                  </div>
+                  <button onClick={handleShowSecondForm} className='ml-auto relative inline-flex items-center justify-start py-3 pl-[20px] pr-12 overflow-hidden font-semibold shadow text-esprit transition-all duration-150 ease-in-out rounded hover:pl-10 hover:pr-6 bg-gray-50 dark:bg-gray-700 dark:text-white dark:hover:text-gray-200 dark:shadow-none group'>
+                    <span className="absolute bottom-0 left-0 w-full h-1 transition-all duration-150 ease-in-out bg-esprit group-hover:h-full"></span>
+                    <span className="absolute right-0 pr-4 duration-200 ease-out group-hover:translate-x-12">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" className="w-5 h-5 text-esprit">
+                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"></path>
+                      </svg>
+                    </span>
+                    <span className="absolute left-0 pl-2.5 -translate-x-12 group-hover:translate-x-0 ease-out duration-200">
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" className="w-5 h-5 text-esprit">
+                        <path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"></path>
+                      </svg>
+                    </span>
+                    <span className="relative w-full text-left transition-colors duration-200 ease-in-out group-hover:text-white dark:group-hover:text-gray-200">Next</span>
+                  </button>
+
+
+                </form>
+              )}
+
+              {/* /////////////////////////////////////////////////////////////////////    Formulaire 2    //////////////////////////////////////////////////////////////////////// */}
+
+
+              {showSecondForm && (
+                <form className='form2' onSubmit={handleShowSecondForm}>
+                  <div className="grid grid-cols-2 gap-0 ">
+
 
                     {/* ******************************************************************************************************************************* */}
 
@@ -444,17 +485,17 @@ const SignUpCompany: React.FC = () => {
                         />
                         {/* Message pour la taille du mot de passe */}
                         {password.length > 0 && password.length < 8 ? (
-                          <label className='text-red'>Password must be at least 8 characters long</label>
+                          <label className='text-esprit'>Password must be at least 8 characters long</label>
                         ) : null}
 
                         {/* Message pour la composition du mot de passe */}
                         {password.length >= 8 && !/(?=.*[A-Z])(?=.*\d)/.test(password) ? (
-                          <label className='text-red'>Password must contain at least one uppercase letter and one digit</label>
+                          <label className='text-esprit'>Password must contain at least one uppercase letter and one digit</label>
                         ) : null}
 
                         {/* Message pour le champ vide */}
                         {error && password.length <= 0 ? (
-                          <label className='text-red'>Password can't be Empty</label>
+                          <label className='text-esprit'>Password can't be Empty</label>
                         ) : null}
                         {/* Bouton pour basculer la visibilité du mot de passe */}
                         <button
@@ -500,6 +541,7 @@ const SignUpCompany: React.FC = () => {
                       </div>
                     </div>
 
+
                     {/* ******************************************************************************************************************************* */}
 
                     <div className="mb-6 mr-4 ml-4">
@@ -514,13 +556,13 @@ const SignUpCompany: React.FC = () => {
                           className="w-full rounded-lg border border-stroke bg-transparent py-4 pl-6 pr-10 text-black outline-none focus:border-green focus-visible:shadow-none dark:border-form-strokedark dark:bg-form-input dark:text-white dark:focus:border-primary"
                         />
                         {/* Message pour la vérification de la correspondance des mots de passe */}
-                        {error && RetypePass.length > 0 && password !== RetypePass ? (
-                          <label className='text-red'>Passwords do not match</label>
+                        {error && password !== RetypePass && RetypePass.length >= 0 ? (
+                          <label className='text-esprit'>Passwords do not match</label>
                         ) : null}
 
                         {/* Message pour le champ vide */}
                         {error && RetypePass.length <= 0 ? (
-                          <label className='text-red'>Password can't be Empty</label>
+                          <label className='text-esprit'>Password can't be Empty</label>
                         ) : null}
 
                         {/* Bouton pour basculer la visibilité du mot de passe */}
@@ -551,12 +593,49 @@ const SignUpCompany: React.FC = () => {
                       </div>
                     </div>
 
-
                   </div>
-
+                  {/* ***********************************************Terms & Conditions******************************************************************************** */}
+                  <div className=" mr-4 ml-4 mb-6">
+                    <label className="flex items-center checkbox-label ">
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={handleCheckboxChange}
+                        className="h-4 w-4 mr-1"
+                      />
+                      <span className="checkmark"></span>
+                      <span className="checkbox-text block font-medium text-black dark:text-white">Terms and Conditions</span>
+                    </label>
+                    {TermError && isChecked == false ? (
+                      <label className='text-esprit'>Please accept the Terms and Conditions</label>
+                    ) : null}
+                    {isChecked && (
+                      <div className="modal">
+                        <div className="modal-content">
+                          <span className="close" onClick={() => setIsChecked(false)}></span>
+                          <p className='pr-70 pl-2'>
+                            By checking this box, you agree to all our terms and conditions. For further details, please access our conditions through the footer.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  {/* ******************************************************* RECAPTCHA*********************************************************************** */}
+                  <div className=" mr-4 ml-4">
+                    <div>
+                    <ReCAPTCHA
+                      className='mb-1'
+                      sitekey="REMOVED"
+                      onChange={onChangeRE}
+                    />
+                    </div>
+                    {recaptchaError && recaptchaChecked == false ? (
+                      <label className='text-esprit'>Please check the ReCaptcha Box</label>
+                    ) : null}
+                  </div>
                   {/* ********************************************************************************************************************************* */}
 
-                  <button onClick={handleShowFirstForm} className=' ml-4 relative inline-flex items-center justify-start py-3 pl-12 pr-4 overflow-hidden font-semibold shadow text-esprit transition-all duration-150 ease-in-out rounded hover:pr-10 hover:pl-6 bg-gray-50 dark:bg-gray-700 dark:text-white dark:hover:text-gray-200 dark:shadow-none group'>
+                  <button onClick={handleShowFirstForm} className=' ml-4  relative inline-flex items-center justify-start py-3 pl-12 pr-4 overflow-hidden font-semibold shadow text-esprit transition-all duration-150 ease-in-out rounded hover:pr-10 hover:pl-6 bg-gray-50 dark:bg-gray-700 dark:text-white dark:hover:text-gray-200 dark:shadow-none group'>
                     <span className="absolute bottom-0 right-0 w-full h-1 transition-all duration-150 ease-in-out bg-esprit group-hover:h-full"></span>
                     <span className="absolute left-0 pl-4 duration-200 ease-out group-hover:-translate-x-12">
                       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" fill="none" className="w-5 h-5 text-esprit">
@@ -570,51 +649,49 @@ const SignUpCompany: React.FC = () => {
 
                   {/* ********************************************************************************************************************************* */}
 
+
                   <div className="mb-5 mt-5">
                     <button
                       onClick={(e) => handleSubmit(e)}
+
                       type="submit"
                       className="w-full cursor-pointer rounded-lg border border-esprit bg-esprit p-4 text-white transition hover:bg-opacity-90">
                       Create account
                     </button>
                   </div>
+                  {/* **********************************************Sign Up with other acounts********************************************** */}
+                  <div className='mb-5 mt-5'>
 
-                  <button className="flex w-full items-center justify-center gap-3.5 rounded-lg border border-stroke bg-gray p-4 hover:bg-opacity-50 dark:border-strokedark dark:bg-meta-4 dark:hover:bg-opacity-50">
-                    <span>
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
-                        fill="none"
+                    {/* <!-- Google --> */}
+                    <GoogleLogin
+                      locale="english"
+                      theme="outline"
+                      size="large"
+                      logo_alignment="center"
+                      onSuccess={credentialResponse => {
+                        console.log(credentialResponse)
+                        var cred = jwtDecode(credentialResponse.credential);
+                        axios.post(`${BASE_URL}/auth/google/callback/company`, {
+                          email: cred.email,
+                          firstName: cred.family_name,
+                          lastName: cred.given_name,
 
-                      >
-                        <g clipPath="url(#clip0_191_13499)">
-                          <path
-                            d="M19.999 10.2217C20.0111 9.53428 19.9387 8.84788 19.7834 8.17737H10.2031V11.8884H15.8266C15.7201 12.5391 15.4804 13.162 15.1219 13.7195C14.7634 14.2771 14.2935 14.7578 13.7405 15.1328L13.7209 15.2571L16.7502 17.5568L16.96 17.5774C18.8873 15.8329 19.9986 13.2661 19.9986 10.2217"
-                            fill="#4285F4"
-                          />
-                          <path
-                            d="M10.2055 19.9999C12.9605 19.9999 15.2734 19.111 16.9629 17.5777L13.7429 15.1331C12.8813 15.7221 11.7248 16.1333 10.2055 16.1333C8.91513 16.1259 7.65991 15.7205 6.61791 14.9745C5.57592 14.2286 4.80007 13.1801 4.40044 11.9777L4.28085 11.9877L1.13101 14.3765L1.08984 14.4887C1.93817 16.1456 3.24007 17.5386 4.84997 18.5118C6.45987 19.4851 8.31429 20.0004 10.2059 19.9999"
-                            fill="#34A853"
-                          />
-                          <path
-                            d="M4.39899 11.9777C4.1758 11.3411 4.06063 10.673 4.05807 9.99996C4.06218 9.32799 4.1731 8.66075 4.38684 8.02225L4.38115 7.88968L1.19269 5.4624L1.0884 5.51101C0.372763 6.90343 0 8.4408 0 9.99987C0 11.5589 0.372763 13.0963 1.0884 14.4887L4.39899 11.9777Z"
-                            fill="#FBBC05"
-                          />
-                          <path
-                            d="M10.2059 3.86663C11.668 3.84438 13.0822 4.37803 14.1515 5.35558L17.0313 2.59996C15.1843 0.901848 12.7383 -0.0298855 10.2059 -3.6784e-05C8.31431 -0.000477834 6.4599 0.514732 4.85001 1.48798C3.24011 2.46124 1.9382 3.85416 1.08984 5.51101L4.38946 8.02225C4.79303 6.82005 5.57145 5.77231 6.61498 5.02675C7.65851 4.28118 8.9145 3.87541 10.2059 3.86663Z"
-                            fill="#EB4335"
-                          />
-                        </g>
-                        <defs>
-                          <clipPath id="clip0_191_13499">
-                            <rect width="20" height="20" fill="white" />
-                          </clipPath>
-                        </defs>
-                      </svg>
-                    </span>
-                    Sign up with Google
-                  </button>
+                        }).then(res => {
+                          console.log(res)
+                          dispatch(setCredentials({ accessToken: res.data.accessToken, username: res.data.username, role: res.data.role }));
+                          navigate(res.data.role === 'admin' ? '/tables' : '/Profile');
+                        })
+                          .catch(error => console.log(error))
+                      }}
+                      onError={() => {
+                        console.log('Login Failed');
+                      }}
+
+
+                    />
+                  </div>
+                  {/* **********************************************End Sign Up with other acounts********************************************** */}
+
 
                 </form>
               )}
@@ -622,7 +699,7 @@ const SignUpCompany: React.FC = () => {
               <div className="text-center mt-2">
                 <p>
                   Already have an account?{' '}
-                  <Link to="/auth/signin" className="text-primary">
+                  <Link to="/auth/signin" className="text-esprit">
                     Sign in
                   </Link>
                 </p>

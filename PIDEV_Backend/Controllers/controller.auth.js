@@ -8,12 +8,12 @@ const asyncHandler = require("../Config/asyncHandler");
 const transporter = nodemailer.createTransport({
     host: "smtp-mail.outlook.com", // hostname
     secureConnection: false, // TLS requires secureConnection to be false
-    port: 587, 
+    port: 587,
     auth: {
         user: process.env.MAILTRAP_Username,
         pass: process.env.MAILTRAP_Password,
-    },tls: {
-        ciphers:'SSLv3'
+    }, tls: {
+        ciphers: 'SSLv3'
     }
 });
 
@@ -30,7 +30,9 @@ const loginUser = async (req, res, next) => {
                 return res.status(401).json({ error: 'Invalid email or password' });
             }
 
-
+            // // Clear login attempts upon successful login
+            //  user.loginAttempts = [];
+            //  await user.save();
 
             req.login(user, { session: false }, async (error) => {
                 if (error) {
@@ -129,11 +131,11 @@ const emailVerif = async (req, res) => {
     const { email } = req.body;
     try {
         const user = await User.findOne({
-        $or: [
-            { email: email }, // Check if email matches
-            { recoveryEmail: email } // Check if recoveryEmail matches
-        ]
-    });
+            $or: [
+                { email: email }, // Check if email matches
+                { recoveryEmail: email } // Check if recoveryEmail matches
+            ]
+        });
         if (!user) {
             return res.status(404).json({ error: 'User not found' });
         }
@@ -323,7 +325,7 @@ const updatePassword = async (req, res) => {
             await user.save();
 
             res.json({ message: 'Password updated successfully' });
-        }const mailOptions = {
+        } const mailOptions = {
             from: 'REDACTED',
             to: user.email,
             subject: 'Password Update',
@@ -402,7 +404,7 @@ const addRecoveryMail = async (req, res) => {
         const existingUser = await User.findOne({
             $or: [{ email: recoveryEmail }, { recoveryEmail: recoveryEmail }]
         });
-        
+
         if (existingUser && existingUser._id.toString() !== _id) {
             // The recovery email is already in use for another account
             // You may prompt the user for confirmation here
@@ -574,11 +576,12 @@ const SecurityQuestion = async (req, res) => {
         await user.save();
 
         res.json({ status: 'Success', message: 'Security answers added successfully' });
-        try {const mailOptions = {
-            from: 'REDACTED',
-            to: user.email,
-            subject: 'Security Question Update',
-            html: `
+        try {
+            const mailOptions = {
+                from: 'REDACTED',
+                to: user.email,
+                subject: 'Security Question Update',
+                html: `
         <html>
         <head>
             <style>
@@ -630,21 +633,23 @@ const SecurityQuestion = async (req, res) => {
         </body>
         </html>
     `,
-        };
+            };
 
-        transporter.sendMail(mailOptions, function (error, info) {
-            if (error) {
-                console.error('Error sending email:', error);
-                return res.status(500).json({ error: 'Internal Server Error' });
-            } else {
-                return res.json({ status: 'Success', message: 'Reset password link sent successfully' });
-            }
-        });}
+            transporter.sendMail(mailOptions, function (error, info) {
+                if (error) {
+                    console.error('Error sending email:', error);
+                    return res.status(500).json({ error: 'Internal Server Error' });
+                } else {
+                    return res.json({ status: 'Success', message: 'Reset password link sent successfully' });
+                }
+            });
+        }
         catch (error) {
-        console.error('Error adding security answers:', error);
-        res.status(500).json({ error: 'Internal Server Error' });
-        }}
-     catch (error) {
+            console.error('Error adding security answers:', error);
+            res.status(500).json({ error: 'Internal Server Error' });
+        }
+    }
+    catch (error) {
         console.error('Error adding security answers:', error);
         res.status(500).json({ error: 'Internal Server Error' });
     }
@@ -745,7 +750,7 @@ const verifySecurityQuestion = async (req, res) => {
         console.error('Error verifying user and sending email:', error);
         return res.status(500).json({ error: 'Internal Server Error' });
     }
-};const receiveMail = async (req, res) => {
+}; const receiveMail = async (req, res) => {
     const { name, email, content, sendCopy } = req.body;
     const mailOptions = {
         from: 'REDACTED',
@@ -818,7 +823,141 @@ const verifySecurityQuestion = async (req, res) => {
         }
     });
 };
-    
+
+////////////////////////////////////////////////Sign Up With Google///////////////////////////////////////////////////
+
+const callBackFromGoogleCompany = async (req, res) => {
+    try {
+        const randomTwoDigitNumber = Math.floor(10 + Math.random() * 90);
+        const { email, firstName, lastName} = req.body;
+
+        const user = await User.findOne({ email });
+        if (user) {
+            const accessToken = generateAccessToken(user);
+            const refreshToken = generateRefreshToken(user);
+            res.cookie('jwt', refreshToken, {
+                httpOnly: true,
+                secure: true,
+                sameSite: 'none',
+                maxAge: 60 * 60 * 1000
+            });
+            res.status(200).json({ accessToken, refreshToken ,role:user.role,username:user.username});
+        } else {
+            const hashedPassword = await bcrypt.hash(firstName+email, 10);
+            const newUser = new User({
+                firstName,
+                lastName,
+                email,
+                password: hashedPassword,
+                username: firstName+lastName+randomTwoDigitNumber,
+            });
+            await newUser.save();
+
+            const accessToken = generateAccessToken(newUser);
+            const refreshToken = generateRefreshToken(newUser);
+            res.cookie('jwt', refreshToken, {
+                httpOnly: true,
+                secure: true,
+                sameSite: 'none',
+                maxAge: 60 * 60 * 1000
+            });
+            res.status(200).json({ accessToken, refreshToken ,role:"professional",username:firstName+lastName});
+        }
+    } catch (error) {
+        console.error('Error in callBackFromGoogle:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+}; 
+
+
+const callBackFromGoogleTeacher = async (req, res) => {
+    try {
+        const randomTwoDigitNumber = Math.floor(10 + Math.random() * 90);
+        const { email, firstName, lastName} = req.body;
+
+        const user = await User.findOne({ email });
+        if (user) {
+            const accessToken = generateAccessToken(user);
+            const refreshToken = generateRefreshToken(user);
+            res.cookie('jwt', refreshToken, {
+                httpOnly: true,
+                secure: true,
+                sameSite: 'none',
+                maxAge: 60 * 60 * 1000
+            });
+            res.status(200).json({ accessToken, refreshToken ,role:user.role,username:user.username});
+        } else {
+            const hashedPassword = await bcrypt.hash(firstName+email, 10);
+            const newUser = new User({
+                firstName,
+                lastName,
+                email,
+                password: hashedPassword,
+                username: firstName+lastName+randomTwoDigitNumber,
+            });
+            await newUser.save();
+
+            const accessToken = generateAccessToken(newUser);
+            const refreshToken = generateRefreshToken(newUser);
+            res.cookie('jwt', refreshToken, {
+                httpOnly: true,
+                secure: true,
+                sameSite: 'none',
+                maxAge: 60 * 60 * 1000
+            });
+            res.status(200).json({ accessToken, refreshToken ,role:"teacher",username:firstName+lastName});
+        }
+    } catch (error) {
+        console.error('Error in callBackFromGoogle:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+};
+
+const callBackFromGoogleStudent = async (req, res) => {
+    try {
+        const randomTwoDigitNumber = Math.floor(10 + Math.random() * 90);
+        const { email, firstName, lastName} = req.body;
+
+        const user = await User.findOne({ email });
+        if (user) {
+            const accessToken = generateAccessToken(user);
+            const refreshToken = generateRefreshToken(user);
+            res.cookie('jwt', refreshToken, {
+                httpOnly: true,
+                secure: true,
+                sameSite: 'none',
+                maxAge: 60 * 60 * 1000
+            });
+            res.status(200).json({ accessToken, refreshToken ,role:user.role,username:user.username});
+        } else {
+            const hashedPassword = await bcrypt.hash(firstName+email, 10);
+            const newUser = new User({
+                firstName,
+                lastName,
+                email,
+                password: hashedPassword,
+                username: firstName+lastName+randomTwoDigitNumber,
+            });
+            await newUser.save();
+
+            const accessToken = generateAccessToken(newUser);
+            const refreshToken = generateRefreshToken(newUser);
+            res.cookie('jwt', refreshToken, {
+                httpOnly: true,
+                secure: true,
+                sameSite: 'none',
+                maxAge: 60 * 60 * 1000
+            });
+            res.status(200).json({ accessToken, refreshToken ,role:"jobSeeker",username:firstName+lastName});
+        }
+    } catch (error) {
+        console.error('Error in callBackFromGoogle:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+};
+
+
+
 
 module.exports = {
     loginUser,
@@ -833,4 +972,7 @@ module.exports = {
     SecurityQuestion,
     verifySecurityQuestion,
     receiveMail,
+    callBackFromGoogleCompany,
+    callBackFromGoogleTeacher,
+    callBackFromGoogleStudent,
 };

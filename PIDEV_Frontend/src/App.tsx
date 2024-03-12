@@ -289,15 +289,6 @@ function App() {
           }
         />
         <Route
-          path="/auth/signUp"
-          element={
-            <>
-              <PageTitle title="Choose | TailAdmin - Tailwind CSS Admin Dashboard Template" />
-              <ChoiceOne />
-            </>
-          }
-        />
-        <Route
         path='/pages/settings'
         element={
           <>
