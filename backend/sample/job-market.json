@@ -1,0 +1,1032 @@
+[
+ {
+  "jobTitle": "Backend Developer",
+  "company": "Northwind Labs",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-01",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Contract",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "DevOps Engineer",
+  "company": "Atlas Software",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-02",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Spring Boot",
+   "MongoDB"
+  ]
+ },
+ {
+  "jobTitle": "Mobile Developer",
+  "company": "Sahara Analytics",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-03",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Angular",
+   "Python"
+  ]
+ },
+ {
+  "jobTitle": "Full Stack Developer",
+  "company": "Olive Digital",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-04",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "QA Engineer",
+  "company": "Carthage Data",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-05",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Node.js",
+   "Kubernetes",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Frontend Developer",
+  "company": "Medina Cloud",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-06",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "MongoDB",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "Data Analyst",
+  "company": "Harbor Systems",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-07",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "PostgreSQL",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "Backend Developer",
+  "company": "Northwind Labs",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-08",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Docker",
+   "TypeScript",
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "DevOps Engineer",
+  "company": "Atlas Software",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-09",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Kubernetes",
+   "Node.js",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Mobile Developer",
+  "company": "Sahara Analytics",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-10",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Contract",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Git",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "Full Stack Developer",
+  "company": "Olive Digital",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-11",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Python",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "QA Engineer",
+  "company": "Carthage Data",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-12",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "TypeScript",
+   "Docker",
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Frontend Developer",
+  "company": "Medina Cloud",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-13",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Data Analyst",
+  "company": "Harbor Systems",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-14",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Spring Boot",
+   "MongoDB"
+  ]
+ },
+ {
+  "jobTitle": "Backend Developer",
+  "company": "Northwind Labs",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-15",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Angular",
+   "Python"
+  ]
+ },
+ {
+  "jobTitle": "DevOps Engineer",
+  "company": "Atlas Software",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-16",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Mobile Developer",
+  "company": "Sahara Analytics",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-17",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Node.js",
+   "Kubernetes",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Full Stack Developer",
+  "company": "Olive Digital",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-18",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "MongoDB",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "QA Engineer",
+  "company": "Carthage Data",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-19",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Contract",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "PostgreSQL",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "Frontend Developer",
+  "company": "Medina Cloud",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-20",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Docker",
+   "TypeScript",
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Data Analyst",
+  "company": "Harbor Systems",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-21",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Kubernetes",
+   "Node.js",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Backend Developer",
+  "company": "Northwind Labs",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-22",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Git",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "DevOps Engineer",
+  "company": "Atlas Software",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-23",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Python",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "Mobile Developer",
+  "company": "Sahara Analytics",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-24",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "TypeScript",
+   "Docker",
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Full Stack Developer",
+  "company": "Olive Digital",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-25",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "QA Engineer",
+  "company": "Carthage Data",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-26",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Spring Boot",
+   "MongoDB"
+  ]
+ },
+ {
+  "jobTitle": "Frontend Developer",
+  "company": "Medina Cloud",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-27",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Angular",
+   "Python"
+  ]
+ },
+ {
+  "jobTitle": "Data Analyst",
+  "company": "Harbor Systems",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-28",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Contract",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Backend Developer",
+  "company": "Northwind Labs",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-01",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Node.js",
+   "Kubernetes",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "DevOps Engineer",
+  "company": "Atlas Software",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-02",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "MongoDB",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "Mobile Developer",
+  "company": "Sahara Analytics",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-03",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "PostgreSQL",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "Full Stack Developer",
+  "company": "Olive Digital",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-04",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Docker",
+   "TypeScript",
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "QA Engineer",
+  "company": "Carthage Data",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-05",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Kubernetes",
+   "Node.js",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Frontend Developer",
+  "company": "Medina Cloud",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-06",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Git",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "Data Analyst",
+  "company": "Harbor Systems",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-07",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Python",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "Backend Developer",
+  "company": "Northwind Labs",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-08",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "TypeScript",
+   "Docker",
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "DevOps Engineer",
+  "company": "Atlas Software",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-09",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Contract",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Mobile Developer",
+  "company": "Sahara Analytics",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-10",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Spring Boot",
+   "MongoDB"
+  ]
+ },
+ {
+  "jobTitle": "Full Stack Developer",
+  "company": "Olive Digital",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-11",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Angular",
+   "Python"
+  ]
+ },
+ {
+  "jobTitle": "QA Engineer",
+  "company": "Carthage Data",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-12",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Frontend Developer",
+  "company": "Medina Cloud",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-13",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Node.js",
+   "Kubernetes",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Data Analyst",
+  "company": "Harbor Systems",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-14",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "MongoDB",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "Backend Developer",
+  "company": "Northwind Labs",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-15",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "PostgreSQL",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "DevOps Engineer",
+  "company": "Atlas Software",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-16",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Docker",
+   "TypeScript",
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Mobile Developer",
+  "company": "Sahara Analytics",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-17",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Kubernetes",
+   "Node.js",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Full Stack Developer",
+  "company": "Olive Digital",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-18",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Contract",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Git",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "QA Engineer",
+  "company": "Carthage Data",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-19",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Python",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "Frontend Developer",
+  "company": "Medina Cloud",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-20",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "TypeScript",
+   "Docker",
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Data Analyst",
+  "company": "Harbor Systems",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-21",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "Backend Developer",
+  "company": "Northwind Labs",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-22",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Spring Boot",
+   "MongoDB"
+  ]
+ },
+ {
+  "jobTitle": "DevOps Engineer",
+  "company": "Atlas Software",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-23",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Angular",
+   "Python"
+  ]
+ },
+ {
+  "jobTitle": "Mobile Developer",
+  "company": "Sahara Analytics",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-24",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Full Stack Developer",
+  "company": "Olive Digital",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-25",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Node.js",
+   "Kubernetes",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "QA Engineer",
+  "company": "Carthage Data",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-26",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "MongoDB",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "Frontend Developer",
+  "company": "Medina Cloud",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-27",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Contract",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "PostgreSQL",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "Data Analyst",
+  "company": "Harbor Systems",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-28",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Part-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Docker",
+   "TypeScript",
+   "React"
+  ]
+ },
+ {
+  "jobTitle": "Backend Developer",
+  "company": "Northwind Labs",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-01",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Kubernetes",
+   "Node.js",
+   "Java"
+  ]
+ },
+ {
+  "jobTitle": "DevOps Engineer",
+  "company": "Atlas Software",
+  "location": "Sfax",
+  "salary": "",
+  "postedDate": "2026-11-02",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Internship",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Git",
+   "Spring Boot"
+  ]
+ },
+ {
+  "jobTitle": "Mobile Developer",
+  "company": "Sahara Analytics",
+  "location": "Sousse",
+  "salary": "",
+  "postedDate": "2026-11-03",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Entry level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "Python",
+   "Angular"
+  ]
+ },
+ {
+  "jobTitle": "Full Stack Developer",
+  "company": "Olive Digital",
+  "location": "Tunis",
+  "salary": "",
+  "postedDate": "2026-11-04",
+  "link": "",
+  "img": "",
+  "seniorityLevel": "Mid-Senior level",
+  "employmentType": "Full-time",
+  "jobFunction": "Engineering",
+  "industries": "Software Development",
+  "skills": [
+   "TypeScript",
+   "Docker",
+   "React"
+  ]
+ }
+]
