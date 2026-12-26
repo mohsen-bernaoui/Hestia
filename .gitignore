@@ -1,11 +1,7 @@
-# Ignore node_modules in the root
 node_modules/
-
-# Ignore node_modules in PIDEV_Backend
-PIDEV_Backend/node_modules/
-PIDEV_Backend/logs/
-PIDEV_Backend/.env/
-PIDEV_Backend/package-lock.json/
-# Ignore node_modules in PIDEV_Frontend
-PIDEV_Frontend/node_modules/
-PIDEV_Frontend/package-lock.json/
+dist/
+coverage/
+.env
+*.log
+backend/uploads/
+backend/Data/
