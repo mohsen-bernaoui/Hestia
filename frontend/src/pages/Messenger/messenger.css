@@ -1,0 +1,177 @@
+.messenger{
+    height: calc(100vh - 70px);
+    display : flex;
+    background-color: white;
+    border-radius: 5px;
+}
+
+.chatMenu{
+    flex: 4;
+    max-height: auto; /* Hauteur maximale de 80% de la hauteur de la fenêtre */
+    overflow-y: auto; /* Activation du défilement vertical si nécessaire */
+}
+.chatMenuInput{
+    width: 90%;
+    padding: 10px ;
+    border: none;
+    border-bottom: 1px solid gray;
+}
+
+.chatBox{
+    flex: 5.5;
+}
+.chatBoxWrapper{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    height: 85%;
+}
+.chatBoxTop {
+    height: auto;
+    max-height: 450px;
+    overflow-y: scroll;
+    padding-right: 20px;
+    
+}
+
+.chatBoxBottom{
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+}
+.chatMessageInput{
+    width: 80%;
+    height: 90px;
+    padding: 10px;
+}
+.chatSubmitButton{
+    width: 70px;
+    height: 40px;
+    border: none;
+    border-radius: 20px;
+    background-color: #C62828;
+    color: white;
+    cursor: pointer;
+}
+
+.chatOnline{
+    flex: 5.5;
+}
+
+.chatMenuWrapper, .chatBoxWrapper, .chatOnlineWrapper{
+    padding: 10px;
+}
+
+.noConversationText {
+    position: absolute;
+    top: 50%; /* Positionnez-le au milieu de l'écran */
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centrez-le horizontalement et verticalement */
+    font-size: 3vw; /* Taille de police relative à la largeur de la fenêtre */
+    color: gray;
+    cursor: default;
+    line-height: 1.5;
+    text-align: center; /* Centrer le texte */
+  }
+
+.input-emoji {
+    width: 500px;
+    margin-bottom: auto;
+}
+.container {
+    
+  }
+  
+.otherUserImage{
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 30px;
+}
+.otheruser{
+    display: flex;
+    align-items: center;
+    padding: 10px;
+}
+.otherUsername{
+    color: white;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 20px;
+}
+.navbarChat{
+    background-color: #C62828 ;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px black;
+    align-items: center;
+    margin-bottom: 5px;
+}
+.moreInfo{
+    cursor: pointer;
+}
+
+.modalUserImg{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border-color: #000;
+    border-width: 2px;
+    object-fit: cover;
+    margin-right: 10px;
+}
+.modalInfo{
+    border-width: 2px;
+    border-color: #000;
+}
+
+/* Ajoutez les classes de taille d'écran Tailwind CSS pour rendre le composant réactif */
+@media (max-width: 768px) {
+    .messenger {
+      flex-direction: column; /* Affichage en colonne sur les petits écrans */
+      height: auto; /* Hauteur automatique */
+    }
+    .chatMenu,
+    .chatBox,
+    .chatOnline {
+      flex: 1; /* Répartir l'espace de manière égale sur les petits écrans */
+    }
+    .noConversationText {
+        font-size: 4vw; /* Taille de police relative à la largeur de la fenêtre */
+      }
+  }
+  
+  /* Ajustez les styles en fonction des changements de taille d'écran */
+  @media (max-width: 640px) {
+    .input-emoji {
+      width: 100%; /* Ajustez la largeur de l'entrée emoji sur les petits écrans */
+    }
+    
+    .noConversationText {
+        font-size: 2vw; /* Taille de police relative à la largeur de la fenêtre */
+      }
+  }
+  @media (min-width: 640px) and (max-width: 768px) {
+    /* Ajoutez vos styles ici pour les écrans ayant une largeur entre 640px et 768px */
+    .noConversationText {
+      font-size: 2vw; /* Taille de police relative à la largeur de la fenêtre */
+    }
+  }
+
+    /* Ajustez les styles en fonction des changements de taille d'écran */
+    @media (max-width: 640px) {
+        .input-emoji {
+          width: 100%; /* Ajustez la largeur de l'entrée emoji sur les petits écrans */
+        }
+        .noConversationText {
+            font-size: 2vw; /* Taille de police relative à la largeur de la fenêtre */
+          }
+      }
+      @media (max-width: 480px) {
+        /* Ajoutez vos styles ici pour les écrans ayant une largeur maximale de 480px */
+        .noConversationText {
+          font-size: 1.5vw; /* Taille de police relative à la largeur de la fenêtre */
+        }
+      }

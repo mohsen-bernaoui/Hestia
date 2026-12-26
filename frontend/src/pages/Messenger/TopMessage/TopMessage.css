@@ -1,0 +1,41 @@
+.message{
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.messageTop{
+    display: flex;
+}
+
+
+.messageText{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-right: 20px;
+    padding-left: 20px;
+    border-radius: 20px;
+    background-color: lightgray;
+    color: black ;
+    max-width: auto;
+    white-space: pre-wrap;
+}
+
+.messageButtom{
+    font-size: 12px;
+    margin-top: 1px;
+    color: black;
+    
+}
+
+.message.own{
+    align-items: flex-end;
+}
+.message.own .messageText{
+    background-color:#C62828 ;
+    color: white;
+    max-width: auto;
+    white-space: pre-wrap;
+}
+
+  
